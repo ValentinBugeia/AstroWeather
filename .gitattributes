@@ -1,0 +1,3 @@
+installateurs/*.deb filter=lfs diff=lfs merge=lfs -text
+installateurs/*.AppImage filter=lfs diff=lfs merge=lfs -text
+installateurs/*.exe filter=lfs diff=lfs merge=lfs -text
