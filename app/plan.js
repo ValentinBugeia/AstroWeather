@@ -1,4 +1,4 @@
-// Essai : dépose un plan sur le service de partage de ZWO et renvoie le QR code que l'app Seestar sait importer.
+// Dépose un plan sur le service de partage de ZWO et renvoie le QR code que l'app Seestar sait importer.
 // Service non documenté par ZWO, protocole décrit par le projet seestarpy. Un plan déposé est lisible par quiconque a le code.
 const URL_='https://api.seestar.com/v1/share/plan/qrcode';
 function body(name,targets){

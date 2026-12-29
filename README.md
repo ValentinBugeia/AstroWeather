@@ -35,6 +35,6 @@ Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et le
 
 Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
 
-### QR code (essai)
+### QR code
 
-« Essayer le QR code Seestar » dépose le plan sur le service de partage de ZWO, qui n'est pas documenté et peut changer. Rien n'est envoyé sans clic, la position n'est pas transmise, mais toute personne ayant le code peut lire le plan. Protocole décrit par [seestarpy](https://github.com/astronomyk/seestarpy).
+« Créer le QR code Seestar » dépose le plan sur le service de partage de ZWO, qui n'est pas documenté et peut changer. Rien n'est envoyé sans clic, la position n'est pas transmise, mais toute personne ayant le code peut lire le plan. Protocole décrit par [seestarpy](https://github.com/astronomyk/seestarpy).
