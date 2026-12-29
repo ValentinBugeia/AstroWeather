@@ -4,6 +4,8 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
+Version 1.1.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
 - `Meteo-Astrophoto-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
