@@ -37,4 +37,4 @@ Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 
 
 ### QR code
 
-« Créer le QR code Seestar » dépose le plan sur le service de partage de ZWO, qui n'est pas documenté et peut changer. Rien n'est envoyé sans clic, la position n'est pas transmise, mais toute personne ayant le code peut lire le plan. Protocole décrit par [seestarpy](https://github.com/astronomyk/seestarpy).
+« Créer le QR code », à côté du plan, dépose le plan sur le service de partage de ZWO, qui n'est pas documenté et peut changer. Rien n'est envoyé sans clic, la position n'est pas transmise, mais toute personne ayant le code peut lire le plan. Protocole décrit par [seestarpy](https://github.com/astronomyk/seestarpy).

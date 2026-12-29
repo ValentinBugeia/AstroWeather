@@ -65,7 +65,9 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .ob{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}#og{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}#og label{display:flex;gap:10px;align-items:center;justify-content:space-between}#oc{width:260px;height:260px}#oc text{fill:var(--ink);font-size:13px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
 #nl button{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;min-height:30px;padding:2px 8px;border:0;background:none;text-align:left;font-size:14px;border-radius:6px}#nl button:hover,#nl button[aria-current=true]{background:#24265a}#nl i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7d7bb0;min-width:2px}#nl .top i{background:var(--go)}#nl .top{font-weight:700}#nl b{text-align:right;font-weight:inherit}
-#gop{background:var(--go);color:#08201d;border-color:var(--go);font-weight:600;margin-top:4px}#qz{margin-top:20px}#back{margin-top:16px}#qm{margin:8px 0;font-size:14px}#qi{width:260px;height:260px;background:#fff;border-radius:8px}
+#gop{background:var(--go);color:#08201d;border-color:var(--go);font-weight:600;margin-top:4px}#back{margin-top:16px}
+.ph{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.ph>div:first-child{flex:1 1 320px}#qz{flex:0 1 340px}#qb{background:var(--go);color:#08201d;border-color:var(--go);font-weight:600}#qb:disabled{opacity:.6}#qm{margin:8px 0;font-size:14px}#qi{display:block;margin-top:12px;width:240px;height:240px;background:#fff;border-radius:8px}
+.prog small.adv{color:var(--go)}.prog .adv .lk{font-size:14px;font-weight:400}
 .opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.opts select{padding:0 10px}
 .prog{display:grid;grid-template-columns:190px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:22px;line-height:1.25}.prog .lk{font-size:20px;font-weight:600}.prog b small{font-weight:400}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
@@ -107,7 +109,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit remplit les heures annoncées dégagées avec les cibles les mieux placées, quatre au plus. Si la prévision n’est pas fiable, il couvre toute la nuit noire. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit remplit les heures annoncées dégagées avec les cibles les mieux placées, quatre au plus. Si la prévision n’est pas fiable, il couvre toute la nuit noire. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; pose de 30 s en équatorial, 60 s possible avec une bonne mise en station, limitée par la rotation de champ en azimutal ; télé, en mosaïque si la cible déborde. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
 <p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0).</p></details></section>
 </div>
@@ -117,9 +119,9 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div class="duo"><div><h4>Cadrage</h4><p id="ft"></p><svg id="fr" role="img" aria-label="Taille de la cible dans le champ du Seestar S50 Pro"></svg></div>
 <div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div></div>
 <p class="mut use"><span id="us"></span> <button type="button" class="lk" data-set>Modifier</button></p></div>
-<div id="p-prog" role="tabpanel" aria-labelledby="t-prog" data-p="prog" hidden><h2>Programme de la nuit</h2><p class="mut" id="pt"></p><div id="pl"></div>
+<div id="p-prog" role="tabpanel" aria-labelledby="t-prog" data-p="prog" hidden><div class="ph"><div><h2>Programme de la nuit</h2><p class="mut" id="pt"></p></div>
+<div id="qz" hidden><button type="button" id="qb">Créer le QR code</button><img id="qi" alt="QR code du plan, à scanner dans l’app Seestar" hidden><p class="mut" id="qm" role="status"></p></div></div><div id="pl"></div>
 <button type="button" id="back" hidden>Revenir au plan proposé</button>
-<div id="qz" hidden><button type="button" id="qb">Créer le QR code Seestar</button><p class="mut" id="qm" role="status"></p><img id="qi" alt="QR code du plan, à scanner dans l’app Seestar" hidden></div>
 <h2 class="gap">Idées pour cette nuit</h2><p class="mut" id="ti"></p>
 <div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
 <table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th class="rot">Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus d'idées</button>
@@ -1679,7 +1681,7 @@ function pose(c,w){
 }
 // Filtres de la roue du S50 Pro. Le troisième, « dark », sert au calibrage et l'app le gère seule.
 const FILT={lp:'Filtre LP (double bande)',uv:'Sans LP (UV/IR-cut)'};let filtSet=store.get('filt')||{};
-const fkey=c=>filtSet[c.n]||(c.k==='n'?'lp':'uv'),filtre=c=>fkey(c)==='lp'?'Double bande (LP)':'UV/IR-cut';
+const fadv=c=>c.k==='n'?'lp':'uv',fkey=c=>filtSet[c.n]||fadv(c),filtre=c=>fkey(c)==='lp'?'Double bande (LP)':'UV/IR-cut';
 function targets(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,slots=slotsOf(n,obs),list=[];
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.m===mount);$('tg').className=mount;
@@ -1800,7 +1802,7 @@ const planOf=n=>plans[pkey(n)]?.l.filter(x=>ALL.some(c=>c.n===x))||proposal(n);
 function inBest(n,sl){if(n.conf!=='bonne')return sl;let b=[],r=[];for(const x of sl){if(x.cl!=null&&x.cl<=45)r.push(x);else r=[];if(r.length>b.length)b=r.slice()}return b.length>=4?b:sl}
 // Réglages du mode Plan de l'app Seestar, par cible
 const CAMS={tele:'Télé',wide:'Grand angle',dual:'Télé + grand angle'};let optSet=store.get('opts')||{};
-const poses=()=>mount==='eq'?[10,20,30,60]:[10,20,30],camOf=c=>optSet[c.n]?.cam||'tele',poseOf=(c,w)=>{const v=optSet[c.n]?.[mount];return poses().includes(v)?v:mount==='eq'?30:parseInt(pose(c,w).t)};
+const poses=()=>mount==='eq'?[10,20,30,60]:[10,20,30],camOf=c=>optSet[c.n]?.cam||'tele',poseAdv=(c,w)=>mount==='eq'?30:parseInt(pose(c,w).t),poseOf=(c,w)=>{const v=optSet[c.n]?.[mount];return poses().includes(v)?v:poseAdv(c,w)};
 const mosaic=c=>!c.b&&c.s>FW*.85&&(c.s>FH*.95||c.s*(c.e||1)>FW*.95);
 function proposal(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=inBest(n,slotsOf(n,obs)),k=[mount,min,obst,sl[0]?.t,sl.length].join();
@@ -1823,9 +1825,9 @@ const dur=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?' '+z2(m%60):''}`,z2=x=>
 // QR code du plan : rien n'est envoyé sans clic. La position n'est pas transmise.
 let qplan=null,qkey='';
 function qrReset(){const k=JSON.stringify(qplan);$('qz').hidden=!window.desk?.qr||!qplan?.list.length;if(k===qkey)return;qkey=k;$('qi').hidden=true;$('qi').removeAttribute('src');$('qb').disabled=false;
-  $('qm').textContent='Le plan (cibles, coordonnées, horaires) sera déposé sur le serveur de ZWO. Toute personne ayant le code pourra le lire, et il ne pourra pas être supprimé.'}
+  $('qm').textContent='Envoie ce plan à ZWO, sans ta position. Il est lisible par qui a le code et ne peut pas être supprimé.'}
 async function qrMake(){const k=qkey;$('qb').disabled=true;$('qm').textContent='Envoi du plan…';const u=await desk.qr(qplan.name,qplan.list).catch(()=>null);if(k!==qkey)return;$('qb').disabled=!!u;
-  $('qm').textContent=u?'Dans l’app Seestar : Plan, puis Importer, et scanne ce code. Vérifie le plan, puis règle dans l’app ce que le code ne transmet pas : le cadrage ou la mosaïque, et la mise au point entre les cibles.':'Le service de ZWO n’a pas répondu comme prévu. Reporte le plan à l’œil.';if(u){$('qi').src=u;$('qi').hidden=false}}
+  $('qm').textContent=u?'App Seestar : Plan, puis Importer. Règle ensuite dans l’app la mosaïque et la mise au point entre les cibles.':'Le service de ZWO n’a pas répondu comme prévu. Reporte le plan à l’œil.';if(u){$('qi').src=u;$('qi').hidden=false}}
 function savePlan(l){const n=nights[sel],k=pkey(n);if(l)plans[k]={d:n.id,l};else delete plans[k];store.set('plans',plans);if(mine)card(n);program(n)}
 function toggle(c){const n=nights[sel];if(!n)return;const l=planOf(n);savePlan(l.includes(c.n)?l.filter(x=>x!==c.n):l.length<8?[...l,c.n]:l)}
 function schedule(Q,S){
@@ -1856,7 +1858,9 @@ function program(n){
   qplan={name:'Plan '+fmt(n.id,{day:'numeric',month:'short'}),list:[]};
   const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),exp=c.b?0:poseOf(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),cam=camOf(c),cs=sl.slice(o.i,o.i+r.L).filter(x=>x.cl!=null),sky=cs.length?`ciel dégagé à ${Math.round(100-cs.reduce((a,x)=>a+x.cl,0)/cs.length)} %`:'',W=windows(c,n,obs,min);
     if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:cam!=='wide'&&fkey(c)==='lp',exp,cam,start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
-    const d=line(c,`${hh(a)} – ${hh(e)}`,[sky,W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':'',!c.b&&cam!=='wide'&&mosaic(c)?'mosaïque conseillée':''].filter(Boolean).join(', '),'',exp);d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
+    const d=line(c,`${hh(a)} – ${hh(e)}`,[sky,W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':''].filter(Boolean).join(', '),'',exp);if(!c.b){const pa=poseAdv(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),a=el('small',`Conseillé : ${fadv(c)==='lp'?'filtre LP':'sans LP'}, pose ${pa} s${mount==='eq'?' (60 s si les étoiles restent rondes)':''}, télé${mosaic(c)?' en mosaïque':''}`,'adv');
+      if(fkey(c)!==fadv(c)||exp!==pa||cam!=='tele'){const b=el('button','remettre','lk');b.setAttribute('aria-label','Remettre les réglages conseillés pour '+c.n);b.onclick=()=>{const{[c.n]:x,...f}=filtSet,{[c.n]:y,...g}=optSet;filtSet=f;optSet=g;store.set('filt',f);store.set('opts',g);targets(nights[sel])};a.append(' · ',b)}d.children[1].append(a)}
+    d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
   qrReset();box.replaceChildren(...rows,...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
 }
 function find(q){
