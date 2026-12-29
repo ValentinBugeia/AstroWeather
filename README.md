@@ -21,3 +21,12 @@ Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Do
 Licence GPL-2.0, imposée par la bibliothèque de lecture `@openmeteo/file-reader`.
 
 Données : Open-Meteo (CC BY 4.0), MET Norway (CC BY 4.0), carte Windy. Astronomie : Astronomy Engine (MIT).
+
+## Cibles
+
+- Monture azimutale ou équatoriale, recherche parmi près de 1000 objets, courbe de lever et coucher.
+- Mes obstacles : hauteur bouchée dans 8 directions, enregistrée pour chaque lieu.
+- Cadrage dans le champ du Seestar S50 Pro (2,45° × 1,38°).
+- Meilleure nuit parmi les 10 prochaines et programme de la nuit (8 cibles au plus).
+
+Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
