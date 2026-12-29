@@ -1,0 +1,49 @@
+{
+  "name": "meteo-astrophoto",
+  "productName": "Meteo Astrophoto",
+  "version": "1.0.0",
+  "description": "Prévisions de ciel pour l'astrophoto, actualisées en permanence",
+  "author": "Meteo Astrophoto <noreply@example.com>",
+  "homepage": "https://open-meteo.com/",
+  "license": "MIT",
+  "private": true,
+  "main": "app/main.js",
+  "scripts": {
+    "page": "node src/build-page.js",
+    "start": "npm run page && electron .",
+    "dist": "npm run page && electron-builder --win nsis --x64 --publish never -c.directories.output=dist/win && electron-builder --linux AppImage deb --x64 --publish never -c.directories.output=dist/linux"
+  },
+  "build": {
+    "appId": "fr.meteo.astrophoto",
+    "files": [
+      "app/**"
+    ],
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Meteo-Astrophoto-Windows.exe"
+    },
+    "win": {
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Science",
+      "artifactName": "Meteo-Astrophoto-Linux.${ext}",
+      "syncDesktopName": true
+    },
+    "publish": null,
+    "deb": {
+      "packageName": "meteo-astrophoto"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "desktopName": "meteo-astrophoto.desktop"
+}
