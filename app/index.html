@@ -111,7 +111,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée, de rafales au-delà de 25 km/h ou de vent moyen au-delà de 19 km/h. ZWO déconseille le Seestar au-delà de ce vent (force 3) ; l’avis passe à « limite » dès 15 km/h, ou 30 km/h en rafales, et à « trop fort » dès 50 km/h en rafales. Les 9 h de batterie sont mesurées par ZWO à 25 °C, sans anti-buée. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit remplit les heures annoncées dégagées avec les cibles les mieux placées, quatre au plus. Si la prévision n’est pas fiable, il couvre toute la nuit noire. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; cadrage en mosaïque si la cible déborde du champ. L’app n’a qu’une pose pour toute la nuit : 30 s en équatorial, 60 s avec une bonne mise en station ; en azimutal, celle de la cible où le champ tourne le plus vite. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée, de rafales au-delà de 25 km/h ou de vent moyen au-delà de 19 km/h. ZWO déconseille le Seestar au-delà de ce vent (force 3) ; l’avis passe à « limite » dès 15 km/h, ou 30 km/h en rafales, et à « trop fort » dès 50 km/h en rafales. Les 9 h de batterie sont mesurées par ZWO à 25 °C, sans anti-buée. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation de champ et la Lune. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit couvre toute la nuit noire avec les cibles les mieux placées, quatre au plus. Il ne dépend pas de la météo : seulement de la position des cibles, de la Lune, de la rotation de champ, de la hauteur minimale et de tes obstacles. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; cadrage en mosaïque si la cible déborde du champ. L’app n’a qu’une pose pour toute la nuit : 30 s en équatorial, 60 s avec une bonne mise en station ; en azimutal, celle de la cible où le champ tourne le plus vite. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
 <p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0). Photos des cibles : Digitized Sky Survey (STScI/NASA) et Pan-STARRS DR1 (PS1 Science Consortium), servies par le <a href="https://cds.unistra.fr/" target="_blank" rel="noopener">CDS</a> (CNRS/Université de Strasbourg, ODbL 1.0).</p></details></section>
 </div>
@@ -1668,7 +1668,7 @@ let obst=store.get(okey())||Array(8).fill(0);
 const wall=az=>obst[Math.round(az/45)%8],floorAt=(az,min)=>Math.max(min,wall(az));
 function slotsOf(n,obs){
   const start=Math.max(+n.ds||n.dark[0]?.t||0,n.k?0:Date.now()),end=+n.de||n.dark.at(-1)?.t+H,o=[];
-  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,sky:h?.score??50,cl:h?.cloud??null,gust:h?.gust,wind:h?.wind,temp:h?.temp,sp:h?.temp==null||h.dew==null?null:h.sp,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
+  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,gust:h?.gust,wind:h?.wind,temp:h?.temp,sp:h?.temp==null||h.dew==null?null:h.sp,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
   return o;
 }
 const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m.dec*R)+Math.cos(p.dec*R)*Math.cos(m.dec*R)*Math.cos((p.ra-m.ra)*15*R))))/R;
@@ -1676,7 +1676,7 @@ const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m
 function rateAll(c,slots,obs,n,min){
   return slots.map(s=>{const q=pos3(obs,c,s.mt),rot=mount==='eq'?0:Math.abs(15.04*Math.cos(pos.lat*R)*Math.cos(q.az*R)/Math.cos(q.alt*R)),sep=sepOf(q,s.m);
     const lune=s.moon>0&&!c.b?n.illum/100*(c.k==='n'?.35:.8)*(sep<30?1.2:sep<60?1:.75):0;
-    return{...s,alt:q.alt,rot,sep,q:q.alt<floorAt(q.az,min)||(c.b!=='Moon'&&q.alt<=0)?0:Math.sin(q.alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))*(.25+.75*s.sky/100)}});
+    return{...s,alt:q.alt,rot,sep,q:q.alt<floorAt(q.az,min)||(c.b!=='Moon'&&q.alt<=0)?0:Math.sin(q.alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))}}); // éphémérides seules, sans météo
 }
 function rate(c,slots,obs,n,min){
   const p=rateAll(c,slots,obs,n,min);const N=Math.min(4,p.length);let best=null;
@@ -1817,13 +1817,11 @@ function compare(c){
 let plans=Object.fromEntries(Object.entries(store.get('plans')||{}).filter(([,p])=>p.d>Date.now()-2*D));
 const pkey=n=>okey()+'@'+n.id,autos=new WeakMap();
 const planOf=n=>plans[pkey(n)]?.l.filter(x=>ALL.some(c=>c.n===x))||proposal(n);
-// Prévision fiable : plus longue période annoncée dégagée (2 h au moins). Sinon toute la nuit noire. Le vent est signalé à part.
-function inBest(n,sl){if(n.conf!=='bonne')return sl;let b=[],r=[];for(const x of sl){if(x.cl!=null&&x.cl<=45)r.push(x);else r=[];if(r.length>b.length)b=r.slice()}return b.length>=4?b:sl}
 // Réglages du mode Plan de l'app Seestar, par cible
 const poseAdv=(c,w)=>mount==='eq'?30:parseInt(pose(c,w).t);
 const mosaic=c=>!c.b&&c.s>FW*.85&&(c.s>FH*.95||c.s*(c.e||1)>FW*.95);
 function proposal(n){
-  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=inBest(n,slotsOf(n,obs)),k=[mount,min,obst,sl[0]?.t,sl.length].join();
+  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs),k=[mount,min,obst,sl[0]?.t,sl.length].join();
   if(autos.get(n)?.k===k)return autos.get(n).l;
   // une cible par tranche de 1 h 30 au moins, 4 au plus ; les objets trop petits ou plus grands que le champ passent après
   const N=sl.length,T=N<2?0:Math.max(1,Math.min(4,Math.floor(N/3))),B=T?Math.min(8,Math.floor(N/T)):0,size=c=>c.s<8?.55:c.s>FH?.8:1;
@@ -1873,10 +1871,9 @@ function program(n){
   const own=!!plans[pkey(n)],plan=planOf(n);$('back').hidden=!own;
   const box=$('pl'),L=plan.map(x=>ALL.find(c=>c.n===x));
   if(!L.length){$('pn').hidden=true;qplan=null;qrReset();box.replaceChildren();$('pt').textContent=own?`Ton plan pour ${low(n)} est vide. Ajoute une cible depuis les idées ci-dessous ou « Ma cible ».`:`Pas de plan possible pour ${low(n)} : aucune cible assez haute pendant la nuit noire.`;return}
-  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,full=slotsOf(n,obs);
-  // d'abord dans le créneau conseillé, sinon sur toute la nuit si une cible n'y tient pas
-  const put=sl=>({sl,r:schedule(L.map(c=>rateAll(c,sl,obs,n,min).map(x=>x.q)),sl.length)}),A1=put(inBest(n,full)),A2=A1.r.out.length<L.length?put(full):A1,{sl,r}=A2.r.out.length>A1.r.out.length?A2:A1,clear=full.filter(x=>x.cl!=null&&x.cl<=45).length>=4,inside=sl.length<full.length,done=new Set(r.out.map(o=>o.t));
-  $('pt').textContent=(own?'Ton plan':'Plan proposé')+` pour ${low(n)}`+(r.out.length?`, ${dur(r.L*30)} par cible${inside?', pendant les heures où le ciel est annoncé dégagé':''}.${clear?'':' Le ciel est annoncé couvert : à garder seulement si la prévision s’améliore.'}${n.conf==='faible'?' Prévision encore peu fiable, le plan peut changer.':''}`:' : aucune cible n’est exploitable pendant une heure.');
+  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs);
+  const r=schedule(L.map(c=>rateAll(c,sl,obs,n,min).map(x=>x.q)),sl.length),done=new Set(r.out.map(o=>o.t));
+  $('pt').textContent=(own?'Ton plan':'Plan proposé')+` pour ${low(n)}`+(r.out.length?`, ${dur(r.L*30)} par cible, selon la position des cibles, sans tenir compte de la météo.`:' : aucune cible n’est exploitable pendant une heure.');
   const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m);
     const os=el('div',null,'opts');if(!c.b&&!cl){
       const pick=(name,opts,v,set)=>{const f=el('select');f.setAttribute('aria-label',name+' pour '+c.n);for(const[k,t]of opts){const o=el('option',t);o.value=k;f.append(o)}f.value=v;f.onchange=()=>{set(f.value);targets(nights[sel])};os.append(f)};
@@ -1885,9 +1882,9 @@ function program(n){
     d.append(x);return d};
   qplan={name:'Plan '+fmt(n.id,{day:'numeric',month:'short'}),list:[]};
   let lowP=null; // l'app n'a qu'une pose pour toute la nuit : la cible la plus exigeante décide
-  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),cs=sl.slice(o.i,o.i+r.L).filter(x=>x.cl!=null),sky=cs.length?`ciel dégagé à ${Math.round(100-cs.reduce((a,x)=>a+x.cl,0)/cs.length)} %`:'',W=windows(c,n,obs,min);
+  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),W=windows(c,n,obs,min);
     if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:fkey(c)==='lp',start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
-    const d=line(c,`${hh(a)} – ${hh(e)}`,[sky,W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':''].filter(Boolean).join(', '));if(!c.b){const pa=poseAdv(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min));if(!lowP||pa<lowP.s)lowP={s:pa,n:c.n};const a=el('small',`Conseillé : ${fadv(c)==='lp'?'filtre LP':'sans LP'}${mosaic(c)?', cadrage en mosaïque':''}`,'adv');
+    const d=line(c,`${hh(a)} – ${hh(e)}`,[W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':''].filter(Boolean).join(', '));if(!c.b){const pa=poseAdv(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min));if(!lowP||pa<lowP.s)lowP={s:pa,n:c.n};const a=el('small',`Conseillé : ${fadv(c)==='lp'?'filtre LP':'sans LP'}${mosaic(c)?', cadrage en mosaïque':''}`,'adv');
       if(fkey(c)!==fadv(c)){const b=el('button','remettre','lk');b.setAttribute('aria-label','Remettre le filtre conseillé pour '+c.n);b.onclick=()=>{const{[c.n]:x,...f}=filtSet;filtSet=f;store.set('filt',f);targets(nights[sel])};a.append(' · ',b)}d.children[1].append(a)}
     d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
   $('pn').hidden=!r.out.length;if(r.out.length)before(sl.slice(r.out[0].i,r.out.at(-1).i+r.L),lowP);
