@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Tray,Menu,Notification,ipcMain,shell,powerMonitor}=require('electron');
+const {app,BrowserWindow,Tray,Menu,Notification,ipcMain,shell,powerMonitor,net}=require('electron');
 const path=require('path'),fs=require('fs');
 let win,tray,quitting=false,state='Chargement…';
 app.setAppUserModelId('fr.meteo.astrophoto');
@@ -41,12 +41,17 @@ app.whenReady().then(()=>{
   wc.on('render-process-gone',()=>{if(!quitting)setTimeout(()=>win.reload(),5000)});
   wc.session.setPermissionRequestHandler((w,p,cb)=>cb(false));
   win.on('close',e=>{if(!quitting){e.preventDefault();win.hide()}});
-  win.loadFile(path.join(__dirname,'index.html'));
   try{tray=new Tray(path.join(__dirname,'tray.png'));tray.on('click',show)}catch(e){console.error(e)}
   menu();
   powerMonitor.on('resume',()=>setTimeout(refresh,10000));
   const mine=e=>e.senderFrame===wc.mainFrame;
+  // Réseau de Node (connexions parallèles, plus rapide) ; réseau du système en secours, proxy compris
+  const direct=globalThis.fetch;let viaSystem=false;
+  globalThis.fetch=async(u,o)=>{if(!viaSystem)try{return await direct(u,o)}catch(e){if(e.name!=='TypeError')throw e;viaSystem=true}return net.fetch(String(u),o)};
+  const om=require('./om.js');
+  ipcMain.handle('om',(e,id,lat,lon)=>{if(!mine(e)||!om.DIR[id]||!(Math.abs(lat)<=90&&Math.abs(lon)<=180))return null;return om.forecast(id,lat,lon).catch(x=>{console.warn('modèle',id,x.message);return null})});
   ipcMain.on('status',(e,t)=>{if(mine(e)){state=t;menu()}});
   ipcMain.on('alert',(e,title,body)=>{if(!mine(e)||!Notification.isSupported())return;const n=new Notification({title,body,icon:path.join(__dirname,'icon.png')});n.on('click',show);n.show()});
+  win.loadFile(path.join(__dirname,'index.html'));
 });
 }

@@ -79,14 +79,13 @@ summary{cursor:pointer;font-size:20px;font-weight:600;min-height:44px;padding:8p
 <section><h2>Cibles de la nuit</h2><p class="mut">Les mieux placées, avec une pose adaptée à la rotation de champ en azimutal.</p>
 <div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select><label for="min">Hauteur minimale</label><select id="min"><option>20</option><option selected>30</option><option>40</option></select></div>
 <table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th>Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus de cibles</button></section>
-<section><h2>La carte Windy en direct</h2><p class="mut">Elle montre où se trouve le bord des nuages et dans quel sens il se déplace.</p>
+<section><h2>La carte Windy en direct</h2><p class="mut">À regarder juste avant de sortir.</p>
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
-<section><details><summary>Détail par modèle météo</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div></details></section>
-<section><details><summary>Méthode et sources</summary><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. La pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840).</p>
-<p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité est « bonne » jusqu'à trois nuits si les modèles s'accordent, « moyenne » jusqu'à la sixième, « faible » après.</p>
-<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT).</p></details></section>
+<section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. La pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840).</p>
+<p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
+<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT).</p></details></section>
 </div></main><div id="tip" hidden></div><div id="red" hidden></div>
 <script>/*
  MIT
@@ -350,7 +349,7 @@ return new kd(this.curr.time,a,b)};$jscomp.global.Object.defineProperties(H.prot
 <script>{
 const $=i=>document.getElementById(i),A=Astronomy,H=36e5,D=864e5,R=Math.PI/180;
 const EVERY=15*6e4;
-const MODELS=[['meteofrance_arome_france_hd','AROME HD (1,5 km)'],['meteofrance_arome_france','AROME (2,5 km)'],['meteofrance_arpege_europe','ARPEGE Europe'],['icon_eu','ICON-EU'],['ecmwf_ifs','ECMWF IFS'],['gfs_seamless','GFS'],['icon_global','ICON mondial','loin'],['gem_global','GEM (Canada)','loin'],['met','MET Norway (secours)']];
+const MODELS=[['meteofrance_arome_france_hd','AROME HD (1,5 km)'],['meteofrance_arome_france','AROME (2,5 km)'],['meteofrance_arpege_europe','ARPEGE Europe'],['icon_eu','ICON-EU'],['ecmwf_ifs','ECMWF IFS'],['gfs_seamless','GFS'],['ukmo_global_deterministic_10km','UKMO (Met Office)'],['icon_global','ICON mondial','loin'],['gem_global','GEM (Canada)','loin'],['met','MET Norway (secours)']];
 const VARS=['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','temperature_2m','dew_point_2m','wind_gusts_10m','precipitation'];
 // nom, ascension droite (h), déclinaison (°), type, taille (')
 const CAT=`Andromède (M31)|0.712|41.27|g|190
@@ -432,27 +431,29 @@ async function met(){
 }
 async function one(id){
   if(id==='met')return met();
+  // Logiciel : fichiers officiels des modèles d'abord (sans quota), API ensuite
+  if(window.desk?.om)try{const r=await desk.om(id,+pos.lat,+pos.lon);if(r?.h){const tz=zone();return{id,h:r.h,off:offset(tz),tz}}}catch{}
   const u=`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&hourly=${VARS}&models=${id}&wind_speed_unit=kmh&timeformat=unixtime&timezone=auto&past_days=1&forecast_days=11`;
   const r=await fetch(u,{cache:'no-store',signal:AbortSignal.timeout(20000)});if(r.status===429)throw Error('quota');const j=await r.json();
   if(!r.ok||j.error)throw Error(j.reason||r.status);
   const h={};j.hourly.time.forEach((t,i)=>{const o=VARS.map(v=>j.hourly[v]?.[i]??null);
     if(o[0]==null&&o[1]!=null)o[0]=Math.max(o[1],o[2]||0,o[3]||0);h[t*1000]=o});
-  return{id,h,off:j.utc_offset_seconds*1000,tz:j.timezone};
+  return{id,h,off:j.utc_offset_seconds*1000,tz:j.timezone,api:1};
 }
 const KEEP=12*H,WAIT=[2,5,10,15].map(x=>x*6e4);
-let base=null,fails=0,retryAt=0,fullAt=0;
+let got=0,asked=0,base=null,fails=0,retryAt=0,fullAt=0;
 const missing=()=>MODELS.filter(m=>(data?.mt?.[m[0]]||0)<fullAt).map(m=>m[0]);
 // Sans argument : tous les modèles. Avec une liste : seulement ceux qui manquent.
 async function load(ids){
   const my=++seq,key=pos.lat+','+pos.lon,full=!ids;ids=ids||MODELS.map(m=>m[0]);
   if(full){fullAt=Date.now();fails=0}
   busy=1;status();$('chart').classList.add('load');
-  const r=await Promise.allSettled(ids.map(one));
+  got=0;asked=ids.length;const r=await Promise.allSettled(ids.map(i=>one(i).finally(()=>{if(my===seq){got++;status()}})));
   if(my!==seq)return;busy=0;$('chart').classList.remove('load');
   const done=r.filter(x=>x.status==='fulfilled').map(x=>x.value),old=data?.key===key?data:null,t=Date.now();
   if(done.length){const m={},mt={};
     for(const[id]of MODELS){const f=done.find(x=>x.id===id);if(f){m[id]=f.h;mt[id]=t}else if(old?.m[id]&&t-old.mt[id]<KEEP){m[id]=old.m[id];mt[id]=old.mt[id]}}
-    if(full)base=old;const src=done.find(x=>x.id!=='met')||done[0];if(src.id!=='met'&&pos.tz!==src.tz){pos.tz=src.tz;store.set('pos',pos)}
+    if(full)base=old;const src=done.find(x=>x.api)||done[0];if(src.api&&pos.tz!==src.tz){pos.tz=src.tz;store.set('pos',pos)}
     data={key,at:t,tz:src.tz,off:src.off,m,mt};store.set('cache',data);build(base)}
   else if(data)build(base);
   lastErr=r.every(x=>x.status==='fulfilled')?'':r.some(x=>x.reason?.message==='quota')?'Quota gratuit atteint sur cette connexion':navigator.onLine?'Service injoignable':'Pas de connexion internet';
@@ -462,8 +463,9 @@ async function load(ids){
 function status(){
   $('place').textContent=`${pos.n} (${pos.lat.toFixed(3)}, ${pos.lon.toFixed(3)})`;
   const u=$('upd'),now=Date.now(),inn=t=>`${Math.max(1,Math.ceil((t-now)/6e4))} min`,miss=missing();u.className=miss.length&&!busy?'err':'';
-  if(busy){u.textContent='Mise à jour…';return}
+  if(busy){u.textContent=`Mise à jour : ${got} modèles sur ${asked}`;return}
   if(!miss.length){u.textContent=data?`À jour à ${hh(data.at)}, prochaine dans ${inn(fullAt+EVERY)}`:'';return}
+  if(data&&miss.length<=3){u.className='';u.textContent=`À jour à ${hh(data.at)}, sans ${MODELS.filter(m=>miss.includes(m[0])).map(m=>m[1].replace(/ \(.*/,'')).join(', ')} pour l’instant`;return}
   const nm=MODELS.filter(m=>miss.includes(m[0])).map(m=>{const t=data?.mt?.[m[0]];return m[1].replace(/ \(.*/,'')+(t?` (données de ${hh(t)})`:' (aucune donnée)')});
   u.textContent=`${lastErr||'Modèles manquants'}, nouvel essai dans ${inn(Math.min(retryAt,fullAt+EVERY))}. ${data?(nm.length>3?`${nm.length} modèles sur ${MODELS.length} en attente.`:'En attente : '+nm.join(', ')+'.'):''}`;
 }
@@ -504,7 +506,8 @@ function build(old){
     const mean=live.length?Math.round(live.reduce((a,h)=>a+h.score,0)/live.length):null;
     const clear=live.length?Math.round(live.reduce((a,h)=>a+100-h.cloud,0)/live.length):null;
     const sp=live.length?live.reduce((a,h)=>a+h.hi-h.lo,0)/live.length:0,nm=live.length?Math.min(...live.map(h=>h.n)):0;
-    const conf=!live.length?'':k>=6||nm<2?'faible':k>=3||nm<3||sp>60?'moyenne':'bonne';
+    if(best)best.sp=best.hs.reduce((a,h)=>a+h.hi-h.lo,0)/best.hs.length;
+    const conf=!live.length?'':k>=6||nm<3||sp>65?'faible':k>=3||sp>40?'moyenne':'bonne';
     nights.push({id:n0,clear,conf,hs,dark,live,best,mean,ds,de,kind,k,illum:Math.round(100*A.Illumination('Moon',new Date(n0+D/2)).phase_fraction),
       rise:A.SearchRiseSet('Moon',obs,1,new Date(n0),1)?.date,set:A.SearchRiseSet('Moon',obs,-1,new Date(n0),1)?.date});
   }
@@ -520,7 +523,7 @@ function watch(){
   const n=nights[0];if(!desk||!n)return;
   desk.status(`${pos.n} : ${$('verdict').dataset.t||''}${n.clear==null?'':` (ciel ${n.clear} % dégagé)`}`);
   const sure=n.live.length&&n.live.filter(h=>h.n>=3).length>=n.live.length/2;if(!sure)return;
-  const now=n.best&&n.best.hs.length>=2?'ok':n.best?null:'no';if(!now)return;
+  const now=n.best&&n.best.hs.length>=2&&n.best.sp<=60?'ok':n.best?null:'no';if(!now)return;
   const k=data.key+'|'+n.id,p=store.get('watch');if(p?.k===k&&p.v===now)return;
   store.set('watch',{k,v:now});
   if(now==='ok')desk.alert('Ciel favorable cette nuit',`${pos.n} : ${$('verdict').dataset.t}. Ciel ${n.clear} % dégagé.`);
@@ -542,9 +545,9 @@ function render(){
   if(!n.hs.length)v='Pas de nuit à cette latitude';
   else if(!n.live.length)v=n.dark.some(h=>h.score!=null)?'La nuit noire est terminée':'Pas encore de prévision pour cette nuit';
   else if(b){const m=b.sum/b.hs.length,s=Math.max(+b.hs[0].t,n.ds||0,n.k?0:Math.min(Date.now(),b.hs[0].t+H)),e=Math.min(b.hs.at(-1).t+H,n.de||Infinity);
-    few=Math.min(...b.hs.map(h=>h.n))<3;v=`${few?'À confirmer :':m>=75?'Bon créneau':'Ça se tente'} de ${hh(s)} à ${hh(e)}`;
-    const sp=Math.max(...b.hs.map(h=>h.hi-h.lo));
-    w=few?'Trop peu de modèles ont répondu pour trancher (moins de trois sur une partie du créneau). Vérifie sur la carte Windy. ':sp>60?'Les modèles se contredisent sur ce créneau : vérifie la carte avant de sortir. ':sp<=30?'Les modèles sont d’accord sur ce créneau. ':'Les modèles diffèrent un peu sur ce créneau. ';
+    few=Math.min(...b.hs.map(h=>h.n))<3;v=`${few?'À confirmer :':b.sp>60?'Incertain :':m>=75?'Bon créneau':'Ça se tente'} de ${hh(s)} à ${hh(e)}`;
+    const sp=b.sp;
+    w=few?'Trop peu de modèles ont répondu pour trancher (moins de trois sur une partie du créneau). Vérifie sur la carte Windy. ':sp>60?`Les modèles se contredisent. ${camps(b.hs)}`:sp<=30?'Les modèles sont d’accord sur ce créneau. ':'Les modèles diffèrent un peu sur ce créneau. ';
   }else{const h=n.live.reduce((a,x)=>x.score>a.score?x:a);v='Nuit peu favorable';w=`L’heure la moins mauvaise est ${hh(h.t)}, avec ${pct(h.cloud)} de nuages. `}
   if(sel===0)$('verdict').dataset.t=v;
   if(n.k>=6)w+='À cette échéance, la prévision est très incertaine. ';else if(n.k>=3)w+='À cette échéance, ce n’est qu’une tendance. ';
@@ -552,6 +555,9 @@ function render(){
   $('verdict').textContent=v;$('why').textContent=w;document.title=(n.clear==null?'':n.clear+' % dégagé · ')+'Météo astrophoto';
   draw();moon(n);facts(n);heat(n);targets(n);
 }
+// Qui voit un ciel dégagé (moins de 40 % de nuages) et qui le voit couvert (plus de 60 %)
+function camps(hs){const g=[],c=[];MODELS.forEach((m,i)=>{if(m[0]==='met'||m[2])return;const v=hs.map(h=>h.c[i]).filter(x=>x!=null);if(!v.length)return;const a=v.reduce((p,q)=>p+q,0)/v.length,n=m[1].replace(/ \(.*/,'');a<40?g.push(n):a>60&&c.push(n)});
+  return (g.length?`Plutôt dégagé pour ${g.join(', ')}. `:'')+(c.length?`Plutôt couvert pour ${c.join(', ')}. `:'')}
 function facts(n){
   const L=n.live,F=[];if(n.ds&&n.de)F.push([`${hh(n.ds)} – ${hh(n.de)}`,n.kind==='noire'?'nuit noire':'crépuscule nautique (pas de nuit noire)']);
   const ml=[n.rise&&['se lève',n.rise],n.set&&['se couche',n.set]].filter(Boolean).filter(x=>+x[1]>n.hs[0]?.t&&+x[1]<n.hs.at(-1)?.t+H).sort((a,b)=>a[1]-b[1]).map(x=>`${x[0]} à ${hh(x[1])}`).join(', ');
@@ -560,7 +566,7 @@ function facts(n){
     F.unshift([Math.round(c)+' %','de nuages '+(n.best?'sur le créneau':'en moyenne')+(c>=10&&t[1]>=5?`, surtout ${t[0]}`:'')]);}
   if(L.length){const s=Math.min(...L.map(h=>h.sp)),g=Math.max(...L.map(h=>h.gust||0)),r=Math.max(...L.map(h=>h.rainN));
     F.push([s<1?'Fort':s<2.5?'Moyen':'Faible','risque de buée'+(s<2.5?' : active la résistance':'')]);F.push([L.some(h=>h.gust!=null)?Math.round(g)+' km/h':'Inconnues','rafales maximales']);
-    F.push([r?`${r} modèle${r>1?'s':''}`:'Aucun modèle',r>1?'annoncent de la pluie':r?'annonce de la pluie':'n’annonce de pluie']);}
+    if(r)F.push([r?`${r} modèle${r>1?'s':''}`:'Aucun modèle',r>1?'annoncent de la pluie':r?'annonce de la pluie':'n’annonce de pluie']);}
   $('facts').replaceChildren(...F.map(([a,b])=>{const d=el('div');d.append(el('b',a),b);return d}));
 }
 // Ciel de l'en-tête : étoiles, voile de nébuleuse (rouge Ha, bleu-vert OIII) et constellation d'Orion
@@ -590,7 +596,7 @@ function moon(n){
 const NS='http://www.w3.org/2000/svg',sv=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
 function draw(){
   const s=$('chart'),n=nights[sel];if(!n)return;const W=s.clientWidth,hs=n.hs,T=34,B=236,X0=2,step=(W-X0)/Math.max(1,hs.length),y=p=>B-(B-T)*p/100;
-  const out=[sv('text',{x:0,y:14},W<520?'Ciel dégagé (%), médiane et écart entre modèles':'Ciel dégagé (%) : barre = médiane des modèles, trait = écart entre le plus pessimiste et le plus optimiste')];
+  const out=[sv('text',{x:0,y:14},W<520?'Ciel dégagé (%), médiane et écart entre modèles':'Ciel dégagé (%). Trait blanc : écart entre les modèles. En vert : heures conseillées')];
   for(const p of[0,50,100])out.push(sv('line',{x1:0,x2:W,y1:y(p),y2:y(p),stroke:'#2e2f55'}));
   hs.forEach((h,i)=>{const x=X0+i*step,bw=Math.min(step-2,56),cx=x+step/2,g=sv('g',{class:'bar'+(h.t+H<Date.now()?' past':''),tabindex:0});
     g.append(sv('rect',{x,y:T-10,width:step,height:B-T+34,fill:'transparent'}));
@@ -609,7 +615,7 @@ function heat(n){
   row('Médiane',h=>cl(h.cloud),'med');MODELS.forEach((m,i)=>row(m[1],h=>cl(h.c[i])));
   row('Nuages bas',h=>cl(h.low));row('Nuages moyens',h=>cl(h.mid));row('Nuages hauts',h=>cl(h.high));
   const num=(v,al)=>v==null?['–']:[Math.round(v),null,al];
-  row('Température (°C)',h=>num(h.temp));row('Écart au point de rosée',h=>num(h.temp==null||h.dew==null?null:h.sp,h.sp<1));row('Rafales (km/h)',h=>num(h.gust,h.gust>35));
+  row('Écart au point de rosée',h=>num(h.temp==null||h.dew==null?null:h.sp,h.sp<1));row('Rafales (km/h)',h=>num(h.gust,h.gust>35));
   row('Hauteur de la Lune (°)',h=>h.moon>0?[Math.round(h.moon)]:['–']);
   const y=$('heat').scrollLeft;$('heat').replaceChildren(t);$('heat').scrollLeft=y;
 }
@@ -639,7 +645,7 @@ function windy(){
   $('windy').src=`https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=km%2Fh&zoom=8&overlay=${layer}&product=${p}&level=surface&lat=${lat}&lon=${lon}&detailLat=${lat}&detailLon=${lon}&marker=true`;
   $('mod').disabled=layer==='satellite'||layer==='radar';
   $('wm').href=`https://www.windy.com/multimodel/${lat}/${lon}?clouds,${lat},${lon},9`;
-  $('lay').replaceChildren(...[['clouds','Nuages'],['lclouds','Nuages bas'],['satellite','Satellite'],['radar','Radar pluie']].map(([k,l])=>{const b=el('button',l);b.setAttribute('aria-pressed',k===layer);b.onclick=()=>{layer=k;windy()};return b}));
+  $('lay').replaceChildren(...[['clouds','Nuages'],['lclouds','Nuages bas'],['satellite','Satellite']].map(([k,l])=>{const b=el('button',l);b.setAttribute('aria-pressed',k===layer);b.onclick=()=>{layer=k;windy()};return b}));
 }
 
 // ---- Position
