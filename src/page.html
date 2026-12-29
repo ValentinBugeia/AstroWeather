@@ -53,6 +53,14 @@ a{color:var(--ha)}
 #tg td,#tg th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 #tg th{color:var(--mut);font-weight:500;font-size:14px}#tg small{display:block;color:var(--mut);font-size:13px}
 summary{cursor:pointer;font-size:20px;font-weight:600;min-height:44px;padding:8px 0}details[open] summary{margin-bottom:8px}#more{margin-top:16px}
+h3{font-size:20px;margin:28px 0 8px}.seg{display:flex}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}
+.pick{flex:none}.pick input{flex:1 1 100%;max-width:560px}#th:empty{display:none}#th small{color:var(--mut)}
+#card{background:var(--band);border-radius:12px;padding:20px;margin-top:12px}#cn{margin:0;color:#d9d6ec}#cv{font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.15;margin:4px 0 6px}
+#curve{display:block;width:100%;height:300px;margin-top:8px}#curve text{fill:var(--mut);font-size:13px}#curve .v{fill:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;margin:6px 0 4px}.leg i{display:inline-block;width:20px;height:10px;margin-right:6px;vertical-align:middle}
+.facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px}.facts div{color:var(--mut);font-size:14px}.facts b{display:block;font-size:18px;color:var(--ink)}
+#tg button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}#tg button:focus-visible{outline:3px solid var(--go)}.eq .rot{display:none!important}
+@media(max-width:640px){#card{padding:14px}}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#eef3f5;color:#0b0b1c;padding:10px 12px;border-radius:8px;font-size:14px;max-width:270px;white-space:pre-line}
 #tip[hidden],#red[hidden]{display:none}
 #red{position:fixed;inset:0;background:#f00;mix-blend-mode:multiply;z-index:99;pointer-events:none}
@@ -76,16 +84,21 @@ summary{cursor:pointer;font-size:20px;font-weight:600;min-height:44px;padding:8p
 <div class="w"><div id="nights" class="scroll"></div>
 <svg id="chart" role="group" aria-label="Part de ciel dégagé heure par heure"></svg>
 <div id="facts"></div>
-<section><h2>Cibles de la nuit</h2><p class="mut">Les mieux placées, avec une pose adaptée à la rotation de champ en azimutal.</p>
-<div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select><label for="min">Hauteur minimale</label><select id="min"><option>20</option><option selected>30</option><option>40</option></select></div>
-<table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th>Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus de cibles</button></section>
+<section><h2>Cibles de la nuit</h2>
+<div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
+<h3>Ma cible</h3>
+<form id="tf" class="pick" role="search"><input type="text" id="tq" aria-label="Chercher une cible" placeholder="Nom ou numéro : Rosette, M42, NGC 7000, Jupiter…" autocomplete="off"></form><div id="th" class="row" aria-live="polite"></div>
+<div id="card" hidden><p id="cn"></p><p id="cv"></p><p id="cw" class="mut"></p><svg id="curve" role="img"></svg><div class="mut leg"><span><i style="background:#74e0cf"></i>exploitable</span><span><i style="background:#f3f1fa;height:3px"></i>hauteur de la cible</span><span id="lm"><i style="background:#c9b8ff;height:3px"></i>Lune</span></div><div id="cf" class="facts"></div></div>
+<h3>Idées pour cette nuit</h3><p class="mut" id="ti"></p>
+<div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
+<table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th class="rot">Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus d'idées</button></section>
 <section><h2>La carte Windy en direct</h2><p class="mut">À regarder juste avant de sortir.</p>
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. La pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840).</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, sans tenir compte des nuages, indiqués à part.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
-<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT).</p></details></section>
+<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0).</p></details></section>
 </div></main><div id="tip" hidden></div><div id="red" hidden></div>
 <script>/*ASTRO*/</script>
 <script>{
@@ -151,6 +164,12 @@ Baleine (NGC 4631)|12.702|32.54|g|15
 Sculpteur (NGC 253)|0.793|-25.29|g|28
 NGC 891|2.376|42.35|g|14
 NGC 7331|22.618|34.42|g|10`.split('\n').map(l=>{const [n,ra,dec,k,s]=l.split('|');return{n,ra:+ra,dec:+dec,k,s:+s}});
+// Recherche : catalogue OpenNGC (nom|ascension droite|déclinaison|type|taille|nom commun|autres numéros) et système solaire
+const RAW=`/*CATALOGUE*/`.split('\n');for(const l of RAW)if(l[0]==='='){const[n,al]=l.slice(1).split('|'),c=CAT.find(c=>c.n===n);if(c)c.al=al} // lignes « = » : autres noms des cibles proposées
+const EXT=RAW.filter(l=>l[0]!=='=').map(l=>{const[id,ra,dec,k,s,com,al]=l.split('|');return{n:com?`${com.split(',')[0]} (${id})`:id,ra:+ra,dec:+dec,k,s:+s,al:[id,com,al].join(' ')}});
+const SOL=[['Lune','Moon'],['Jupiter','Jupiter'],['Saturne','Saturn'],['Mars','Mars'],['Vénus','Venus'],['Mercure','Mercury'],['Uranus','Uranus'],['Neptune','Neptune']].map(([n,b])=>({n,b,k:'p'}));
+const ALL=[...CAT,...SOL,...EXT],KIND={n:'nébuleuse',g:'galaxie',a:'amas ou reflet',p:'système solaire'};
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/messier/g,'m').replace(/[^a-z0-9]+/g,' ').trim();
 const store={get(k){try{return JSON.parse(localStorage.getItem('am-'+k))}catch{return null}},set(k,v){try{localStorage.setItem('am-'+k,JSON.stringify(v))}catch{}}};
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
 const median=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null};
@@ -222,6 +241,7 @@ addEventListener('online',()=>{if(!busy){retryAt=0;beat()}});
 // ---- Astronomie
 const horiz=(obs,ra,dec,t)=>{const time=A.MakeTime(new Date(t)),v=A.VectorFromSphere(new A.Spherical(dec,ra*15,1),time);
   const s=A.HorizonFromVector(A.RotateVector(A.Rotation_EQJ_HOR(time,obs),v),'normal');return{alt:s.lat,az:s.lon}};
+const pos3=(obs,c,t)=>{if(!c.b)return{...horiz(obs,c.ra,c.dec,t),ra:c.ra,dec:c.dec};const d=new Date(t),e=A.Equator(c.b,d,obs,true,true),h=A.Horizon(d,obs,e.ra,e.dec,'normal');return{alt:h.altitude,az:h.azimuth,ra:e.ra,dec:e.dec}};
 const body=(obs,b,t)=>{const d=new Date(t),e=A.Equator(b,d,obs,true,true);return A.Horizon(d,obs,e.ra,e.dec,'normal').altitude};
 function build(old){
   const obs=new A.Observer(pos.lat,pos.lon,0),now=Date.now(),chosen=nights[sel]?.id;
@@ -361,26 +381,102 @@ function heat(n){
   row('Hauteur de la Lune (°)',h=>h.moon>0?[Math.round(h.moon)]:['–']);
   const y=$('heat').scrollLeft;$('heat').replaceChildren(t);$('heat').scrollLeft=y;
 }
+let mount=store.get('mount')==='eq'?'eq':'az',mine=ALL.find(c=>c.n===store.get('mine'))||null;
+const STEP=H/2;
+function slotsOf(n,obs){
+  const start=Math.max(+n.ds||n.dark[0]?.t||0,n.k?0:Date.now()),end=+n.de||n.dark.at(-1)?.t+H,o=[];
+  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,sky:h?.score??50,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
+  return o;
+}
+const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m.dec*R)+Math.cos(p.dec*R)*Math.cos(m.dec*R)*Math.cos((p.ra-m.ra)*15*R))))/R;
+// Meilleur créneau de 2 h d'une cible. En équatorial, le champ ne tourne pas : la rotation ne compte plus.
+function rate(c,slots,obs,n,min){
+  const p=slots.map(s=>{const q=pos3(obs,c,s.mt),rot=mount==='eq'?0:Math.abs(15.04*Math.cos(pos.lat*R)*Math.cos(q.az*R)/Math.cos(q.alt*R)),sep=sepOf(q,s.m);
+    const lune=s.moon>0?n.illum/100*(c.k==='n'?.35:.8)*(sep<30?1.2:sep<60?1:.75):0;
+    return{...s,alt:q.alt,rot,sep,q:q.alt<min?0:Math.sin(q.alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))*(.25+.75*s.sky/100)}});
+  const N=Math.min(4,p.length);let best=null;
+  for(let i=0;N&&i+N<=p.length;i++){const w=p.slice(i,i+N);if(w.some(x=>!x.q))continue;const q=w.reduce((a,x)=>a+x.q,0)/N;if(!best||q>best.q)best={q,w}}
+  return best;
+}
+function pose(c,w){
+  if(c.b)return{t:'Mode système solaire',s:''};if(mount==='eq')return{t:'30 à 60 s',s:''};
+  const mx=Math.max(...w.map(x=>x.rot)),px=s=>mx*R/3600*s*2203,e=[30,20,10].find(s=>px(s)<=2)||10;return{t:e+' s',s:px(e)>2?`filé d’environ ${Math.round(px(e))} px`:''};
+}
+const filtre=c=>c.k==='n'?'Double bande':'UV/IR-cut';
 function targets(n){
-  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,S=H/2,now=Date.now(),slots=[];
-  const start=Math.max(n.ds||n.dark[0]?.t||0,n.k?0:now),end=+n.de||n.dark.at(-1)?.t+H;
-  for(let t=Math.ceil(start/S)*S;t+S<=end;t+=S){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+S/2,m=A.Equator('Moon',new Date(mt),obs,false,true);slots.push({t,mt,sky:h?.score??50,moon:h?.moon||-1,m})}
-  const list=[];
-  for(const c of CAT){if(kind&&c.k!==kind)continue;
-    const p=slots.map(s=>{const{alt,az}=horiz(obs,c.ra,c.dec,s.mt),rot=Math.abs(15.04*Math.cos(pos.lat*R)*Math.cos(az*R)/Math.cos(alt*R));
-      const sep=Math.acos(Math.min(1,Math.sin(c.dec*R)*Math.sin(s.m.dec*R)+Math.cos(c.dec*R)*Math.cos(s.m.dec*R)*Math.cos((c.ra-s.m.ra)*15*R)))/R;
-      const lune=s.moon>0?n.illum/100*(c.k==='n'?.35:.8)*(sep<30?1.2:sep<60?1:.75):0;
-      const q=alt<min?0:Math.sin(alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))*(.25+.75*s.sky/100);return{...s,alt,rot,sep,q}});
-    const N=Math.min(4,p.length);let best=null;for(let i=0;N&&i+N<=p.length;i++){const w=p.slice(i,i+N);if(w.some(x=>!x.q))continue;const q=w.reduce((a,x)=>a+x.q,0)/N;if(!best||q>best.q)best={q,w}}
-    if(best)list.push({c,...best})}
+  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,slots=slotsOf(n,obs),list=[];
+  for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.m===mount);$('tg').className=mount;
+  $('ti').textContent=mount==='eq'?'Les mieux placées. En équatorial, le champ ne tourne pas : tu peux viser haut et poser plus longtemps, si la mise en station est bonne.':'Les mieux placées, avec une pose adaptée à la rotation de champ en azimutal.';
+  for(const c of CAT){if(kind&&c.k!==kind)continue;const b=rate(c,slots,obs,n,min);if(b)list.push({c,...b})}
   list.sort((a,b)=>b.q-a.q);
-  const rg=(a,b,u)=>Math.round(a)===Math.round(b)?Math.round(a)+u:`${Math.round(a)} → ${Math.round(b)}${u}`;
-  const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),px=s=>mx*R/3600*s*2203,e=[30,20,10].find(s=>px(s)<=2)||10,up=w.some(x=>x.moon>0);
-    const add=(l,v,sm)=>{const d=el('td',v);d.dataset.l=l;if(sm)d.append(el('small',sm));r.append(d)};
-    add('',c.n,`taille ${String(c.s).replace('.',',')}′`);add('Créneau',`${hh(w[0].t)} – ${hh(w.at(-1).t+S)}`);add('Hauteur',rg(w[0].alt,w.at(-1).alt,'°'));add('Rotation',mx<1?'< 1°/h':'max '+Math.round(mx)+'°/h');
-    add('Pose',e+' s',px(e)>2?`filé d’environ ${Math.round(px(e))} px`:'');add('Filtre',c.k==='n'?'Double bande':'UV/IR-cut');add('Lune',up?`à ${Math.round(Math.min(...w.map(x=>x.sep)))}°`:'couchée');return r});
-  if(!rows.length){const r=el('tr'),d=el('td',slots.length?'Aucune cible du catalogue ne reste assez haute. Baisse la hauteur minimale.':'Plus de nuit noire à exploiter pour cette date.');d.colSpan=7;r.append(d);rows.push(r)}
+  const rg=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a)+'°':`${Math.round(a)} → ${Math.round(b)}°`;
+  const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),P=pose(c,w);
+    const add=(l,v,sm,cl)=>{const d=el('td',null,cl);d.append(v);d.dataset.l=l;if(sm)d.append(el('small',sm));r.append(d)};
+    const b=el('button',c.n);b.onclick=()=>{choose(c);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})};
+    add('',b,`taille ${String(c.s).replace('.',',')}′`);add('Créneau',`${hh(w[0].t)} – ${hh(w.at(-1).t+STEP)}`);add('Hauteur',rg(w[0].alt,w.at(-1).alt));add('Rotation',mx<1?'< 1°/h':'max '+Math.round(mx)+'°/h','','rot');
+    add('Pose',P.t,P.s);add('Filtre',filtre(c));add('Lune',w.some(x=>x.moon>0)?`à ${Math.round(Math.min(...w.map(x=>x.sep)))}°`:'couchée');return r});
+  if(!rows.length){const r=el('tr'),d=el('td',slots.length?'Aucune cible ne reste assez haute. Baisse la hauteur minimale.':'Plus de nuit noire à exploiter pour cette date.');d.colSpan=7;r.append(d);rows.push(r)}
   $('tg').tBodies[0].replaceChildren(...rows);
+  if(!mine&&list[0])mine=list[0].c;card(n);
+}
+function choose(c){mine=c;store.set('mine',c.n);$('tq').value='';$('th').replaceChildren();if(nights[sel])card(nights[sel])}
+
+// ---- Fiche de la cible choisie : disponibilité, lever, coucher, courbe de hauteur
+let view=null;
+function card(n){
+  $('card').hidden=!mine;if(!mine)return;
+  const c=mine,obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,n0=n.id,lim=c.b?-6:n.kind==='noire'?-18:-12,S=5*6e4,P=[];
+  for(let t=n0;t<=n0+D;t+=S){const q=pos3(obs,c,t);P.push({t,alt:q.alt,sun:body(obs,'Sun',t),moon:c.b==='Moon'?null:body(obs,'Moon',t)})}
+  if(!c.b)A.DefineStar('Star1',c.ra,c.dec,1000);const B=c.b||'Star1',at=d=>A.SearchRiseSet(B,obs,d,new Date(n0),1)?.date;
+  const rise=at(1),set=at(-1),up=P.some(p=>p.alt>0),top=A.SearchHourAngle(B,obs,0,new Date(n0)),now=n.k?0:Date.now();
+  // périodes de nuit où la cible dépasse la hauteur minimale
+  const seg=[];let g=null;for(const p of P){const ok=p.sun<lim&&p.alt>=min&&p.t>=now-S;p.ok=ok;if(ok){if(!g)seg.push(g={a:p.t,b:p.t});g.b=p.t}else g=null}
+  const good=seg.filter(x=>x.b-x.a>=30*6e4),dur=good.reduce((a,x)=>a+x.b-x.a,0),night=P.filter(p=>p.sun<lim&&p.t>=now-S),peak=night.length?night.reduce((a,p)=>p.alt>a.alt?p:a):null;
+  const hd=m=>{const x=Math.round(m/6e4);return x>=60?`${Math.floor(x/60)} h${x%60?' '+String(x%60).padStart(2,'0'):''}`:x+' min'};
+  $('cn').textContent=`${c.n}, ${KIND[c.k]}${c.s?`, taille ${String(c.s).replace('.',',')}′`:''}`;
+  $('cv').textContent=good.length?'Disponible '+good.map(x=>`de ${hh(x.a)} à ${hh(x.b)}`).join(' et '):'Pas disponible cette nuit';
+  let w='';
+  if(!good.length)w=!up?'Elle ne se lève pas à cette latitude.':!night.length?'La nuit est terminée pour cette date.':peak.alt<=0?'Elle est sous l’horizon pendant toute la nuit.':peak.alt>=min?'Elle ne dépasse la hauteur minimale que moins de 30 minutes.':`Elle ne dépasse pas ${Math.round(peak.alt)}° pendant la nuit, sous ta limite de ${min}°.`;
+  else{const hs=n.hs.filter(h=>h.cloud!=null&&good.some(x=>Math.min(h.t+H,x.b)-Math.max(h.t,x.a)>=H/2));w=`${hd(dur)} exploitables au-dessus de ${min}°. `;
+    if(hs.length){const m=100-hs.reduce((a,h)=>a+h.cloud,0)/hs.length,bh=hs.reduce((a,h)=>h.cloud<a.cloud?h:a);w+=`Ciel prévu : ${Math.round(m)} % dégagé en moyenne${100-bh.cloud-m>10?`, au mieux ${Math.round(100-bh.cloud)} % vers ${hh(bh.t)}`:''}.`}else w+='Pas encore de prévision du ciel pour ces heures.'}
+  $('cw').textContent=w;
+  const b=rate(c,slotsOf(n,obs),obs,n,min),F=[];
+  if(up)F.push(rise?[hh(rise),'lever']:['Toujours levée','ne se couche jamais']);if(up&&set)F.push([hh(set),'coucher']);
+  if(up)F.push([`${Math.round(top.hor.altitude)}° à ${hh(top.time.date)}`,'point le plus haut']);
+  if(b){const p=pose(c,b.w);F.push([`${hh(b.w[0].t)} – ${hh(b.w.at(-1).t+STEP)}`,'meilleur créneau de 2 h'],[p.t,'pose'+(p.s?`, ${p.s}`:'')]);if(!c.b){F.push([filtre(c),'filtre']);if(mount==='az')F.push([`${Math.round(Math.max(...b.w.map(x=>x.rot)))}°/h`,'rotation de champ maximale'])}
+    if(c.b!=='Moon')F.push(b.w.some(x=>x.moon>0)?[`${Math.round(Math.min(...b.w.map(x=>x.sep)))}°`,`de la Lune (éclairée à ${n.illum} %)`]:['Couchée','Lune pendant le créneau'])}
+  $('cf').replaceChildren(...F.map(([a,l])=>{const d=el('div');d.append(el('b',a),l);return d}));
+  $('lm').hidden=c.b==='Moon';view={n,P,rise,set,top:up?top:null,min,lim,c};curve();
+}
+function curve(){
+  const s=$('curve');if(!view||!s.clientWidth)return;const{n,P,rise,set,top,min,lim,c}=view,W=s.clientWidth,T=22,B=236,L=30,n0=n.id,x=t=>L+(W-L)*(t-n0)/D,y=a=>B-(B-T)*Math.max(0,a)/90,out=[];
+  s.setAttribute('aria-label',`Hauteur de ${c.n} de midi à midi. ${$('cv').textContent}.`);
+  const band=(f,fill)=>{let a=null;P.forEach((p,i)=>{const o=f(p);if(o&&a==null)a=p.t;if(a!=null&&(!o||i===P.length-1)){out.push(sv('rect',{x:x(a),y:T,width:x(p.t)-x(a),height:B-T,fill}));a=null}})};
+  out.push(sv('rect',{x:L,y:T,width:W-L,height:B-T,fill:'#3a3f78'}));band(p=>p.sun<0,'#24265a');band(p=>p.sun<-18,'#0b0c1f');
+  for(const a of[0,30,60,90]){out.push(sv('line',{x1:L,x2:W,y1:y(a),y2:y(a),stroke:'#4a4c80','stroke-width':1,opacity:.6}),sv('text',{x:L-5,y:y(a)+4,'text-anchor':'end'},a+'°'))}
+  const path=(k)=>{let d='',on=0;for(const p of P){if(p[k]>=0){d+=(on?'L':'M')+x(p.t).toFixed(1)+','+y(p[k]).toFixed(1);on=1}else on=0}return d};
+  let a=null;P.forEach((p,i)=>{if(p.ok&&a==null)a=i;if(a!=null&&(!p.ok||i===P.length-1)){const q=P.slice(a,p.ok?i+1:i);if(q.length>1)out.push(sv('path',{fill:'#74e0cf',opacity:.45,d:`M${x(q[0].t)},${B}`+q.map(z=>`L${x(z.t).toFixed(1)},${y(z.alt).toFixed(1)}`).join('')+`L${x(q.at(-1).t)},${B}z`}));a=null}});
+  out.push(sv('line',{x1:L,x2:W,y1:y(min),y2:y(min),stroke:'#74e0cf','stroke-dasharray':'5 5'}));
+  if(c.b!=='Moon')out.push(sv('path',{d:path('moon'),fill:'none',stroke:'#c9b8ff','stroke-width':2,'stroke-dasharray':'2 5','stroke-linecap':'round'}));
+  out.push(sv('path',{d:path('alt'),fill:'none',stroke:'#f3f1fa','stroke-width':2.5,'stroke-linejoin':'round'}));
+  const small=W<560,dot=(t,al,txt,dy,side=0)=>{const X=x(+t),an=side<0&&X>L+90?'end':side>0&&X<W-100?'start':X<L+60?'start':X>W-60?'end':side<0?'start':side>0?'end':'middle';out.push(sv('circle',{cx:X,cy:y(al),r:5,fill:'#f3f1fa',stroke:'#0b0c1f','stroke-width':2}),sv('text',{x:X+(an==='end'?-9:an==='start'?9:0),y:y(al)+dy,'text-anchor':an,class:'v',style:'paint-order:stroke;stroke:#0b0c1f;stroke-width:4px'},txt))};
+  if(rise)dot(rise,0,(small?'↑ ':'Lever ')+hh(rise),-8,-1);if(set)dot(set,0,(small?'↓ ':'Coucher ')+hh(set),-8,1);if(top)dot(top.time.date,top.hor.altitude,`${Math.round(top.hor.altitude)}°`,top.hor.altitude>80?20:-10);
+  if(Date.now()>n0&&Date.now()<n0+D){const X=x(Date.now());out.push(sv('line',{x1:X,x2:X,y1:T,y2:B,stroke:'#ff86a5','stroke-width':1.5}),sv('text',{x:X,y:14,'text-anchor':X<50?'start':'middle'},'maintenant'))}
+  // nuages prévus heure par heure, sous la courbe
+  for(const h of n.hs)if(h.cloud!=null)out.push(sv('rect',{x:x(h.t)+.5,y:B+6,width:Math.max(1,x(h.t+H)-x(h.t)-1),height:12,fill:ramp(h.cloud)}));
+  if(n.hs.length&&!small)out.push(sv('text',{x:x(n.hs[0].t)-6,y:B+17,'text-anchor':'end'},'nuages'));
+  for(let t=n0;t<=n0+D;t+=H){const q=hr(t);if(q%(small?6:3)===0){const X=x(t);out.push(sv('text',{x:X,y:B+38,'text-anchor':X<L+12?'start':X>W-14?'end':'middle'},q+'h'))}}
+  const cur=sv('line',{y1:T,y2:B,stroke:'#fff',opacity:0}),hit=sv('rect',{x:L,y:T,width:W-L,height:B-T+20,fill:'transparent'});out.push(cur,hit);
+  hit.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),i=Math.max(0,Math.min(P.length-1,Math.round((e.clientX-r.left-L)/(W-L)*(P.length-1)))),p=P[i],h=n.hs.find(h=>p.t>=h.t&&p.t<h.t+H),X=x(p.t);cur.setAttribute('x1',X);cur.setAttribute('x2',X);cur.setAttribute('opacity',.7);
+    const T2=$('tip');T2.textContent=`${hh(p.t)}\n${p.alt>0?`${Math.round(p.alt)}° de haut`:'sous l’horizon'}${h?.cloud!=null?`\n${Math.round(h.cloud)} % de nuages`:''}`;T2.hidden=false;T2.style.left=Math.max(8,Math.min(innerWidth-T2.offsetWidth-8,e.clientX+14))+'px';T2.style.top=Math.max(8,e.clientY-T2.offsetHeight-12)+'px'});
+  hit.addEventListener('pointerleave',()=>{cur.setAttribute('opacity',0);$('tip').hidden=true});
+  s.replaceChildren(...out);
+}
+function find(q){
+  const k=norm(q),z=k.replace(/ /g,'');if(!z)return[];
+  return ALL.map((c,i)=>{const n=norm(c.n+' '+(c.al||'')),w=n.split(' ');
+    const num=/^(m|ngc|ic)\d+$/.test(z),id=num&&w.some((x,j)=>x+(w[j+1]||'')===z||x===z);
+    const r=id?0:num?9:n.startsWith(k)?1:k.split(' ').every(x=>w.some(y=>y.startsWith(x)))?2:z.length>3&&n.replace(/ /g,'').includes(z)?3:9;return{c,r,i}}).filter(x=>x.r<9).sort((a,b)=>a.r-b.r||a.i-b.i).slice(0,8).map(x=>x.c);
 }
 function windy(){
   const{lat,lon}=pos,p=layer==='satellite'?'satellite':layer==='radar'?'radar':$('mod').value;
@@ -392,7 +488,7 @@ function windy(){
 
 // ---- Position
 function go(p){pos=p;store.set('pos',p);data=null;base=null;nights=[];sel=0;$('hits').replaceChildren();$('q').value='';$('verdict').textContent='Chargement des prévisions…';$('why').textContent='';
-  for(const i of['nights','facts','heat','chart'])$(i).replaceChildren();$('tg').tBodies[0].replaceChildren();windy();tick()}
+  for(const i of['nights','facts','heat','chart'])$(i).replaceChildren();$('tg').tBodies[0].replaceChildren();$('card').hidden=true;windy();tick()}
 const say=t=>$('hits').replaceChildren(el('span',t,'err'));
 $('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
   const m=q.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[;,]\s*|\s+)(-?\d+(?:[.,]\d+)?)$/);
@@ -406,8 +502,13 @@ $('geo').onclick=()=>{if(!navigator.geolocation)return say('Ce navigateur ne don
   navigator.geolocation.getCurrentPosition(p=>go({n:'Ma position',lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3)}),()=>say('Position refusée ou indisponible. Saisis une ville ou des coordonnées.'),{timeout:15000})};
 const red=v=>{$('red').hidden=!v;$('redb').setAttribute('aria-pressed',!!v);store.set('red',v)};
 $('redb').onclick=()=>red($('red').hidden);red(store.get('red'));
-$('more').onclick=()=>{const o=$('more').getAttribute('aria-expanded')!=='true';$('more').setAttribute('aria-expanded',o);$('more').textContent=o?'Voir moins':'Voir plus de cibles';targets(nights[sel])};
-$('now').onclick=()=>tick();$('mod').onchange=windy;for(const i of['kind','min'])$(i).onchange=()=>nights[sel]&&targets(nights[sel]);
+$('more').onclick=()=>{const o=$('more').getAttribute('aria-expanded')!=='true';$('more').setAttribute('aria-expanded',o);$('more').textContent=o?'Voir moins':'Voir plus d’idées';targets(nights[sel])};
+$('now').onclick=()=>tick();$('mod').onchange=windy;for(const i of['kind','min'])$(i).onchange=()=>{if(i==='min')store.set('min',$('min').value);if(nights[sel])targets(nights[sel])};
+if(store.get('min'))$('min').value=store.get('min');if(!$('min').value)$('min').value='30';
+for(const b of document.querySelectorAll('.seg button')){b.setAttribute('aria-pressed',b.dataset.m===mount);b.onclick=()=>{mount=b.dataset.m;store.set('mount',mount);if(nights[sel])targets(nights[sel])}}
+const hits=()=>{const q=$('tq').value,r=find(q);$('th').replaceChildren(...(r.length?r.map(c=>{const b=el('button',c.n);b.type='button';b.onclick=()=>choose(c);return b}):norm(q)?[el('span','Aucun objet trouvé. Essaie son numéro, par exemple M42 ou NGC 7000.','mut')]:[]));return r};
+$('tq').oninput=hits;$('tf').onsubmit=e=>{e.preventDefault();const r=hits();if(r[0])choose(r[0])};
+const rc=new ResizeObserver(curve);rc.observe($('curve'));
 const ro=new ResizeObserver(draw);ro.observe($('chart'));const rs=new ResizeObserver(sky);rs.observe($('stars'));
 $('key').append(el('span','0 %'),...[0,20,40,60,80,100].map(c=>{const i=el('i');i.style.background=ramp(c);return i}),el('span','100 % de nuages'));
 const c=store.get('cache');if(c&&c.key===pos.lat+','+pos.lon&&c.mt&&Date.now()-c.at<KEEP){data=c;build();render()}
