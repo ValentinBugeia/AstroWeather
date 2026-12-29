@@ -1668,7 +1668,7 @@ let obst=store.get(okey())||Array(8).fill(0);
 const wall=az=>obst[Math.round(az/45)%8],floorAt=(az,min)=>Math.max(min,wall(az));
 function slotsOf(n,obs){
   const start=Math.max(+n.ds||n.dark[0]?.t||0,n.k?0:Date.now()),end=+n.de||n.dark.at(-1)?.t+H,o=[];
-  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,gust:h?.gust,wind:h?.wind,temp:h?.temp,sp:h?.temp==null||h.dew==null?null:h.sp,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
+  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,cl:h?.cloud,gust:h?.gust,wind:h?.wind,temp:h?.temp,sp:h?.temp==null||h.dew==null?null:h.sp,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
   return o;
 }
 const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m.dec*R)+Math.cos(p.dec*R)*Math.cos(m.dec*R)*Math.cos((p.ra-m.ra)*15*R))))/R;
@@ -1882,9 +1882,9 @@ function program(n){
     d.append(x);return d};
   qplan={name:'Plan '+fmt(n.id,{day:'numeric',month:'short'}),list:[]};
   let lowP=null; // l'app n'a qu'une pose pour toute la nuit : la cible la plus exigeante décide
-  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),W=windows(c,n,obs,min);
+  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),cs=sl.slice(o.i,o.i+r.L).filter(x=>x.cl!=null),sky=cs.length?`ciel dégagé à ${Math.round(100-cs.reduce((a,x)=>a+x.cl,0)/cs.length)} %`:'',W=windows(c,n,obs,min); // sky : information seulement
     if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:fkey(c)==='lp',start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
-    const d=line(c,`${hh(a)} – ${hh(e)}`,[W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':''].filter(Boolean).join(', '));if(!c.b){const pa=poseAdv(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min));if(!lowP||pa<lowP.s)lowP={s:pa,n:c.n};const a=el('small',`Conseillé : ${fadv(c)==='lp'?'filtre LP':'sans LP'}${mosaic(c)?', cadrage en mosaïque':''}`,'adv');
+    const d=line(c,`${hh(a)} – ${hh(e)}`,[sky,W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':''].filter(Boolean).join(', '));if(!c.b){const pa=poseAdv(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min));if(!lowP||pa<lowP.s)lowP={s:pa,n:c.n};const a=el('small',`Conseillé : ${fadv(c)==='lp'?'filtre LP':'sans LP'}${mosaic(c)?', cadrage en mosaïque':''}`,'adv');
       if(fkey(c)!==fadv(c)){const b=el('button','remettre','lk');b.setAttribute('aria-label','Remettre le filtre conseillé pour '+c.n);b.onclick=()=>{const{[c.n]:x,...f}=filtSet;filtSet=f;store.set('filt',f);targets(nights[sel])};a.append(' · ',b)}d.children[1].append(a)}
     d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
   $('pn').hidden=!r.out.length;if(r.out.length)before(sl.slice(r.out[0].i,r.out.at(-1).i+r.L),lowP);
