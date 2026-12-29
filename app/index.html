@@ -1557,10 +1557,10 @@ function watch(){
   const n=nights[0];if(!desk||!n)return;
   desk.status(`${pos.n} : ${$('verdict').dataset.t||''}${n.clear==null?'':` (ciel ${n.clear} % dégagé)`}`);
   const sure=n.live.length&&n.live.filter(h=>h.n>=3).length>=n.live.length/2;if(!sure)return;
-  const now=n.best&&n.best.hs.length>=2&&n.best.sp<=60?'ok':n.best?null:'no';if(!now)return;
+  const now=n.best&&n.best.hs.length>=2&&n.best.sp<=60&&gale(n.best.hs).v!==2?'ok':n.best?null:'no';if(!now)return;
   const k=data.key+'|'+n.id,p=store.get('watch');if(p?.k===k&&p.v===now)return;
   store.set('watch',{k,v:now});
-  if(now==='ok')desk.alert('Ciel favorable cette nuit',`${pos.n} : ${$('verdict').dataset.t}. Ciel ${n.clear} % dégagé.${gale(n.best.hs).v===2?' Vent trop fort pour le Seestar.':''}`);
+  if(now==='ok')desk.alert('Ciel favorable cette nuit',`${pos.n} : ${$('verdict').dataset.t}. Ciel ${n.clear} % dégagé.`);
   else if(p?.k===k)desk.alert('Le ciel se bouche',`${pos.n} : plus de bon créneau prévu cette nuit.`);
 }
 
@@ -1583,7 +1583,7 @@ function render(){
     const sp=b.sp;
     w=few?'Trop peu de modèles ont répondu pour trancher (moins de trois sur une partie du créneau). Vérifie sur la carte Windy. ':sp>60?`Les modèles se contredisent. ${camps(b.hs)}`:sp<=30?'Les modèles sont d’accord sur ce créneau. ':'Les modèles diffèrent un peu sur ce créneau. ';
   }else{const h=n.live.reduce((a,x)=>x.score>a.score?x:a);v='Nuit peu favorable';w=`L’heure la moins mauvaise est ${hh(h.t)}, avec ${pct(h.cloud)} de nuages. `}
-  if(b&&gale(b.hs).v===2)w='Attention, vent trop fort pour le Seestar. '+w;
+  if(b&&gale(b.hs).v===2){w=`${v} pour les nuages, mais le vent dépasse la limite du Seestar. `+w;v='Dégagé, mais trop de vent'}
   if(sel===0)$('verdict').dataset.t=v;
   if(n.k>=6)w+='À cette échéance, la prévision est très incertaine. ';else if(n.k>=3)w+='À cette échéance, ce n’est qu’une tendance. ';
   if(n.delta!=null)w+=Math.abs(n.delta)<3?`Prévision stable depuis ${hh(n.since)}.`:`Depuis ${hh(n.since)}, la couverture prévue a ${n.delta>0?'augmenté':'baissé'} de ${Math.abs(n.delta)} points.`;
