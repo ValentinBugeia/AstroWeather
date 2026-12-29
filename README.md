@@ -34,3 +34,7 @@ Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et le
 - Meilleure nuit parmi les 10 prochaines et programme de la nuit (8 cibles au plus), avec horaire, durée et filtre à reporter dans le mode Plan de l'app Seestar.
 
 Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
+
+### QR code (essai)
+
+« Essayer le QR code Seestar » dépose le plan sur le service de partage de ZWO, qui n'est pas documenté et peut changer. Rien n'est envoyé sans clic, la position n'est pas transmise, mais toute personne ayant le code peut lire le plan. Protocole décrit par [seestarpy](https://github.com/astronomyk/seestarpy).

@@ -65,6 +65,7 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .ob{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}#og{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}#og label{display:flex;gap:10px;align-items:center;justify-content:space-between}#oc{width:260px;height:260px}#oc text{fill:var(--ink);font-size:13px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
 #nl button{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;min-height:30px;padding:2px 8px;border:0;background:none;text-align:left;font-size:14px;border-radius:6px}#nl button:hover,#nl button[aria-current=true]{background:#24265a}#nl i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7d7bb0;min-width:2px}#nl .top i{background:var(--go)}#nl .top{font-weight:700}#nl b{text-align:right;font-weight:inherit}
+#qz{margin-top:20px}#qm{margin:8px 0;font-size:14px}#qi{width:260px;height:260px;background:#fff;border-radius:8px}
 .prog{display:grid;grid-template-columns:190px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:22px;line-height:1.25}.prog .lk{font-size:20px;font-weight:600}.prog b small{font-weight:400}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
@@ -116,6 +117,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div></div>
 <p class="mut use"><span id="us"></span> <button type="button" class="lk" data-set>Modifier</button></p></div>
 <div id="p-prog" role="tabpanel" aria-labelledby="t-prog" data-p="prog" hidden><h2>Programme de la nuit</h2><p class="mut" id="pt"></p><div id="pl"></div>
+<div id="qz" hidden><button type="button" id="qb">Essayer le QR code Seestar</button><p class="mut" id="qm" role="status"></p><img id="qi" alt="QR code du plan, à scanner dans l’app Seestar" hidden></div>
 <h2 class="gap">Idées pour cette nuit</h2><p class="mut" id="ti"></p>
 <div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
 <table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th class="rot">Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus d'idées</button>
@@ -553,6 +555,12 @@ function windows(c,n,obs,min){
 }
 const span=w=>w.map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de ');
 const dur=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?' '+z2(m%60):''}`,z2=x=>String(x).padStart(2,'0');
+// Essai de QR code : rien n'est envoyé sans clic. La position n'est pas transmise.
+let qplan=null,qkey='';
+function qrReset(){const k=JSON.stringify(qplan);$('qz').hidden=!window.desk?.qr||!qplan?.list.length;if(k===qkey)return;qkey=k;$('qi').hidden=true;$('qi').removeAttribute('src');$('qb').disabled=false;
+  $('qm').textContent='Le plan (cibles, coordonnées, horaires) sera déposé sur le serveur de ZWO. Toute personne ayant le code pourra le lire, et il ne pourra pas être supprimé.'}
+async function qrMake(){const k=qkey;$('qb').disabled=true;$('qm').textContent='Envoi du plan…';const u=await desk.qr(qplan.name,qplan.list).catch(()=>null);if(k!==qkey)return;$('qb').disabled=!!u;
+  $('qm').textContent=u?'Dans l’app Seestar : Plan, puis Importer, et scanne ce code. Vérifie les horaires avant de lancer.':'Le service de ZWO n’a pas répondu comme prévu. Reporte le plan à l’œil.';if(u){$('qi').src=u;$('qi').hidden=false}}
 function toggle(c){plan=plan.includes(c.n)?plan.filter(n=>n!==c.n):plan.length<8?[...plan,c.n]:plan;store.set('plan',plan);if(nights[sel]){card(nights[sel]);program(nights[sel])}}
 function schedule(Q,S){
   const T=Q.length;if(!T||!S)return{L:0,out:[]};let best=null;
@@ -567,16 +575,18 @@ function schedule(Q,S){
 function program(n){
   $('t-prog').textContent=plan.length?`Programme (${plan.length})`:'Programme';
   const box=$('pl'),L=plan.map(x=>ALL.find(c=>c.n===x));
-  if(!L.length){box.replaceChildren();$('pt').textContent='Vide. Choisis une cible dans les idées ci-dessous ou dans « Ma cible », puis « Ajouter au programme » : le logiciel les range dans le bon ordre.';return}
+  if(!L.length){qplan=null;qrReset();box.replaceChildren();$('pt').textContent='Vide. Choisis une cible dans les idées ci-dessous ou dans « Ma cible », puis « Ajouter au programme » : le logiciel les range dans le bon ordre.';return}
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs);
   const Q=L.map(c=>{const o=[];rateAll(c,sl,obs,n,min).forEach(x=>o.push(x.q));return o}),r=schedule(Q,sl.length),done=new Set(r.out.map(o=>o.t));
   $('pt').textContent=r.out.length?`${label(n)} : ${r.L/2>=1?String(r.L/2).replace('.',',')+' h':''} par cible.${n.best?'':' Le ciel est annoncé peu favorable.'}`:`${label(n)} : aucune de ces cibles n’est exploitable pendant une heure.`;
   const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m);
     if(!c.b&&!cl){const f=el('select');f.setAttribute('aria-label','Filtre pour '+c.n);for(const k in FILT){const o=el('option',FILT[k]);o.value=k;f.append(o)}f.value=fkey(c);f.onchange=()=>{filtSet={...filtSet,[c.n]:f.value};store.set('filt',filtSet);targets(nights[sel])};d.append(f)}else d.append(el('span'));
     d.append(x);return d};
+  qplan={name:'Plan '+fmt(n.id,{day:'numeric',month:'short'}),list:[]};
   const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),W=windows(c,n,obs,min);
+    if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:fkey(c)==='lp',start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
     const d=line(c,`${hh(a)} – ${hh(e)}`,[c.b?'à lancer à la main, en mode système solaire':'pose '+p.t+(p.s?` (${p.s})`:''),W.length?`possible de ${span(W)}`:''].filter(Boolean).join(', '));d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
-  box.replaceChildren(...rows,...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
+  qrReset();box.replaceChildren(...rows,...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
 }
 function find(q){
   const k=norm(q),z=k.replace(/ /g,'');if(!z)return[];
@@ -619,7 +629,7 @@ const TABS=['ciel','cible','prog'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;scrollTo(0,0)}
 for(const t of TABS){$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const x=TABS[(TABS.indexOf(t)+d+3)%3];tab(x);$('t-'+x).focus()}}}
 const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o){scrollTo(0,0);$('set').querySelector('.seg button').focus()}else $('setb').focus()};
-$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
+$('qb').onclick=qrMake;$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
 obstForm();const rf=new ResizeObserver(()=>mine&&frame(mine));rf.observe($('fr'));
 const rc=new ResizeObserver(curve);rc.observe($('curve'));
