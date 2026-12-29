@@ -22,6 +22,10 @@ Licence GPL-2.0, imposée par la bibliothèque de lecture `@openmeteo/file-reade
 
 Données : Open-Meteo (CC BY 4.0), MET Norway (CC BY 4.0), carte Windy. Astronomie : Astronomy Engine (MIT).
 
+## Écran
+
+Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et les obstacles sont dans « Réglages ».
+
 ## Cibles
 
 - Monture azimutale ou équatoriale, recherche parmi près de 1000 objets, courbe de lever et coucher.

@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:var(--go);color:#08201d;border-color:var(--
 .stat{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;color:var(--mut);font-size:14px;padding-top:14px}
 .err{color:var(--warn)}
 #nights{display:flex;gap:8px;padding:8px 0 8px}
-#nights button{flex:none;min-width:150px;padding:8px 12px;text-align:left;line-height:1.3}
+#nights button{flex:1 0 104px;padding:8px 10px;text-align:left;line-height:1.3;font-size:14px}
 #nights b{display:block;font-size:20px}
 h1,h2,#nights b,summary{font-family:"Avenir Next",Avenir,Futura,"Century Gothic","URW Gothic",Montserrat,system-ui,sans-serif}
 .sky{position:relative;overflow:hidden;background:#090a18;min-height:400px}
@@ -66,7 +66,12 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
 #nl button{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;min-height:30px;padding:2px 8px;border:0;background:none;text-align:left;font-size:14px;border-radius:6px}#nl button:hover,#nl button[aria-current=true]{background:#24265a}#nl i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7d7bb0;min-width:2px}#nl .top i{background:var(--go)}#nl .top{font-weight:700}#nl b{text-align:right;font-weight:inherit}
 .prog{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:18px}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
-@media(max-width:480px){#og{grid-template-columns:minmax(0,1fr);width:100%}}
+.tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
+header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--band);padding:20px 0 24px}#set h3{margin-top:20px}#setb[aria-expanded=true]{border-color:var(--go)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gap{margin-top:40px}#p-cible,#p-prog{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
+.lk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}.lk:focus-visible{outline:3px solid var(--go)}
+@media(max-width:480px){.tabs button{flex:1 1 auto;padding:0 6px;font-size:16px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog b{grid-column:1/-1}}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#eef3f5;color:#0b0b1c;padding:10px 12px;border-radius:8px;font-size:14px;max-width:270px;white-space:pre-line}
 #tip[hidden],#red[hidden]{display:none}
@@ -75,10 +80,15 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 @media(max-width:640px){#tg thead{display:none}#tg tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid var(--line)}#tg td{border:0;padding:3px 8px 3px 0}#tg td:first-child{grid-column:1/-1;font-size:18px}#tg td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 </style></head><body>
 <header><div class="w"><strong>Météo astrophoto</strong>
-<form id="f"><input type="text" id="q" aria-label="Ville ou coordonnées" placeholder="Ville, ou 43.078, 5.929" autocomplete="off"><button>Chercher</button><button type="button" id="geo">Ma position</button><button type="button" id="redb" aria-pressed="false">Mode rouge</button></form></div>
-<div class="w"><div id="hits"></div></div></header>
+<form id="f"><input type="text" id="q" aria-label="Ville ou coordonnées" placeholder="Ville, ou 43.078, 5.929" autocomplete="off"><button>Chercher</button><button type="button" id="geo">Ma position</button><button type="button" id="setb" aria-expanded="false" aria-controls="set">Réglages</button><button type="button" id="redb" aria-pressed="false">Mode rouge</button></form></div>
+<div class="w"><div id="hits"></div></div>
+<div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Ciel</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Programme</button></div></header>
+<div id="set" hidden><div class="w"><h2>Réglages</h2>
+<div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
+<div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
+<button type="button" id="setx">Fermer les réglages</button></div></div>
 <main>
-<div class="sky"><canvas id="stars" aria-hidden="true"></canvas>
+<div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
 <svg id="moon" viewBox="-60 -60 120 120" role="img"></svg>
 <svg class="land" viewBox="0 0 1200 230" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <path fill="#15163a" d="M0 170Q160 110 330 150T640 128T930 150T1200 104V230H0z"/>
@@ -89,21 +99,8 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 <div class="w"><div class="stat"><span id="place"></span><span id="upd" role="status"></span><button id="now">Actualiser</button></div>
 <h1 id="verdict">Chargement des prévisions…</h1><p id="why"></p></div></div>
 <div class="w"><div id="nights" class="scroll"></div>
-<svg id="chart" role="group" aria-label="Part de ciel dégagé heure par heure"></svg>
+<div id="p-ciel" role="tabpanel" aria-labelledby="t-ciel" data-p="ciel"><svg id="chart" role="group" aria-label="Part de ciel dégagé heure par heure"></svg>
 <div id="facts"></div>
-<section><h2>Cibles de la nuit</h2>
-<div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
-<details id="obs"><summary>Mes obstacles <span id="os" class="mut"></span></summary><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></details>
-<h3>Ma cible</h3>
-<form id="tf" class="pick" role="search"><input type="text" id="tq" aria-label="Chercher une cible" placeholder="Nom ou numéro : Rosette, M42, NGC 7000, Jupiter…" autocomplete="off"></form><div id="th" class="row" aria-live="polite"></div>
-<div id="card" hidden><p id="cn"></p><p id="cv"></p><p id="cw" class="mut"></p><svg id="curve" role="img"></svg><div class="mut leg"><span><i style="background:#74e0cf"></i>exploitable</span><span><i style="background:#f3f1fa;height:3px"></i>hauteur de la cible</span><span id="lm"><i style="background:#c9b8ff;height:3px"></i>Lune</span></div><div id="cf" class="facts"></div>
-<div class="duo"><div><h4>Cadrage</h4><p id="ft"></p><svg id="fr" role="img" aria-label="Taille de la cible dans le champ du Seestar S50 Pro"></svg></div>
-<div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div>
-<button id="add"></button></div>
-<h3>Programme de la nuit</h3><p class="mut" id="pt"></p><div id="pl"></div>
-<h3>Idées pour cette nuit</h3><p class="mut" id="ti"></p>
-<div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
-<table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th class="rot">Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus d'idées</button></section>
 <section><h2>La carte Windy en direct</h2><p class="mut">À regarder juste avant de sortir.</p>
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
@@ -111,6 +108,18 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 <div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
 <p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0).</p></details></section>
+</div>
+<div id="p-cible" role="tabpanel" aria-labelledby="t-cible" data-p="cible" hidden><h2 class="vh">Ma cible</h2>
+<form id="tf" class="pick" role="search"><input type="text" id="tq" aria-label="Chercher une cible" placeholder="Nom ou numéro : Rosette, M42, NGC 7000, Jupiter…" autocomplete="off"></form><div id="th" class="row" aria-live="polite"></div>
+<div id="card" hidden><p id="cn"></p><p id="cv"></p><p id="cw" class="mut"></p><button id="add"></button><svg id="curve" role="img"></svg><div class="mut leg"><span><i style="background:#74e0cf"></i>exploitable</span><span><i style="background:#f3f1fa;height:3px"></i>hauteur de la cible</span><span id="lm"><i style="background:#c9b8ff;height:3px"></i>Lune</span></div><div id="cf" class="facts"></div>
+<div class="duo"><div><h4>Cadrage</h4><p id="ft"></p><svg id="fr" role="img" aria-label="Taille de la cible dans le champ du Seestar S50 Pro"></svg></div>
+<div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div></div>
+<p class="mut use"><span id="us"></span> <button type="button" class="lk" data-set>Modifier</button></p></div>
+<div id="p-prog" role="tabpanel" aria-labelledby="t-prog" data-p="prog" hidden><h2>Programme de la nuit</h2><p class="mut" id="pt"></p><div id="pl"></div>
+<h2 class="gap">Idées pour cette nuit</h2><p class="mut" id="ti"></p>
+<div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
+<table id="tg"><thead><tr><th>Cible<th>Créneau<th>Hauteur<th class="rot">Rotation<th>Pose<th>Filtre<th>Lune</tr></thead><tbody></tbody></table><button id="more" aria-expanded="false">Voir plus d'idées</button>
+</div>
 </div></main><div id="tip" hidden></div><div id="red" hidden></div>
 <script>/*ASTRO*/</script>
 <script>{
@@ -314,7 +323,7 @@ const pct=x=>x==null?'–':Math.round(x)+' %';
 const label=n=>n.k===0?(n.id<Date.now()-D/2+0||hr(Date.now())<12&&n.id<Date.now()?'Cette nuit':'Ce soir'):fmt(n.id,{weekday:'short',day:'numeric'});
 function render(){
   status();const n=nights[sel];if(!n)return;
-  $('nights').replaceChildren(...nights.map((x,i)=>{const b=el('button',label(x));b.setAttribute('aria-pressed',i===sel);b.append(el('b',x.clear==null?'–':x.clear+' %'),'ciel dégagé',document.createElement('br'),x.conf?`fiabilité ${x.conf}`:'');b.onclick=()=>{sel=i;render()};return b}));
+  $('nights').replaceChildren(...nights.map((x,i)=>{const b=el('button',label(x));b.setAttribute('aria-pressed',i===sel);b.append(el('b',x.clear==null?'–':x.clear+' %'),'dégagé',document.createElement('br'),...(x.conf?['fiabilité',document.createElement('br'),x.conf]:[]));b.onclick=()=>{sel=i;render()};return b}));
   const b=n.best;let v,w='',few=0;
   if(!n.hs.length)v='Pas de nuit à cette latitude';
   else if(!n.live.length)v=n.dark.some(h=>h.score!=null)?'La nuit noire est terminée':'Pas encore de prévision pour cette nuit';
@@ -430,7 +439,7 @@ function targets(n){
   const rg=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a)+'°':`${Math.round(a)} → ${Math.round(b)}°`;
   const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),P=pose(c,w);
     const add=(l,v,sm,cl)=>{const d=el('td',null,cl);d.append(v);d.dataset.l=l;if(sm)d.append(el('small',sm));r.append(d)};
-    const b=el('button',c.n);b.onclick=()=>{choose(c);$('card').scrollIntoView({block:'nearest',behavior:'smooth'})};
+    const b=el('button',c.n);b.onclick=()=>{choose(c);tab('cible')};
     add('',b,`taille ${String(c.s).replace('.',',')}′`);add('Créneau',`${hh(w[0].t)} – ${hh(w.at(-1).t+STEP)}`);add('Hauteur',rg(w[0].alt,w.at(-1).alt));add('Rotation',mx<1?'< 1°/h':'max '+Math.round(mx)+'°/h','','rot');
     add('Pose',P.t,P.s);add('Filtre',filtre(c));add('Lune',w.some(x=>x.moon>0)?`à ${Math.round(Math.min(...w.map(x=>x.sep)))}°`:'couchée');return r});
   if(!rows.length){const r=el('tr'),d=el('td',slots.length?'Aucune cible ne reste assez haute. Baisse la hauteur minimale.':'Plus de nuit noire à exploiter pour cette date.');d.colSpan=7;r.append(d);rows.push(r)}
@@ -442,6 +451,7 @@ function choose(c){mine=c;store.set('mine',c.n);$('tq').value='';$('th').replace
 // ---- Fiche de la cible choisie : disponibilité, lever, coucher, courbe de hauteur
 let view=null;
 function card(n){
+  const no=obst.filter(Boolean).length;$('us').textContent=`Calculé pour une monture ${mount==='eq'?'équatoriale':'azimutale'}, au-dessus de ${$('min').value}°, ${no?`avec ${no} direction${no>1?'s':''} bouchée${no>1?'s':''}`:'sans obstacle'}.`;
   $('card').hidden=!mine;if(!mine)return;
   const c=mine,obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,n0=n.id,lim=c.b?-6:n.kind==='noire'?-18:-12,S=5*6e4,P=[];
   for(let t=n0;t<=n0+D;t+=S){const q=pos3(obs,c,t);P.push({t,alt:q.alt,az:q.az,fl:floorAt(q.az,min),sun:body(obs,'Sun',t),moon:c.b==='Moon'?null:body(obs,'Moon',t)})}
@@ -545,12 +555,13 @@ function schedule(Q,S){
   return best||{L:0,out:[]};
 }
 function program(n){
+  $('t-prog').textContent=plan.length?`Programme (${plan.length})`:'Programme';
   const box=$('pl'),L=plan.map(x=>ALL.find(c=>c.n===x));
-  if(!L.length){box.replaceChildren();$('pt').textContent='Vide. Choisis une cible puis « Ajouter au programme » : le logiciel les range dans le bon ordre.';return}
+  if(!L.length){box.replaceChildren();$('pt').textContent='Vide. Choisis une cible dans les idées ci-dessous ou dans « Ma cible », puis « Ajouter au programme » : le logiciel les range dans le bon ordre.';return}
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs);
   const Q=L.map(c=>{const o=[];rateAll(c,sl,obs,n,min).forEach(x=>o.push(x.q));return o}),r=schedule(Q,sl.length),done=new Set(r.out.map(o=>o.t));
   $('pt').textContent=r.out.length?`${label(n)} : ${r.L/2>=1?String(r.L/2).replace('.',',')+' h':''} par cible.${n.best?'':' Le ciel est annoncé peu favorable.'}`:`${label(n)} : aucune de ces cibles n’est exploitable pendant une heure.`;
-  const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div',c.n),x=el('button','Retirer');m.append(el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m,x);return d};
+  const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m,x);return d};
   let prev=null;box.replaceChildren(...r.out.map(o=>{const c=L[o.t],a=sl[o.i],e=sl[o.i+r.L-1],w=rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min),p=pose(c,w),f=c.b?'':filtre(c),ch=f&&prev&&f!==prev;if(f)prev=f;
     return line(c,`${hh(a.t)} – ${hh(e.t+STEP)}`,[p.t+(p.s?` (${p.s})`:''),f&&(ch?`change pour le filtre ${f}`:`filtre ${f}`),`${Math.round(w[0].alt)} → ${Math.round(w.at(-1).alt)}°`].filter(Boolean).join(', '))}),
     ...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
@@ -591,6 +602,13 @@ if(store.get('min'))$('min').value=store.get('min');if(!$('min').value)$('min').
 for(const b of document.querySelectorAll('.seg button')){b.setAttribute('aria-pressed',b.dataset.m===mount);b.onclick=()=>{mount=b.dataset.m;store.set('mount',mount);if(nights[sel])targets(nights[sel])}}
 const hits=()=>{const q=$('tq').value,r=find(q);$('th').replaceChildren(...(r.length?r.map(c=>{const b=el('button',c.n);b.type='button';b.onclick=()=>choose(c);return b}):norm(q)?[el('span','Aucun objet trouvé. Essaie son numéro, par exemple M42 ou NGC 7000.','mut')]:[]));return r};
 $('tq').oninput=hits;$('tf').onsubmit=e=>{e.preventDefault();const r=hits();if(r[0])choose(r[0])};
+// ---- Onglets et réglages
+const TABS=['ciel','cible','prog'];
+function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;scrollTo(0,0)}
+for(const t of TABS){$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const x=TABS[(TABS.indexOf(t)+d+3)%3];tab(x);$('t-'+x).focus()}}}
+const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o){scrollTo(0,0);$('set').querySelector('.seg button').focus()}else $('setb').focus()};
+$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
+for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
 obstForm();const rf=new ResizeObserver(()=>mine&&frame(mine));rf.observe($('fr'));
 const rc=new ResizeObserver(curve);rc.observe($('curve'));
 const ro=new ResizeObserver(draw);ro.observe($('chart'));const rs=new ResizeObserver(sky);rs.observe($('stars'));
