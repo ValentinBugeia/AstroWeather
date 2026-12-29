@@ -1,9 +1,9 @@
 {
-  "name": "meteo-astrophoto",
-  "productName": "Meteo Astrophoto",
-  "version": "1.1.2",
+  "name": "astroweather",
+  "productName": "AstroWeather",
+  "version": "1.2.0",
   "description": "Prévisions de ciel pour l'astrophoto, actualisées en permanence",
-  "author": "Meteo Astrophoto <noreply@example.com>",
+  "author": "AstroWeather <noreply@example.com>",
   "homepage": "https://open-meteo.com/",
   "license": "GPL-2.0-only",
   "private": true,
@@ -25,7 +25,7 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "Meteo-Astrophoto-Windows.exe"
+      "artifactName": "AstroWeather-${version}-Windows.exe"
     },
     "win": {
       "icon": "build/icon.ico"
@@ -33,19 +33,20 @@
     "linux": {
       "icon": "build/icon.png",
       "category": "Science",
-      "artifactName": "Meteo-Astrophoto-Linux.${ext}",
+      "artifactName": "AstroWeather-${version}-Linux.${ext}",
       "syncDesktopName": true
     },
     "publish": null,
     "deb": {
-      "packageName": "meteo-astrophoto"
+      "packageName": "astroweather",
+      "fpm": ["--replaces", "meteo-astrophoto", "--conflicts", "meteo-astrophoto"]
     }
   },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
   },
-  "desktopName": "meteo-astrophoto.desktop",
+  "desktopName": "astroweather.desktop",
   "dependencies": {
     "@openmeteo/file-reader": "^0.0.21"
   }

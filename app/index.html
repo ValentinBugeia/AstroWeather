@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Météo astrophoto</title>
+<title>AstroWeather</title>
 <style>
 :root{color-scheme:dark;--bg:#090a18;--band:#131430;--ink:#f3f1fa;--mut:#b4b2cf;--line:#2e2f55;--go:#74e0cf;--warn:#ffb0a8;--ha:#ff86a5}
 *{box-sizing:border-box;min-width:0}
@@ -70,7 +70,7 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .ph{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.ph>div:first-child{flex:1 1 320px}#qz{flex:0 1 340px}#qb{background:var(--go);color:#08201d;border-color:var(--go);font-weight:600}#qb:disabled{opacity:.6}#qm{margin:8px 0;font-size:14px}#qi{display:block;margin-top:12px;width:240px;height:240px;background:#fff;border-radius:8px}
 #pn h3{margin:16px 0 8px;font-size:17px}#pn dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:0 0 8px}#pn dt{color:var(--mut)}#pn dd{margin:0}.warn{color:var(--warn)}
 .prog small.adv{color:var(--go)}.prog .adv .lk{font-size:14px;font-weight:400}
-.wn{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 20px}.wn label{display:flex;align-items:center;gap:8px}.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.opts select{padding:0 10px}
+#up{border-bottom:1px solid var(--go);color:var(--go);padding:8px 16px;text-align:center}#up button{margin-left:12px}#ver .lk{font-size:inherit;font-weight:400}.wn{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0 20px}.wn label{display:flex;align-items:center;gap:8px}.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.opts select{padding:0 10px}
 .prog{display:grid;grid-template-columns:190px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:22px;line-height:1.25}.prog .lk{font-size:20px;font-weight:600}.prog b small{font-weight:400}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
@@ -85,14 +85,15 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 .load{opacity:.5}
 @media(max-width:640px){#tg thead{display:none}#tg tr{display:grid;grid-template-columns:1fr 1fr;padding:12px 0;border-bottom:1px solid var(--line)}#tg td{border:0;padding:3px 8px 3px 0}#tg td:first-child{grid-column:1/-1;font-size:18px}#tg td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
 </style></head><body>
-<header><div class="w"><strong>Météo astrophoto</strong>
+<div id="up" role="status" hidden><span></span><button type="button">Installer maintenant</button></div>
+<header><div class="w"><strong>AstroWeather</strong>
 <form id="f"><input type="text" id="q" aria-label="Ville ou coordonnées" placeholder="Ville, ou 43.078, 5.929" autocomplete="off"><button>Chercher</button><button type="button" id="geo">Ma position</button><button type="button" id="setb" aria-expanded="false" aria-controls="set">Réglages</button><button type="button" id="redb" aria-pressed="false">Mode rouge</button></form></div>
 <div class="w"><div id="hits"></div></div>
 <div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Ciel</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Programme</button></div></header>
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
 <div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
-<button type="button" id="setx">Fermer les réglages</button></div></div>
+<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.2.0.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
 <main>
 <div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
 <svg id="moon" viewBox="-60 -60 120 120" role="img"></svg>
@@ -1588,7 +1589,7 @@ function render(){
   if(sel===0)$('verdict').dataset.t=v;
   if(n.k>=6)w+='À cette échéance, la prévision est très incertaine. ';else if(n.k>=3)w+='À cette échéance, ce n’est qu’une tendance. ';
   if(n.delta!=null)w+=Math.abs(n.delta)<3?`Prévision stable depuis ${hh(n.since)}.`:`Depuis ${hh(n.since)}, la couverture prévue a ${n.delta>0?'augmenté':'baissé'} de ${Math.abs(n.delta)} points.`;
-  $('verdict').textContent=v;$('why').textContent=w;$('gop').hidden=false;$('gop').textContent='Voir le plan '+(n.k===0?'de ce soir':'du '+low(n));document.title=(n.clear==null?'':n.clear+' % dégagé · ')+'Météo astrophoto';
+  $('verdict').textContent=v;$('why').textContent=w;$('gop').hidden=false;$('gop').textContent='Voir le plan '+(n.k===0?'de ce soir':'du '+low(n));document.title=(n.clear==null?'':n.clear+' % dégagé · ')+'AstroWeather';
   draw();moon(n);facts(n);heat(n);targets(n);
 }
 // Qui voit un ciel dégagé (moins de 40 % de nuages) et qui le voit couvert (plus de 60 %)
@@ -1944,6 +1945,11 @@ const TABS=['ciel','cible','prog'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;scrollTo(0,0)}
 for(const t of TABS){$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const x=TABS[(TABS.indexOf(t)+d+3)%3];tab(x);$('t-'+x).focus()}}}
 const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o){scrollTo(0,0);$('set').querySelector('.seg button').focus()}else $('setb').focus()};
+// Mise à jour du logiciel : bandeau quand une version est prête, état dans les réglages
+const upShow=x=>{if(!x)return;const T={check:'Recherche d’une nouvelle version…',loading:`Téléchargement de la version ${x.v}…`,ready:`La version ${x.v} est prête. Tes réglages sont gardés.`,install:`Installation de la version ${x.v}, le logiciel va se rouvrir…`,failed:'La mise à jour n’a pas pu s’installer.'}[x.s],b=$('up').lastChild;$('vck').disabled=['check','loading','install'].includes(x.s);
+  $('up').hidden=!['ready','install','failed'].includes(x.s);$('up').firstChild.textContent=T||'';b.hidden=x.s==='install';b.textContent=x.s==='failed'?'Réessayer':'Installer maintenant';
+  $('ver').textContent='AstroWeather, version 1.2.0.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
+if(desk?.up){$('vck').hidden=false;const go=()=>{upShow({s:'check'});desk.up('update').then(upShow)};$('vck').onclick=go;desk.onUpClick(()=>{sets(true);go()});$('up').lastChild.onclick=()=>desk.up('install');desk.onUp(upShow);desk.up('state').then(upShow)}
 $('qb').onclick=qrMake;$('wa').onchange=e=>winSet('a',e.target.value);$('wb').onchange=e=>winSet('b',e.target.value);$('gop').onclick=()=>tab('prog');$('back').onclick=()=>savePlan(null);$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
 obstForm();const rf=new ResizeObserver(()=>mine&&frame(mine));rf.observe($('fr'));
