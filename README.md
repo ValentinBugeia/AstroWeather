@@ -34,7 +34,7 @@ Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et le
 - Mes obstacles : hauteur bouchée dans 8 directions, enregistrée pour chaque lieu.
 - Photo de chaque cible du ciel profond, gardée sur le PC après le premier affichage. Images : Digitized Sky Survey (STScI/NASA) et Pan-STARRS DR1 (PS1 Science Consortium), mises en couleur et servies par le [CDS](https://cds.unistra.fr/) (CNRS/Université de Strasbourg, ODbL 1.0).
 - Cadrage dans le champ du Seestar S50 Pro (2,45° × 1,38°).
-- Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit d'après les seules éphémérides (sans météo), modifiable (8 cibles au plus), avec horaire, durée réglable, filtre LP et mosaïque conseillée par cible, à reporter dans le mode Plan de l'app Seestar.
+- Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit d'après les seules éphémérides (sans météo), modifiable (8 cibles au plus), sur toute la nuit ou entre deux heures choisies, avec horaire, durée réglable, filtre LP et mosaïque conseillée par cible, à reporter dans le mode Plan de l'app Seestar.
 - « Avant de lancer » : avis sur le vent (limite de ZWO : 19 km/h), batterie, anti-buée, pose de la nuit, darks et mise en station.
 
 Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
