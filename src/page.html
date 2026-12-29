@@ -60,7 +60,8 @@ h3{font-size:20px;margin:28px 0 8px}.seg{display:flex}.seg button:first-child{bo
 .leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;margin:6px 0 4px}.leg i{display:inline-block;width:20px;height:10px;margin-right:6px;vertical-align:middle}
 .facts{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:12px}.facts div{color:var(--mut);font-size:14px}.facts b{display:block;font-size:18px;color:var(--ink)}
 #tg button{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}#tg button:focus-visible{outline:3px solid var(--go)}.eq .rot{display:none!important}
-@media(max-width:640px){#card{padding:14px}}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:start}#ph{margin:0;width:280px}#ph>div{aspect-ratio:1;background:#05060f;border-radius:8px;overflow:hidden}#pi{display:block;width:100%;height:100%}#pi[hidden]{display:none}#pc{font-size:14px;margin-top:6px}
+@media(max-width:640px){#card{padding:14px}.top{grid-template-columns:minmax(0,1fr)}#ph{width:100%;max-width:360px}}
 h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#os{font-weight:400;font-size:14px}
 .ob{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}#og{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}#og label{display:flex;gap:10px;align-items:center;justify-content:space-between}#oc{width:260px;height:260px}#oc text{fill:var(--ink);font-size:13px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
@@ -112,11 +113,11 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
 <div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée, de rafales au-delà de 25 km/h ou de vent moyen au-delà de 19 km/h. ZWO déconseille le Seestar au-delà de ce vent (force 3) ; l’avis passe à « limite » dès 15 km/h, ou 30 km/h en rafales, et à « trop fort » dès 50 km/h en rafales. Les 9 h de batterie sont mesurées par ZWO à 25 °C, sans anti-buée. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit remplit les heures annoncées dégagées avec les cibles les mieux placées, quatre au plus. Si la prévision n’est pas fiable, il couvre toute la nuit noire. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; cadrage en mosaïque si la cible déborde du champ. L’app n’a qu’une pose pour toute la nuit : 30 s en équatorial, 60 s avec une bonne mise en station ; en azimutal, celle de la cible où le champ tourne le plus vite. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
-<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0).</p></details></section>
+<p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0). Photos des cibles : Digitized Sky Survey (STScI/NASA) et Pan-STARRS DR1 (PS1 Science Consortium), servies par le <a href="https://cds.unistra.fr/" target="_blank" rel="noopener">CDS</a> (CNRS/Université de Strasbourg, ODbL 1.0).</p></details></section>
 </div>
 <div id="p-cible" role="tabpanel" aria-labelledby="t-cible" data-p="cible" hidden><h2 class="vh">Ma cible</h2>
 <form id="tf" class="pick" role="search"><input type="text" id="tq" aria-label="Chercher une cible" placeholder="Nom ou numéro : Rosette, M42, NGC 7000, Jupiter…" autocomplete="off"></form><div id="th" class="row" aria-live="polite"></div>
-<div id="card" hidden><p id="cn"></p><p id="cv"></p><p id="cw" class="mut"></p><button id="add"></button><svg id="curve" role="img"></svg><div class="mut leg"><span><i style="background:#74e0cf"></i>exploitable</span><span><i style="background:#f3f1fa;height:3px"></i>hauteur de la cible</span><span id="lm"><i style="background:#c9b8ff;height:3px"></i>Lune</span></div><div id="cf" class="facts"></div>
+<div id="card" hidden><div class="top"><div><p id="cn"></p><p id="cv"></p><p id="cw" class="mut"></p><button id="add"></button></div><figure id="ph" hidden><div><img id="pi" alt="" hidden></div><figcaption id="pc" class="mut" role="status"></figcaption></figure></div><svg id="curve" role="img"></svg><div class="mut leg"><span><i style="background:#74e0cf"></i>exploitable</span><span><i style="background:#f3f1fa;height:3px"></i>hauteur de la cible</span><span id="lm"><i style="background:#c9b8ff;height:3px"></i>Lune</span></div><div id="cf" class="facts"></div>
 <div class="duo"><div><h4>Cadrage</h4><p id="ft"></p><svg id="fr" role="img" aria-label="Taille de la cible dans le champ du Seestar S50 Pro"></svg></div>
 <div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div></div>
 <p class="mut use"><span id="us"></span> <button type="button" class="lk" data-set>Modifier</button></p></div>
@@ -489,7 +490,7 @@ function card(n){
   if(b){const p=pose(c,b.w);F.push([`${hh(b.w[0].t)} – ${hh(b.w.at(-1).t+STEP)}`,'meilleur créneau de 2 h'],[p.t,'pose'+(p.s?`, ${p.s}`:'')]);if(!c.b){F.push([filtre(c),'filtre']);if(mount==='az')F.push([`${Math.round(Math.max(...b.w.map(x=>x.rot)))}°/h`,'rotation de champ maximale'])}
     if(c.b!=='Moon')F.push(b.w.some(x=>x.moon>0)?[`${Math.round(Math.min(...b.w.map(x=>x.sep)))}°`,`de la Lune (éclairée à ${n.illum} %)`]:['Couchée','Lune pendant le créneau'])}
   $('cf').replaceChildren(...F.map(([a,l])=>{const d=el('div');d.append(el('b',a),l);return d}));
-  $('lm').hidden=c.b==='Moon';view={n,P,rise,set,top:up?top:null,min,lim,c};curve();frame(c);compass();compare(c);
+  $('lm').hidden=c.b==='Moon';view={n,P,rise,set,top:up?top:null,min,lim,c};curve();photo(c);frame(c);compass();compare(c);
   const on=planOf(n).includes(c.n);$('add').textContent=(on?'Retirer du programme':'Ajouter au programme')+` (${label(n)})`;$('add').onclick=()=>toggle(c);
 }
 function curve(){
@@ -532,6 +533,17 @@ function obstForm(){
 
 // ---- Cadrage : champ du Seestar S50 Pro, 2,45° × 1,38°
 const FW=83,FH=147,moonSize=31;
+// À quoi ressemble la cible : photo d'un relevé du ciel. Petites nébuleuses : Pan-STARRS, moins brûlé, absent au sud de -28°.
+let phk='';
+async function photo(c){
+  $('ph').hidden=!!c.b;if(c.b){phk='';return}if(phk===c.n)return;phk=c.n;
+  const x=/\(M1\)|\(M17\)|NGC 2359/.test(c.n),side=/\(M17\)/.test(c.n)?40:Math.min(400,Math.max(8,c.s?c.s*1.4:40)),ps=!x&&c.k==='n'&&c.s&&c.s<12&&c.dec>-28; // x : plus lisibles sur DSS2
+  $('pi').hidden=true;$('pi').removeAttribute('src');$('pc').textContent='Chargement de la photo…';
+  const u=await window.desk?.photo?.(ps?'ps':'dss',c.ra*15,c.dec,side/60).catch(()=>null);
+  if(phk!==c.n)return;if(!u){phk='';$('pc').textContent='Photo indisponible sans connexion.';return}
+  $('pi').src=u;$('pi').alt=`Photo de ${c.n}`;$('pi').hidden=false;
+  $('pc').textContent=`Photo d’observatoire, ${side>=90?(side/60).toFixed(1).replace('.',',')+'°':Math.round(side)+'′'} de côté. Le Seestar montrera moins de détails${ps?' et d’autres couleurs':''}.`;
+}
 function frame(c){
   const a=c.b==='Moon'?moonSize:c.s||0,b=a*(c.e||1),s=$('fr'),W=s.clientWidth||320,Hh=220;
   let t;if(c.b&&c.b!=='Moon')t='Minuscule dans ce champ : seul un disque de quelques pixels sera visible.';else if(!a)t='Taille inconnue dans le catalogue.';

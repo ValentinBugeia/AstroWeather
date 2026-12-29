@@ -4,5 +4,6 @@ contextBridge.exposeInMainWorld('desk',{
   alert:(title,body)=>ipcRenderer.send('alert',String(title),String(body)),
   om:(id,lat,lon)=>ipcRenderer.invoke('om',id,lat,lon),
   qr:(name,targets)=>ipcRenderer.invoke('qr',name,targets),
+  photo:(sky,ra,dec,fov)=>ipcRenderer.invoke('photo',sky,ra,dec,fov),
   onRefresh:f=>ipcRenderer.on('refresh',()=>f())
 });
