@@ -65,14 +65,14 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .ob{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}#og{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}#og label{display:flex;gap:10px;align-items:center;justify-content:space-between}#oc{width:260px;height:260px}#oc text{fill:var(--ink);font-size:13px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
 #nl button{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;min-height:30px;padding:2px 8px;border:0;background:none;text-align:left;font-size:14px;border-radius:6px}#nl button:hover,#nl button[aria-current=true]{background:#24265a}#nl i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7d7bb0;min-width:2px}#nl .top i{background:var(--go)}#nl .top{font-weight:700}#nl b{text-align:right;font-weight:inherit}
-.prog{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:18px}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
+.prog{display:grid;grid-template-columns:190px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:22px;line-height:1.25}.prog .lk{font-size:20px;font-weight:600}.prog b small{font-weight:400}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
 header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--band);padding:20px 0 24px}#set h3{margin-top:20px}#setb[aria-expanded=true]{border-color:var(--go)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gap{margin-top:40px}#p-cible,#p-prog{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
 .lk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}.lk:focus-visible{outline:3px solid var(--go)}
 @media(max-width:480px){.tabs button{flex:1 1 auto;padding:0 6px;font-size:16px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog b{grid-column:1/-1}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog>b,.prog>div{grid-column:1/-1}.prog>button{justify-self:end}}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#eef3f5;color:#0b0b1c;padding:10px 12px;border-radius:8px;font-size:14px;max-width:270px;white-space:pre-line}
 #tip[hidden],#red[hidden]{display:none}
 #red{position:fixed;inset:0;background:#f00;mix-blend-mode:multiply;z-index:99;pointer-events:none}
@@ -429,7 +429,9 @@ function pose(c,w){
   if(c.b)return{t:'Mode système solaire',s:''};if(mount==='eq')return{t:'30 à 60 s',s:''};
   const mx=Math.max(...w.map(x=>x.rot)),px=s=>mx*R/3600*s*2203,e=[30,20,10].find(s=>px(s)<=2)||10;return{t:e+' s',s:px(e)>2?`filé d’environ ${Math.round(px(e))} px`:''};
 }
-const filtre=c=>c.k==='n'?'Double bande':'UV/IR-cut';
+// Filtres de la roue du S50 Pro. Le troisième, « dark », sert au calibrage et l'app le gère seule.
+const FILT={lp:'Filtre LP (double bande)',uv:'Sans LP (UV/IR-cut)'};let filtSet=store.get('filt')||{};
+const fkey=c=>filtSet[c.n]||(c.k==='n'?'lp':'uv'),filtre=c=>fkey(c)==='lp'?'Double bande (LP)':'UV/IR-cut';
 function targets(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,slots=slotsOf(n,obs),list=[];
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.m===mount);$('tg').className=mount;
@@ -543,6 +545,14 @@ function compare(c){
 
 // ---- Programme : des blocs d'égale durée, placés au meilleur moment pour l'ensemble
 let plan=(store.get('plan')||[]).filter(n=>ALL.some(c=>c.n===n));
+// Heures où la cible est exploitable : nuit noire, au-dessus de la hauteur minimale et des obstacles
+function windows(c,n,obs,min){
+  const S=5*6e4,lim=c.b?-6:n.kind==='noire'?-18:-12,now=n.k?0:Date.now(),o=[];let g=null;
+  for(let t=n.id;t<=n.id+D;t+=S){const q=pos3(obs,c,t),ok=t>=now-S&&q.alt>=floorAt(q.az,min)&&body(obs,'Sun',t)<lim;if(ok){if(!g)o.push(g={a:t,b:t});g.b=t}else g=null}
+  return o.filter(x=>x.b-x.a>=30*6e4);
+}
+const span=w=>w.map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de ');
+const dur=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?' '+z2(m%60):''}`,z2=x=>String(x).padStart(2,'0');
 function toggle(c){plan=plan.includes(c.n)?plan.filter(n=>n!==c.n):plan.length<8?[...plan,c.n]:plan;store.set('plan',plan);if(nights[sel]){card(nights[sel]);program(nights[sel])}}
 function schedule(Q,S){
   const T=Q.length;if(!T||!S)return{L:0,out:[]};let best=null;
@@ -561,10 +571,12 @@ function program(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs);
   const Q=L.map(c=>{const o=[];rateAll(c,sl,obs,n,min).forEach(x=>o.push(x.q));return o}),r=schedule(Q,sl.length),done=new Set(r.out.map(o=>o.t));
   $('pt').textContent=r.out.length?`${label(n)} : ${r.L/2>=1?String(r.L/2).replace('.',',')+' h':''} par cible.${n.best?'':' Le ciel est annoncé peu favorable.'}`:`${label(n)} : aucune de ces cibles n’est exploitable pendant une heure.`;
-  const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m,x);return d};
-  let prev=null;box.replaceChildren(...r.out.map(o=>{const c=L[o.t],a=sl[o.i],e=sl[o.i+r.L-1],w=rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min),p=pose(c,w),f=c.b?'':filtre(c),ch=f&&prev&&f!==prev;if(f)prev=f;
-    return line(c,`${hh(a.t)} – ${hh(e.t+STEP)}`,[p.t+(p.s?` (${p.s})`:''),f&&(ch?`change pour le filtre ${f}`:`filtre ${f}`),`${Math.round(w[0].alt)} → ${Math.round(w.at(-1).alt)}°`].filter(Boolean).join(', '))}),
-    ...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
+  const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m);
+    if(!c.b&&!cl){const f=el('select');f.setAttribute('aria-label','Filtre pour '+c.n);for(const k in FILT){const o=el('option',FILT[k]);o.value=k;f.append(o)}f.value=fkey(c);f.onchange=()=>{filtSet={...filtSet,[c.n]:f.value};store.set('filt',filtSet);targets(nights[sel])};d.append(f)}else d.append(el('span'));
+    d.append(x);return d};
+  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),W=windows(c,n,obs,min);
+    const d=line(c,`${hh(a)} – ${hh(e)}`,[c.b?'à lancer à la main, en mode système solaire':'pose '+p.t+(p.s?` (${p.s})`:''),W.length?`possible de ${span(W)}`:''].filter(Boolean).join(', '));d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
+  box.replaceChildren(...rows,...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
 }
 function find(q){
   const k=norm(q),z=k.replace(/ /g,'');if(!z)return[];
