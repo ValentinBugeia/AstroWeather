@@ -3,10 +3,10 @@
 const {OmFileReader,OmHttpBackend,OmDataType}=require('@openmeteo/file-reader');
 const ROOT='https://openmeteo.s3.amazonaws.com/data/';
 const DIR={meteofrance_arome_france_hd:'meteofrance_arome_france_hd',meteofrance_arome_france:'meteofrance_arome_france0025',meteofrance_arpege_europe:'meteofrance_arpege_europe',
-  ecmwf_ifs:'ecmwf_ifs',gfs_seamless:'ncep_gfs013',gem_global:'cmc_gem_gdps_15km',ukmo_global_deterministic_10km:'ukmo_global_deterministic_10km'};
+  ecmwf_ifs:'ecmwf_ifs',gfs_seamless:'ncep_gfs013',ukmo_global_deterministic_10km:'ukmo_global_deterministic_10km'};
 const VARS=['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','temperature_2m','relative_humidity_2m','wind_gusts_10m','precipitation','wind_speed_10m'];
 // Vent moyen : deux composantes chez la plupart des modèles, vitesse directe pour les autres
-const SPEED=['ukmo_global_deterministic_10km','cmc_gem_gdps_15km'];
+const SPEED=['ukmo_global_deterministic_10km'];
 
 // Point de grille le plus proche : [ligne, colonne]
 function cell(meta,dims,lat,lon){

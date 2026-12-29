@@ -1,20 +1,20 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "files": {
     "win": {
-      "name": "AstroWeather-1.2.1-Windows.exe",
-      "sha256": "e6fa13aa8329d2becbeb6706755d1c6cc0bd4db2de9fe3404b63add0f2edce70",
-      "size": 113333109
+      "name": "AstroWeather-1.2.2-Windows.exe",
+      "sha256": "f5538401880308b732567ab79e40d600a56260887283c8e0783bd6152d290cef",
+      "size": 113333168
     },
     "deb": {
-      "name": "AstroWeather-1.2.1-Linux.deb",
-      "sha256": "cf0a226d61ca874945be21a16d87a7ab06d5a38f83b3f3be55196a3d6605c4d1",
-      "size": 99741556
+      "name": "AstroWeather-1.2.2-Linux.deb",
+      "sha256": "9b2752abbf2f800e10aab890bea43867e1e579e6b966db5aeb14437bebe708da",
+      "size": 99741548
     },
     "appimage": {
-      "name": "AstroWeather-1.2.1-Linux.AppImage",
-      "sha256": "660aadc2ecbdb837d208d119750fe6d7eb942720ebe540f3a2cc18b4519efd4a",
-      "size": 124469754
+      "name": "AstroWeather-1.2.2-Linux.AppImage",
+      "sha256": "35b5f8f68c232189804eeaa1fcb6af52a905e4955fd2cea6a49fe3f78018a11a",
+      "size": 124469776
     }
   }
 }
