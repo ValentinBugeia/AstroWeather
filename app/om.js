@@ -4,7 +4,9 @@ const {OmFileReader,OmHttpBackend,OmDataType}=require('@openmeteo/file-reader');
 const ROOT='https://openmeteo.s3.amazonaws.com/data/';
 const DIR={meteofrance_arome_france_hd:'meteofrance_arome_france_hd',meteofrance_arome_france:'meteofrance_arome_france0025',meteofrance_arpege_europe:'meteofrance_arpege_europe',
   ecmwf_ifs:'ecmwf_ifs',gfs_seamless:'ncep_gfs013',gem_global:'cmc_gem_gdps_15km',ukmo_global_deterministic_10km:'ukmo_global_deterministic_10km'};
-const VARS=['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','temperature_2m','relative_humidity_2m','wind_gusts_10m','precipitation'];
+const VARS=['cloud_cover','cloud_cover_low','cloud_cover_mid','cloud_cover_high','temperature_2m','relative_humidity_2m','wind_gusts_10m','precipitation','wind_speed_10m'];
+// Vent moyen : deux composantes chez la plupart des modèles, vitesse directe pour les autres
+const SPEED=['ukmo_global_deterministic_10km','cmc_gem_gdps_15km'];
 
 // Point de grille le plus proche : [ligne, colonne]
 function cell(meta,dims,lat,lon){
@@ -35,6 +37,11 @@ async function series(dir,v,meta,lat,lon,from,to){
   }
   return out;
 }
+async function wind(dir,...a){
+  if(SPEED.includes(dir))return series(dir,'wind_speed_10m',...a);
+  const[u,v]=await Promise.all(['u','v'].map(k=>series(dir,`wind_${k}_component_10m`,...a))),o={};
+  for(const t in u)if(v[t]!=null)o[t]=Math.hypot(u[t],v[t]);return o;
+}
 const cache=new Map();
 async function forecast(id,lat,lon){
   const dir=DIR[id];if(!dir)throw Error('modèle absent');
@@ -43,10 +50,10 @@ async function forecast(id,lat,lon){
   const key=[id,lat,lon,meta.last_run_modification_time,Math.floor(now/86400)].join();if(cache.has(key))return cache.get(key); // rien de nouveau : pas de téléchargement
   const from=Math.floor(now/86400)*86400-86400,to=Math.min(meta.data_end_time,from+12*86400);
   const vars=VARS.map(v=>dir==='ecmwf_ifs'&&v==='relative_humidity_2m'?'dew_point_2m':v);
-  const s=await Promise.all(vars.map(v=>series(dir,v,meta,lat,lon,from,to).catch(e=>{if(e.message==='hors zone'||v==='cloud_cover'&&!/404|403/.test(e.message))throw e;return{}})));
+  const s=await Promise.all(vars.map(v=>(v==='wind_speed_10m'?wind(dir,meta,lat,lon,from,to):series(dir,v,meta,lat,lon,from,to)).catch(e=>{if(e.message==='hors zone'||v==='cloud_cover'&&!/404|403/.test(e.message))throw e;return{}})));
   const h={};for(const t of new Set(s.slice(0,4).flatMap(o=>Object.keys(o)))){
     const o=s.map(x=>x[t]??null);if(vars[5]!=='dew_point_2m')o[5]=o[4]!=null&&o[5]!=null?dew(o[4],o[5]):null;
-    if(o[6]!=null)o[6]*=3.6; // m/s vers km/h
+    for(const i of[6,8])if(o[i]!=null)o[i]*=3.6; // m/s vers km/h
     if(o[0]==null&&o[1]!=null)o[0]=Math.max(o[1],o[2]||0,o[3]||0);
     if(o[0]!=null)h[t*1000]=o;
   }

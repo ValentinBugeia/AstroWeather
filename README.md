@@ -31,7 +31,8 @@ Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et le
 - Monture azimutale ou équatoriale, recherche parmi près de 1000 objets, courbe de lever et coucher.
 - Mes obstacles : hauteur bouchée dans 8 directions, enregistrée pour chaque lieu.
 - Cadrage dans le champ du Seestar S50 Pro (2,45° × 1,38°).
-- Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit, modifiable (8 cibles au plus), avec horaire, durée, filtre LP et mosaïque conseillée par cible, et une pose conseillée pour la nuit, à reporter dans le mode Plan de l'app Seestar.
+- Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit, modifiable (8 cibles au plus), avec horaire, durée, filtre LP et mosaïque conseillée par cible, à reporter dans le mode Plan de l'app Seestar.
+- « Avant de lancer » : avis sur le vent (limite de ZWO : 19 km/h), batterie, anti-buée, pose de la nuit, darks et mise en station.
 
 Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
 
