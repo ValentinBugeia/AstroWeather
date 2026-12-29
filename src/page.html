@@ -65,7 +65,8 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .ob{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}#og{display:grid;grid-template-columns:repeat(2,auto);gap:8px 20px}#og label{display:flex;gap:10px;align-items:center;justify-content:space-between}#oc{width:260px;height:260px}#oc text{fill:var(--ink);font-size:13px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin:24px 0 20px}#fr{display:block;width:100%;height:220px}#fr text{fill:var(--mut);font-size:13px}
 #nl button{display:grid;grid-template-columns:86px minmax(0,1fr) 62px;gap:10px;align-items:center;width:100%;min-height:30px;padding:2px 8px;border:0;background:none;text-align:left;font-size:14px;border-radius:6px}#nl button:hover,#nl button[aria-current=true]{background:#24265a}#nl i{display:block;height:12px;border-radius:0 4px 4px 0;background:#7d7bb0;min-width:2px}#nl .top i{background:var(--go)}#nl .top{font-weight:700}#nl b{text-align:right;font-weight:inherit}
-#qz{margin-top:20px}#qm{margin:8px 0;font-size:14px}#qi{width:260px;height:260px;background:#fff;border-radius:8px}
+#qz{margin-top:20px}#back{margin-top:16px}#qm{margin:8px 0;font-size:14px}#qi{width:260px;height:260px;background:#fff;border-radius:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.opts select{padding:0 10px}
 .prog{display:grid;grid-template-columns:190px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.prog b{font-size:22px;line-height:1.25}.prog .lk{font-size:20px;font-weight:600}.prog b small{font-weight:400}.prog small{display:block;color:var(--mut);font-size:14px}.prog.no b{color:var(--mut);font-size:15px;font-weight:500}
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
@@ -73,7 +74,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.gap{margin-top:40px}#p-cible,#p-prog{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
 .lk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}.lk:focus-visible{outline:3px solid var(--go)}
 @media(max-width:480px){.tabs button{flex:1 1 auto;padding:0 6px;font-size:16px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
-@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog>b,.prog>div{grid-column:1/-1}.prog>button{justify-self:end}}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog>b,.prog>div{grid-column:1/-1}.opts{justify-content:flex-start}.prog>button{justify-self:end}}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#eef3f5;color:#0b0b1c;padding:10px 12px;border-radius:8px;font-size:14px;max-width:270px;white-space:pre-line}
 #tip[hidden],#red[hidden]{display:none}
 #red{position:fixed;inset:0;background:#f00;mix-blend-mode:multiply;z-index:99;pointer-events:none}
@@ -106,7 +107,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Couverture nuageuse en %. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages sont la médiane des modèles météo, sans retouche. Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée ou de rafales au-delà de 25 km/h. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation, la Lune et le ciel prévu. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit remplit les heures annoncées dégagées avec les cibles les mieux placées, une par tranche de 2 h 30 environ. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
 <p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA, Met Office et Environnement Canada. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0).</p></details></section>
 </div>
@@ -117,6 +118,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div><h4>Meilleure nuit</h4><p id="nt"></p><div id="nl"></div></div></div></div>
 <p class="mut use"><span id="us"></span> <button type="button" class="lk" data-set>Modifier</button></p></div>
 <div id="p-prog" role="tabpanel" aria-labelledby="t-prog" data-p="prog" hidden><h2>Programme de la nuit</h2><p class="mut" id="pt"></p><div id="pl"></div>
+<button type="button" id="back" hidden>Revenir au plan proposé</button>
 <div id="qz" hidden><button type="button" id="qb">Créer le QR code Seestar</button><p class="mut" id="qm" role="status"></p><img id="qi" alt="QR code du plan, à scanner dans l’app Seestar" hidden></div>
 <h2 class="gap">Idées pour cette nuit</h2><p class="mut" id="ti"></p>
 <div class="row"><label for="kind">Type</label><select id="kind"><option value="">Toutes</option><option value="n">Nébuleuses (double bande)</option><option value="g">Galaxies</option><option value="a">Amas et reflets</option></select></div>
@@ -412,7 +414,7 @@ let obst=store.get(okey())||Array(8).fill(0);
 const wall=az=>obst[Math.round(az/45)%8],floorAt=(az,min)=>Math.max(min,wall(az));
 function slotsOf(n,obs){
   const start=Math.max(+n.ds||n.dark[0]?.t||0,n.k?0:Date.now()),end=+n.de||n.dark.at(-1)?.t+H,o=[];
-  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,sky:h?.score??50,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
+  for(let t=Math.ceil(start/STEP)*STEP;t+STEP<=end;t+=STEP){const h=n.hs.find(h=>t>=h.t&&t<h.t+H),mt=t+STEP/2;o.push({t,mt,sky:h?.score??50,cl:h?.cloud??null,gust:h?.gust??0,moon:h?.moon??-1,m:A.Equator('Moon',new Date(mt),obs,false,true)})}
   return o;
 }
 const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m.dec*R)+Math.cos(p.dec*R)*Math.cos(m.dec*R)*Math.cos((p.ra-m.ra)*15*R))))/R;
@@ -479,7 +481,7 @@ function card(n){
     if(c.b!=='Moon')F.push(b.w.some(x=>x.moon>0)?[`${Math.round(Math.min(...b.w.map(x=>x.sep)))}°`,`de la Lune (éclairée à ${n.illum} %)`]:['Couchée','Lune pendant le créneau'])}
   $('cf').replaceChildren(...F.map(([a,l])=>{const d=el('div');d.append(el('b',a),l);return d}));
   $('lm').hidden=c.b==='Moon';view={n,P,rise,set,top:up?top:null,min,lim,c};curve();frame(c);compass();compare(c);
-  const on=plan.includes(c.n);$('add').textContent=on?'Retirer du programme':'Ajouter au programme';$('add').onclick=()=>toggle(c);
+  const on=planOf(n).includes(c.n);$('add').textContent=(on?'Retirer du programme':'Ajouter au programme')+` (${label(n)})`;$('add').onclick=()=>toggle(c);
 }
 function curve(){
   const s=$('curve');if(!view||!s.clientWidth)return;const{n,P,rise,set,top,min,lim,c}=view,W=s.clientWidth,T=22,B=236,L=30,n0=n.id,x=t=>L+(W-L)*(t-n0)/D,y=a=>B-(B-T)*Math.max(0,a)/90,out=[];
@@ -546,22 +548,42 @@ function compare(c){
 }
 
 // ---- Programme : des blocs d'égale durée, placés au meilleur moment pour l'ensemble
-let plan=(store.get('plan')||[]).filter(n=>ALL.some(c=>c.n===n));
+// Un plan par nuit : proposé d'office, puis le tien dès que tu ajoutes ou retires une cible
+let plans=Object.fromEntries(Object.entries(store.get('plans')||{}).filter(([,p])=>p.d>Date.now()-2*D));
+const pkey=n=>okey()+'@'+n.id,autos=new WeakMap();
+const planOf=n=>plans[pkey(n)]?.l.filter(x=>ALL.some(c=>c.n===x))||proposal(n);
+// Plus longue période annoncée dégagée (2 h au moins), sinon toute la nuit noire. Le vent est signalé à part.
+function inBest(n,sl){let b=[],r=[];for(const x of sl){if(x.cl!=null&&x.cl<=45)r.push(x);else r=[];if(r.length>b.length)b=r.slice()}return b.length>=4?b:sl}
+// Réglages du mode Plan de l'app Seestar, par cible
+const CAMS={tele:'Télé',wide:'Grand angle',dual:'Télé + grand angle'};let optSet=store.get('opts')||{};
+const poses=()=>mount==='eq'?[10,20,30,60]:[10,20,30],camOf=c=>optSet[c.n]?.cam||'tele',poseOf=(c,w)=>{const v=optSet[c.n]?.[mount];return poses().includes(v)?v:mount==='eq'?30:parseInt(pose(c,w).t)};
+const mosaic=c=>!c.b&&c.s>FW*.85&&(c.s>FH*.95||c.s*(c.e||1)>FW*.95);
+function proposal(n){
+  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=inBest(n,slotsOf(n,obs)),k=[mount,min,obst,sl[0]?.t,sl.length].join();
+  if(autos.get(n)?.k===k)return autos.get(n).l;
+  // une cible par tranche de 2 h 30 environ, 4 au plus ; les objets trop petits ou plus grands que le champ passent après
+  const N=sl.length,T=N<2?0:Math.max(1,Math.min(4,Math.floor(N/5))),B=T?Math.min(8,Math.floor(N/T)):0,size=c=>c.s<8?.55:c.s>FH?.8:1;
+  const all=T?CAT.map(c=>({c,q:rateAll(c,sl,obs,n,min).map(x=>x.q)})):[],top=[];
+  for(let b=0;b<T;b++)top.push(all.map(({c,q})=>{const w=q.slice(b*B,(b+1)*B);return{n:c.n,v:w.every(x=>x>0)?w.reduce((a,x)=>a+x,0)/B*size(c):0}}).filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,6));
+  let best={v:-1,l:[]};(function go(b,l,v){if(b===T){if(v>best.v)best={v,l};return}let any=0;for(const x of top[b])if(!l.includes(x.n)){any=1;go(b+1,[...l,x.n],v+x.v)}if(!any)go(b+1,l,v)})(0,[],0);
+  autos.set(n,{k,l:best.l});return best.l;
+}
 // Heures où la cible est exploitable : nuit noire, au-dessus de la hauteur minimale et des obstacles
 function windows(c,n,obs,min){
   const S=5*6e4,lim=c.b?-6:n.kind==='noire'?-18:-12,now=n.k?0:Date.now(),o=[];let g=null;
   for(let t=n.id;t<=n.id+D;t+=S){const q=pos3(obs,c,t),ok=t>=now-S&&q.alt>=floorAt(q.az,min)&&body(obs,'Sun',t)<lim;if(ok){if(!g)o.push(g={a:t,b:t});g.b=t}else g=null}
   return o.filter(x=>x.b-x.a>=30*6e4);
 }
-const span=w=>w.map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de ');
+const low=n=>n.k===0?'ce soir':fmt(n.id,{weekday:'long',day:'numeric',month:'long'}),span=w=>w.map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de ');
 const dur=m=>m<60?m+' min':`${Math.floor(m/60)} h${m%60?' '+z2(m%60):''}`,z2=x=>String(x).padStart(2,'0');
 // QR code du plan : rien n'est envoyé sans clic. La position n'est pas transmise.
 let qplan=null,qkey='';
 function qrReset(){const k=JSON.stringify(qplan);$('qz').hidden=!window.desk?.qr||!qplan?.list.length;if(k===qkey)return;qkey=k;$('qi').hidden=true;$('qi').removeAttribute('src');$('qb').disabled=false;
   $('qm').textContent='Le plan (cibles, coordonnées, horaires) sera déposé sur le serveur de ZWO. Toute personne ayant le code pourra le lire, et il ne pourra pas être supprimé.'}
 async function qrMake(){const k=qkey;$('qb').disabled=true;$('qm').textContent='Envoi du plan…';const u=await desk.qr(qplan.name,qplan.list).catch(()=>null);if(k!==qkey)return;$('qb').disabled=!!u;
-  $('qm').textContent=u?'Dans l’app Seestar : Plan, puis Importer, et scanne ce code. Vérifie les horaires avant de lancer.':'Le service de ZWO n’a pas répondu comme prévu. Reporte le plan à l’œil.';if(u){$('qi').src=u;$('qi').hidden=false}}
-function toggle(c){plan=plan.includes(c.n)?plan.filter(n=>n!==c.n):plan.length<8?[...plan,c.n]:plan;store.set('plan',plan);if(nights[sel]){card(nights[sel]);program(nights[sel])}}
+  $('qm').textContent=u?'Dans l’app Seestar : Plan, puis Importer, et scanne ce code. Vérifie le plan, puis règle dans l’app ce que le code ne transmet pas : le cadrage ou la mosaïque, et la mise au point entre les cibles.':'Le service de ZWO n’a pas répondu comme prévu. Reporte le plan à l’œil.';if(u){$('qi').src=u;$('qi').hidden=false}}
+function savePlan(l){const n=nights[sel],k=pkey(n);if(l)plans[k]={d:n.id,l};else delete plans[k];store.set('plans',plans);if(mine)card(n);program(n)}
+function toggle(c){const n=nights[sel];if(!n)return;const l=planOf(n);savePlan(l.includes(c.n)?l.filter(x=>x!==c.n):l.length<8?[...l,c.n]:l)}
 function schedule(Q,S){
   const T=Q.length;if(!T||!S)return{L:0,out:[]};let best=null;
   for(let L=Math.min(8,S);L>=2;L--){ // 4 h au plus, 1 h au moins par cible
@@ -573,19 +595,24 @@ function schedule(Q,S){
   return best||{L:0,out:[]};
 }
 function program(n){
-  $('t-prog').textContent=plan.length?`Programme (${plan.length})`:'Programme';
+  const own=!!plans[pkey(n)],plan=planOf(n);$('back').hidden=!own;
   const box=$('pl'),L=plan.map(x=>ALL.find(c=>c.n===x));
-  if(!L.length){qplan=null;qrReset();box.replaceChildren();$('pt').textContent='Vide. Choisis une cible dans les idées ci-dessous ou dans « Ma cible », puis « Ajouter au programme » : le logiciel les range dans le bon ordre.';return}
-  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,sl=slotsOf(n,obs);
-  const Q=L.map(c=>{const o=[];rateAll(c,sl,obs,n,min).forEach(x=>o.push(x.q));return o}),r=schedule(Q,sl.length),done=new Set(r.out.map(o=>o.t));
-  $('pt').textContent=r.out.length?`${label(n)} : ${r.L/2>=1?String(r.L/2).replace('.',',')+' h':''} par cible.${n.best?'':' Le ciel est annoncé peu favorable.'}`:`${label(n)} : aucune de ces cibles n’est exploitable pendant une heure.`;
-  const line=(c,time,txt,cl)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m);
-    if(!c.b&&!cl){const f=el('select');f.setAttribute('aria-label','Filtre pour '+c.n);for(const k in FILT){const o=el('option',FILT[k]);o.value=k;f.append(o)}f.value=fkey(c);f.onchange=()=>{filtSet={...filtSet,[c.n]:f.value};store.set('filt',filtSet);targets(nights[sel])};d.append(f)}else d.append(el('span'));
+  if(!L.length){qplan=null;qrReset();box.replaceChildren();$('pt').textContent=own?`Ton plan pour ${low(n)} est vide. Ajoute une cible depuis les idées ci-dessous ou « Ma cible ».`:`Pas de plan possible pour ${low(n)} : aucune cible assez haute pendant la nuit noire.`;return}
+  const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,full=slotsOf(n,obs);
+  // d'abord dans le créneau conseillé, sinon sur toute la nuit si une cible n'y tient pas
+  const put=sl=>({sl,r:schedule(L.map(c=>rateAll(c,sl,obs,n,min).map(x=>x.q)),sl.length)}),A1=put(inBest(n,full)),A2=A1.r.out.length<L.length?put(full):A1,{sl,r}=A2.r.out.length>A1.r.out.length?A2:A1,clear=full.filter(x=>x.cl!=null&&x.cl<=45).length>=4,inside=sl.length<full.length,wind=Math.round(Math.max(0,...sl.map(x=>x.gust))),done=new Set(r.out.map(o=>o.t));
+  $('pt').textContent=(own?'Ton plan':'Plan proposé')+` pour ${low(n)}`+(r.out.length?`, ${dur(r.L*30)} par cible${inside?', pendant les heures où le ciel est annoncé dégagé':''}.${clear?'':' Le ciel est annoncé couvert : à garder seulement si la prévision s’améliore.'}${wind>=50?` Rafales jusqu’à ${wind} km/h : trop de vent pour des images nettes sans abri.`:wind>=35?` Rafales jusqu’à ${wind} km/h : abrite la monture.`:''}${n.conf==='faible'?' Prévision encore peu fiable, le plan peut changer.':''}`:' : aucune cible n’est exploitable pendant une heure.');
+  const line=(c,time,txt,cl,exp)=>{const d=el('div',null,'prog '+(cl||'')),m=el('div'),nm=el('button',c.n,'lk'),x=el('button','Retirer');nm.onclick=()=>{choose(c);tab('cible')};m.append(nm,el('small',txt));x.setAttribute('aria-label','Retirer '+c.n);x.onclick=()=>toggle(c);d.append(el('b',time),m);
+    const os=el('div',null,'opts');if(!c.b&&!cl){
+      const pick=(name,opts,v,set,off)=>{const f=el('select');f.setAttribute('aria-label',name+' pour '+c.n);for(const[k,t]of opts){const o=el('option',t);o.value=k;f.append(o)}f.value=v;f.disabled=!!off;f.onchange=()=>{set(f.value);targets(nights[sel])};os.append(f)},put=(k,v)=>{optSet={...optSet,[c.n]:{...optSet[c.n],[k]:v}};store.set('opts',optSet)},wide=camOf(c)==='wide';
+      pick('Filtre',Object.entries(FILT),wide?'uv':fkey(c),v=>{filtSet={...filtSet,[c.n]:v};store.set('filt',filtSet)},wide);
+      pick('Pose',poses().map(x=>[x,`Pose ${x} s`]),exp,v=>put(mount,+v));pick('Caméra',Object.entries(CAMS),camOf(c),v=>put('cam',v))}
+    d.append(os);
     d.append(x);return d};
   qplan={name:'Plan '+fmt(n.id,{day:'numeric',month:'short'}),list:[]};
-  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),W=windows(c,n,obs,min);
-    if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:fkey(c)==='lp',start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
-    const d=line(c,`${hh(a)} – ${hh(e)}`,[c.b?'à lancer à la main, en mode système solaire':'pose '+p.t+(p.s?` (${p.s})`:''),W.length?`possible de ${span(W)}`:''].filter(Boolean).join(', '));d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
+  const rows=r.out.map((o,k)=>{const c=L[o.t],a=sl[o.i].t,e=sl[o.i+r.L-1].t+STEP,p=pose(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),exp=c.b?0:poseOf(c,rateAll(c,sl.slice(o.i,o.i+r.L),obs,n,min)),cam=camOf(c),W=windows(c,n,obs,min);
+    if(!c.b)qplan.list.push({name:((c.n.match(/\(([^)]+)\)$/)||[])[1]||c.n).replace(/^(M)(\d)/,'$1 $2'),ra:c.ra,dec:c.dec,lp:cam!=='wide'&&fkey(c)==='lp',exp,cam,start:Math.round((a-n.id)/6e4)+720,min:Math.round((e-a)/6e4)});
+    const d=line(c,`${hh(a)} – ${hh(e)}`,[W.length?`possible de ${span(W)}`:'',c.b?'à lancer à la main, en mode système solaire':'',!c.b&&cam!=='wide'&&mosaic(c)?'mosaïque conseillée':''].filter(Boolean).join(', '),'',exp);d.firstChild.append(el('small','durée '+dur((e-a)/6e4)));return d});
   qrReset();box.replaceChildren(...rows,...L.filter((c,i)=>!done.has(i)).map(c=>line(c,'Non placée','Pas assez haute, cachée ou plus de place cette nuit.','no')));
 }
 function find(q){
@@ -629,7 +656,7 @@ const TABS=['ciel','cible','prog'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;scrollTo(0,0)}
 for(const t of TABS){$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const x=TABS[(TABS.indexOf(t)+d+3)%3];tab(x);$('t-'+x).focus()}}}
 const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o){scrollTo(0,0);$('set').querySelector('.seg button').focus()}else $('setb').focus()};
-$('qb').onclick=qrMake;$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
+$('qb').onclick=qrMake;$('back').onclick=()=>savePlan(null);$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
 obstForm();const rf=new ResizeObserver(()=>mine&&frame(mine));rf.observe($('fr'));
 const rc=new ResizeObserver(curve);rc.observe($('curve'));
