@@ -75,7 +75,7 @@ h4{font-size:17px;margin:0 0 4px}#obs{margin:8px 0}#obs summary{font-size:17px}#
 .tabs{display:flex;gap:4px;margin-top:12px;border-bottom:1px solid var(--line)}header .tabs{gap:4px;flex-wrap:nowrap}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);font-size:18px;padding:0 18px;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;border-color:var(--go)}
 header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--band);padding:20px 0 24px}#set h3{margin-top:20px}#setb[aria-expanded=true]{border-color:var(--go)}
-.gap{margin-top:40px}.ev{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2px 24px;padding:14px 0;border-bottom:1px solid var(--line)}.ev time{font-size:22px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.ev time small{display:block;font-size:14px;font-weight:400;color:var(--mut)}.ev b{font-size:18px}.ev p{margin:2px 0 0}.ev .ici{color:var(--go)}#sunw{border-left:3px solid var(--warn);padding-left:12px}@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}#p-cible,#p-prog,#p-pass{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
+.gap{margin-top:40px}.ev{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2px 24px;padding:14px 0;border-bottom:1px solid var(--line)}.ev time{font-size:22px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums}.ev time small{display:block;font-size:14px;font-weight:400;color:var(--mut)}.ev b{font-size:18px}.ev p{margin:2px 0 0}.ev .ici{color:var(--go)}#pav{flex:none;width:20px;height:20px;min-height:0;accent-color:var(--go)}#pal{cursor:pointer;flex-wrap:nowrap}#sunw{border-left:3px solid var(--warn);padding-left:12px}@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}#p-cible,#p-prog,#p-pass{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
 .lk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}.lk:focus-visible{outline:3px solid var(--go)}
 @media(max-width:480px){.tabs button{flex:1 1 auto;padding:0 4px;font-size:15px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog>b,.prog>div{grid-column:1/-1}.opts{justify-content:flex-start}.prog>button{justify-self:end}}
@@ -131,6 +131,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 </div>
 <div id="p-pass" role="tabpanel" aria-labelledby="t-pass" data-p="pass" hidden><h2>Devant la Lune et le Soleil</h2><p class="mut" id="ps" role="status"></p>
 <p id="sunw"><b>Soleil :</b> mets le filtre solaire sur le Seestar avant de le pointer, et ne regarde jamais le Soleil à l’œil nu ou dans un instrument sans filtre.</p>
+<label id="pal" class="row" hidden><input type="checkbox" id="pav"><span>M’avertir la veille, puis 30 minutes avant un passage visible de chez moi</span></label>
 <h3>Stations spatiales et Hubble, 10 jours</h3><div class="row"><label for="reach">Je peux me déplacer</label><select id="reach"><option value="0">Non, de chez moi</option><option value="10">jusqu’à 10 km</option><option value="25">jusqu’à 25 km</option><option value="50">jusqu’à 50 km</option><option value="100">jusqu’à 100 km</option></select></div><div id="pa"></div>
 <h3 class="gap">Planètes, étoiles et éclipses</h3><div id="pk"></div>
 <p class="mut use">Un passage de satellite dure environ une seconde : lance la vidéo une minute avant. Son heure change si tu te déplaces, donc saisis tes coordonnées exactes, puis celles du lieu choisi. Une station peut corriger son orbite : revérifie le jour même.</p></div>
@@ -750,9 +751,24 @@ async function passes(force){
     const sky=ps.sky&&now-ps.skyAt<D/2?ps.sky:await TR.sky(pos.lat,pos.lon,now,365,live);if(!live())return;
     ps={...ps,sky,skyAt:sky===ps.sky?ps.skyAt:now,at:orb?.sats?.length?now:now-3*H+15*6e4}; // sans orbites : nouvel essai après 15 min
   }catch(e){console.error(e);if(live())ps.at=now-3*H+15*6e4}
-  if(live()){ps.busy=false;showPass()}
+  if(live()){ps.busy=false;showPass();remind()}
+}
+// Rappels du logiciel installé, seulement pour ce qui se voit du lieu réglé : la veille (de 9 h à 22 h), puis 30 min avant
+function remind(){
+  if(!desk||!$('pav').checked||!ps.key||ps.key!==pos.lat+','+pos.lon)return;
+  const now=Date.now(),ev=[];
+  for(const e of ps.sat||[])if(e.home)ev.push({id:e.id+e.b,b:e.b,t:e.t,n:`${e.n.replace(/^Station spatiale internationale \(ISS\)/,'ISS')} devant ${e.b==='Moon'?'la Lune':'le Soleil'}`,d:`pendant ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° de haut ${way(e.az)}`});
+  for(const e of ps.sky||[]){const i=e.E.findIndex(x=>e.k==='occ'?x.v:x.alt>0),x=e.E[i];if(x)ev.push({id:e.k+e.n,b:e.b,t:x.t,n:e.k==='occ'?`${e.n.replace(/,$/,'')} ${i?'réapparaît de derrière':'disparaît derrière'} la Lune`:e.k==='ecl'?'Éclipse de Soleil':`${e.n} devant le Soleil`,d:`à ${Math.round(x.alt)}° de haut`})}
+  let sent=(store.get('rappels')||[]).filter(x=>x.t>now-D);const had=sent.length;
+  for(const e of ev){const left=e.t-now;if(left<=0||left>36*H)continue;
+    const k=left<=30*6e4?'30':left>2*H&&hr(now)>=9&&hr(now)<22?'v':'';if(!k)continue;
+    if(sent.some(x=>x.p===ps.key&&x.id===e.id&&Math.abs(x.t-e.t)<20*6e4&&(x.k===k)))continue; // la même, même si l'heure a été affinée
+    sent.push({p:ps.key,id:e.id,t:e.t,k});const c=clearAt(e.t),day=x=>fmt(x,{day:'numeric',month:'numeric'}),when=day(e.t)===day(now)?'Aujourd’hui':day(e.t)===day(now+D)?'Demain':'Après-demain';
+    desk.alert(k==='30'?`Dans ${Math.max(1,Math.round(left/6e4))} min : ${e.n}`:`${when} : ${e.n}`,`À ${hms(e.t)}, ${e.d}.${c==null?'':` Ciel dégagé à ${c} %.`}${e.b==='Sun'?' Filtre solaire obligatoire.':''}`)}
+  if(sent.length!==had)store.set('rappels',sent);
 }
 function showPass(){
+  if($('p-pass').hidden)return;
   const now=Date.now(),reach=+$('reach').value,obs=new A.Observer(pos.lat,pos.lon,0),box=(t,sm,title,...l)=>{const d=el('div',null,'ev'),a=el('time',t),x=el('div');a.append(el('small',sm));x.append(el('b',title),...l.filter(Boolean).map(i=>i.nodeType?i:el('p',i,'mut')));d.append(a,x);return d};
   const on=b=>b==='Moon'?'la Lune':'le Soleil',ciel=t=>{const c=clearAt(t);return c==null?'':`, ciel dégagé à ${c} %`},moonlit=t=>`Lune éclairée à ${Math.round(100*A.Illumination('Moon',new Date(t)).phase_fraction)} %`,jour=t=>body(obs,'Sun',t)>0;
   const old=ps.orb?.sats?.length?Math.max(0,now-Math.min(...ps.orb.sats.map(o=>TR.read(o.l1,o.l2).epoch))):0;
@@ -772,7 +788,8 @@ function showPass(){
     :[el('p',ps.sky?'Rien de visible ici dans les 12 prochains mois.':ps.busy?'Calcul en cours…':'Calcul impossible pour l’instant.','mut')]));
 }
 $('reach').value=store.get('reach')??'50';if(!$('reach').value)$('reach').value='50';$('reach').onchange=()=>{store.set('reach',$('reach').value);showPass()};
-setInterval(()=>{if(!$('p-pass').hidden)passes()},6e4);
+$('pal').hidden=!desk;$('pav').checked=store.get('avertir')!==false;$('pav').onchange=()=>{store.set('avertir',$('pav').checked);passes()};
+setInterval(()=>{if(!ps.busy&&(!$('p-pass').hidden||desk&&$('pav').checked))passes();remind()},6e4);
 // ---- Onglets et réglages
 const TABS=['ciel','cible','prog','pass'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;$('nights').hidden=t==='pass';if(t==='pass')passes();scrollTo(0,0)}
