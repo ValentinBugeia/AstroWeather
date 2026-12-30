@@ -56,6 +56,8 @@ app.whenReady().then(()=>{
   wc.setWindowOpenHandler(({url})=>{out(url);return{action:'deny'}});
   wc.on('will-navigate',(e,u)=>{e.preventDefault();out(u)});
   wc.on('render-process-gone',()=>{if(!quitting)setTimeout(()=>win.reload(),5000)});
+  // OpenStreetMap demande une identification claire du logiciel
+  wc.session.webRequest.onBeforeSendHeaders({urls:['https://tile.openstreetmap.org/*']},(d,cb)=>cb({requestHeaders:{...d.requestHeaders,'User-Agent':'AstroWeather/'+me.v}}));
   wc.session.setPermissionRequestHandler((w,p,cb)=>cb(false));
   win.on('close',e=>{if(!quitting){e.preventDefault();win.hide()}});
   try{tray=new Tray(path.join(__dirname,'tray.png'));tray.on('click',show)}catch(e){console.error(e)}
