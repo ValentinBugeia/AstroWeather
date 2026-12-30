@@ -50,28 +50,14 @@ async function sats(tle,lat,lon,h0,from,days,reach,alive=()=>true){
   }
   return out;
 }
-// Lune devant une planète ou une étoile brillante, planète devant le Soleil, éclipses de Soleil
-const STARS=[['Aldébaran',4.59868,16.5093],['Régulus',10.13953,11.9672],['Spica',13.41988,-11.1613],['Antarès',16.49013,-26.4320],['Alcyone, dans les Pléiades,',3.79141,24.1051]];
-const PLAN=[['Mercure','Mercury'],['Vénus','Venus'],['Mars','Mars'],['Jupiter','Jupiter'],['Saturne','Saturn']];
-async function sky(lat,lon,from,days,alive=()=>true){
-  const obs=new A.Observer(lat,lon,0),out=[],H=36e5;
-  const eq=(b,t)=>{const e=A.Equator(b,new Date(t),obs,false,true);return[e.ra,e.dec,e.dist]},uv=(ra,dec)=>[Math.cos(dec*R)*Math.cos(ra*15*R),Math.cos(dec*R)*Math.sin(ra*15*R),Math.sin(dec*R)];
+// Éclipses de Soleil (la Lune passe devant) et passages de Mercure ou Vénus devant le Soleil
+const PLAN=[['Mercure','Mercury'],['Vénus','Venus']];
+function sky(lat,lon,from){
+  const obs=new A.Observer(lat,lon,0),out=[];
   const altaz=(b,t)=>{const d=new Date(t),e=A.Equator(b,d,obs,true,true),h=A.Horizon(d,obs,e.ra,e.dec,'normal');return{alt:h.altitude,az:h.azimuth}};
-  const L=[...STARS.map(([n,ra,dec])=>({n,v:()=>uv(ra,dec)})),...PLAN.map(([n,b])=>({n,b,v:t=>{const e=eq(b,t);return uv(e[0],e[1])}}))];
-  const moon=t=>{const e=eq('Moon',t);return{u:uv(e[0],e[1]),rad:Math.asin(RAD.Moon/(e[2]*KM))/R}};
-  const last=new Map();let i=0;
-  for(let t=from-2*H;t<from+days*D;t+=H){
-    if(i++%150===0){await rest();if(!alive())return null}
-    const m=moon(t);for(const o of L){const s=angle(m.u,o.v(t)),p=last.get(o)||[];
-      if(p.length>1&&p[1]<=p[0]&&p[1]<=s&&p[1]<1.5){const f=x=>{const M=moon(x);return angle(M.u,o.v(x))-M.rad},c=golden(f,t-2*H,t,500);
-        if(f(c)<0&&A.Illumination('Moon',new Date(c)).phase_fraction>.04){const a=bis(f,c-2*H,c,20),z=bis(f,c,c+2*H,20);
-          const E=[a,z].map(x=>({t:x,...altaz('Moon',x),sun:altaz('Sun',x).alt,v:0}));for(const e of E)e.v=e.alt>=5&&(e.sun<-3||o.n==='Vénus'&&e.alt>10);
-          if(E.some(e=>e.v&&e.t>from))out.push({k:'occ',n:o.n,b:'Moon',t:a,a,z,E})}}
-      last.set(o,[p[1]??99,s])}
-  }
   for(let t=from,j=0;j<8;j++){const e=A.SearchLocalSolarEclipse(new Date(t),obs),x=[e.partial_begin,e.peak,e.partial_end].map(q=>({t:+q.time.date,alt:q.altitude}));t=x[2].t+10*D;if(x[0].t>from+3*365*D)break;
     if(x.some(q=>q.alt>1))out.push({k:'ecl',n:'Éclipse de Soleil',b:'Sun',t:x[1].t,a:x[0].t,z:x[2].t,cover:e.obscuration,kind:e.kind,E:x})}
-  for(const[n,b]of PLAN.slice(0,2)){const q=A.SearchTransit(b,new Date(from)),a=+q.start.date,z=+q.finish.date;if(a<from+10*365*D&&[a,z].some(t=>altaz('Sun',t).alt>1))out.push({k:'tra',n,b:'Sun',t:+q.peak.date,a,z,E:[a,z].map(t=>({t,...altaz('Sun',t)}))})}
+  for(const[n,b]of PLAN){const q=A.SearchTransit(b,new Date(from)),a=+q.start.date,z=+q.finish.date;if(a<from+10*365*D&&[a,z].some(t=>altaz('Sun',t).alt>1))out.push({k:'tra',n,b:'Sun',t:+q.peak.date,a,z,E:[a,z].map(t=>({t,...altaz('Sun',t)}))})}
   return out;
 }
 return{sats,sky,read,SATS,where,near};

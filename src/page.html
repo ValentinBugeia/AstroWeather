@@ -131,9 +131,9 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 </div>
 <div id="p-pass" role="tabpanel" aria-labelledby="t-pass" data-p="pass" hidden><h2>Devant la Lune et le Soleil</h2><p class="mut" id="ps" role="status"></p>
 <p id="sunw"><b>Soleil :</b> mets le filtre solaire sur le Seestar avant de le pointer, et ne regarde jamais le Soleil à l’œil nu ou dans un instrument sans filtre.</p>
-<label id="pal" class="row" hidden><input type="checkbox" id="pav"><span>M’avertir la veille, puis 30 minutes avant un passage visible de chez moi</span></label>
-<h3>Stations spatiales et Hubble, 10 jours</h3><div class="row"><label for="reach">Je peux me déplacer</label><select id="reach"><option value="0">Non, de chez moi</option><option value="10">jusqu’à 10 km</option><option value="25">jusqu’à 25 km</option><option value="50">jusqu’à 50 km</option><option value="100">jusqu’à 100 km</option></select></div><div id="pa"></div>
-<h3 class="gap">Planètes, étoiles et éclipses</h3><div id="pk"></div>
+<label id="pal" class="row" hidden><input type="checkbox" id="pav"><span>M’avertir la veille, puis 30 minutes avant le passage d’une station visible de chez moi, ou une éclipse</span></label>
+<h3>Stations spatiales, 10 jours</h3><div class="row"><label for="reach">Je peux me déplacer</label><select id="reach"><option value="0">Non, de chez moi</option><option value="10">jusqu’à 10 km</option><option value="25">jusqu’à 25 km</option><option value="50">jusqu’à 50 km</option><option value="100">jusqu’à 100 km</option></select></div><div id="pa"></div>
+<details id="pm" class="gap"><summary>Hubble, éclipses, Mercure et Vénus</summary><div id="ph2"></div><div id="pk"></div></details>
 <p class="mut use">Un passage de satellite dure environ une seconde : lance la vidéo une minute avant. Son heure change si tu te déplaces, donc saisis tes coordonnées exactes, puis celles du lieu choisi. Une station peut corriger son orbite : revérifie le jour même.</p></div>
 </div></main><div id="tip" hidden></div><div id="red" hidden></div>
 <script>/*ASTRO*/</script>
@@ -748,8 +748,7 @@ async function passes(force){
   try{const orb=await Promise.resolve(desk?.orbits?.()).catch(()=>null);if(!live())return;
     const h0=ps.h??(await heights([pos]))?.[0];if(!live())return;ps.h=h0;
     const raw=orb?.sats?.length?await TR.sats(orb.sats,pos.lat,pos.lon,h0||0,now,10,100,live):[];if(!live())return;const sat=[];for(const e of raw)sat.push(await ashore(e));if(!live())return;ps={...ps,orb,sat};showPass();
-    const sky=ps.sky&&now-ps.skyAt<D/2?ps.sky:await TR.sky(pos.lat,pos.lon,now,365,live);if(!live())return;
-    ps={...ps,sky,skyAt:sky===ps.sky?ps.skyAt:now,at:orb?.sats?.length?now:now-3*H+15*6e4}; // sans orbites : nouvel essai après 15 min
+    ps={...ps,sky:TR.sky(pos.lat,pos.lon,now),at:orb?.sats?.length?now:now-3*H+15*6e4}; // sans orbites : nouvel essai après 15 min
   }catch(e){console.error(e);if(live())ps.at=now-3*H+15*6e4}
   if(live()){ps.busy=false;showPass();remind()}
 }
@@ -757,8 +756,8 @@ async function passes(force){
 function remind(){
   if(!desk||!$('pav').checked||!ps.key||ps.key!==pos.lat+','+pos.lon)return;
   const now=Date.now(),ev=[];
-  for(const e of ps.sat||[])if(e.home)ev.push({id:e.id+e.b,b:e.b,t:e.t,n:`${e.n.replace(/^Station spatiale internationale \(ISS\)/,'ISS')} devant ${e.b==='Moon'?'la Lune':'le Soleil'}`,d:`pendant ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° de haut ${way(e.az)}`});
-  for(const e of ps.sky||[]){const i=e.E.findIndex(x=>e.k==='occ'?x.v:x.alt>0),x=e.E[i];if(x)ev.push({id:e.k+e.n,b:e.b,t:x.t,n:e.k==='occ'?`${e.n.replace(/,$/,'')} ${i?'réapparaît de derrière':'disparaît derrière'} la Lune`:e.k==='ecl'?'Éclipse de Soleil':`${e.n} devant le Soleil`,d:`à ${Math.round(x.alt)}° de haut`})}
+  for(const e of ps.sat||[])if(e.home&&e.id!==20580)ev.push({id:e.id+e.b,b:e.b,t:e.t,n:`${e.n.replace(/^Station spatiale internationale \(ISS\)/,'ISS')} devant ${e.b==='Moon'?'la Lune':'le Soleil'}`,d:`pendant ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° de haut ${way(e.az)}`});
+  for(const e of ps.sky||[]){const x=e.E.find(x=>x.alt>0);if(x)ev.push({id:e.k+e.n,b:e.b,t:x.t,n:e.k==='ecl'?'Éclipse de Soleil':`${e.n} devant le Soleil`,d:`à ${Math.round(x.alt)}° de haut`})}
   let sent=(store.get('rappels')||[]).filter(x=>x.t>now-D);const had=sent.length;
   for(const e of ev){const left=e.t-now;if(left<=0||left>36*H)continue;
     const k=left<=30*6e4?'30':left>2*H&&hr(now)>=9&&hr(now)<22?'v':'';if(!k)continue;
@@ -773,19 +772,20 @@ function showPass(){
   const on=b=>b==='Moon'?'la Lune':'le Soleil',ciel=t=>{const c=clearAt(t);return c==null?'':`, ciel dégagé à ${c} %`},moonlit=t=>`Lune éclairée à ${Math.round(100*A.Illumination('Moon',new Date(t)).phase_fraction)} %`,jour=t=>body(obs,'Sun',t)>0;
   const old=ps.orb?.sats?.length?Math.max(0,now-Math.min(...ps.orb.sats.map(o=>TR.read(o.l1,o.l2).epoch))):0;
   $('ps').textContent=`Heures calculées pour ${pos.n} (${pos.lat.toFixed(3)}, ${pos.lon.toFixed(3)}).`+(ps.busy?' Calcul en cours…':ps.orb?.sats?.length?` Orbites relevées à ${hh(ps.orb.at)}${now-ps.orb.at>D?', '+dayOf(ps.orb.at):''}.`+(old>5*D?' Elles sont anciennes : les heures des satellites sont incertaines.':''):'');
-  const list=(ps.sat||[]).filter(e=>e.z>now&&!e.sea&&(e.home||e.dist<=reach)).sort((a,b)=>a.t-b.t);
-  $('pa').replaceChildren(...(list.length?list.map(e=>{const w=el('p',null,e.home?'ici':'');
+  const HUB=20580,far=(ps.sat||[]).filter(e=>e.z>now&&!e.sea&&(e.home||e.dist<=reach)).sort((a,b)=>a.t-b.t),list=far.filter(e=>e.id!==HUB),st=(ps.sat||[]).filter(e=>e.id!==HUB&&e.z>now);
+  const card=e=>{const w=el('p',null,e.home?'ici':'');
     if(e.home)w.textContent=e.center<.3?'Visible de chez toi, presque au centre.':e.center<.8?'Visible de chez toi.':`Visible de chez toi, mais tout au bord. Au centre ${e.dist<1?'à moins de 1 km':`à ${Math.round(e.dist)} km`} ${way(e.to)}.`;
     else{const a=el('a','voir le lieu sur la carte');a.target='_blank';a.rel='noopener';a.href=`https://www.openstreetmap.org/?mlat=${e.best.lat.toFixed(4)}&mlon=${e.best.lon.toFixed(4)}#map=12/${e.best.lat.toFixed(4)}/${e.best.lon.toFixed(4)}`;w.append(`Pas visible de chez toi. ${e.sure?'':'Vérifie que le lieu est à terre. '}Va à ${Math.max(1,Math.round(e.dist))} km ${way(e.to)} (${e.best.lat.toFixed(3)}, ${e.best.lon.toFixed(3)}) : `,a)}
-    return box(hms(e.t),dayOf(e.t),`${e.n} devant ${on(e.b)}`,w,`Dure ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° de haut ${way(e.az)}, taille ${Math.round(e.size)}″${e.b==='Moon'?`, ${moonlit(e.t)}${jour(e.t)?', en plein jour':''}`:''}${ciel(e.t)}.`,e.t-e.epoch>3*D?'Heure approximative : à revérifier la veille et le jour même.':'')})
-    :[el('p',ps.sat==null?'Calcul en cours…':!ps.orb?.sats?.length?(ps.busy?'Calcul en cours…':'Orbites indisponibles pour l’instant. Nouvel essai automatique.'):`Aucun passage d’ici au ${fmt(now+10*D,{day:'numeric',month:'long'})}${reach?` à moins de ${reach} km`:' visible de chez toi'}.${reach<100&&ps.sat.some(e=>e.z>now&&!e.sea)?' Il y en a en te déplaçant plus loin.':ps.sat.some(e=>e.z>now&&e.sea)?' Ceux de la période ne se voient que depuis la mer.':''}`,'mut')]));
+    return box(hms(e.t),dayOf(e.t),`${e.n} devant ${on(e.b)}`,w,`Dure ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° de haut ${way(e.az)}, taille ${Math.round(e.size)}″${e.b==='Moon'?`, ${moonlit(e.t)}${jour(e.t)?', en plein jour':''}`:''}${ciel(e.t)}.`,e.t-e.epoch>3*D?'Heure approximative : à revérifier la veille et le jour même.':'')};
+  $('ph2').replaceChildren(...far.filter(e=>e.id===HUB).map(card));
+  $('pa').replaceChildren(...(list.length?list.map(card)
+    :[el('p',ps.sat==null?'Calcul en cours…':!ps.orb?.sats?.length?(ps.busy?'Calcul en cours…':'Orbites indisponibles pour l’instant. Nouvel essai automatique.'):`Aucun passage de station d’ici au ${fmt(now+10*D,{day:'numeric',month:'long'})}${reach?` à moins de ${reach} km`:' visible de chez toi'}.${reach<100&&st.some(e=>!e.sea)?' Il y en a en te déplaçant plus loin.':st.some(e=>e.sea)?' Ceux de la période ne se voient que depuis la mer.':''}`,'mut')]));
   const sky=(ps.sky||[]).filter(e=>e.z>now).sort((a,b)=>a.a-b.a);
   $('pk').replaceChildren(...(sky.length?sky.map(e=>{
-    if(e.k==='occ'){const f=(x,n)=>`${n} à ${hms(x.t)}${x.alt<0?', sous l’horizon':x.v?`, à ${Math.round(x.alt)}° de haut ${way(x.az)}`:x.alt<5?', trop bas':', ciel trop clair'}`;return box(hms(e.a),dayOf(e.a),`${e.n.replace(/,$/,'')} derrière la Lune`,`${f(e.E[0],'Disparaît')}. ${f(e.E[1],'Réapparaît')}. ${moonlit(e.a)[0].toUpperCase()+moonlit(e.a).slice(1)}${jour(e.a)?', en plein jour':''}${ciel(e.a)}.`)}
     const up=e.E[0].alt>0,dn=e.E.at(-1).alt>0,lim=!up?' Déjà commencé au lever du Soleil.':!dn?' Le Soleil se couche avant la fin.':'';
     if(e.k==='ecl'){const m=e.E[1];return box(hms(e.a),dayOf(e.a),'Éclipse de Soleil, la Lune passe devant',`De ${hms(e.a)} à ${hms(e.z)}.${m.alt>0?` Maximum à ${hms(m.t)} : ${Math.round(e.cover*100)} % du Soleil caché, à ${Math.round(m.alt)}° de haut.`:''}${lim}`)}
     return box(hms(e.a),dayOf(e.a),`${e.n} devant le Soleil`,`De ${hms(e.a)} à ${hms(e.z)}.${lim}`)})
-    :[el('p',ps.sky?'Rien de visible ici dans les 12 prochains mois.':ps.busy?'Calcul en cours…':'Calcul impossible pour l’instant.','mut')]));
+    :[el('p',ps.sky?'Rien de visible ici dans les prochaines années.':ps.busy?'Calcul en cours…':'Calcul impossible pour l’instant.','mut')]));
 }
 $('reach').value=store.get('reach')??'50';if(!$('reach').value)$('reach').value='50';$('reach').onchange=()=>{store.set('reach',$('reach').value);showPass()};
 $('pal').hidden=!desk;$('pav').checked=store.get('avertir')!==false;$('pav').onchange=()=>{store.set('avertir',$('pav').checked);passes()};
