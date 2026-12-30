@@ -93,7 +93,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
 <div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
-<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.2.2.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
+<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.2.3.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
 <main>
 <div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
 <svg id="moon" viewBox="-60 -60 120 120" role="img"></svg>
@@ -112,7 +112,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
 <section><details><summary>Détails : modèles météo et méthode</summary><p class="mut">Ciel dégagé en %, selon chaque modèle. Plus la case est sombre, plus le ciel est dégagé. Un tiret : le modèle ne couvre pas cette heure ou ce lieu.</p>
-<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages de ciel dégagé sont la médiane des modèles météo, sans retouche ; ceux de Météo-France (AROME et ARPEGE) comptent double. Sous chaque heure, « sûr » veut dire que les modèles s’accordent à 40 points près, « incertain » qu’ils diffèrent de plus de 65 points ou que moins de trois ont répondu ; à partir de la quatrième nuit c’est « moyen » au mieux, à partir de la septième « incertain ». Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée, de rafales au-delà de 25 km/h ou de vent moyen au-delà de 19 km/h. ZWO déconseille le Seestar au-delà de ce vent (force 3) ; l’avis passe à « limite » dès 15 km/h, ou 30 km/h en rafales, et à « trop fort » dès 50 km/h en rafales. Les 9 h de batterie sont mesurées par ZWO à 25 °C, sans anti-buée. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leur meilleur créneau de 2 h, selon la hauteur, la rotation de champ et la Lune. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit couvre la nuit noire, ou seulement les heures choisies dans Programme, avec les cibles les mieux placées, quatre au plus. Si tu choisis la durée d’une cible, les autres se partagent le reste, avec 1 h au moins chacune. Il ne dépend pas de la météo : seulement de la position des cibles, de la Lune, de la rotation de champ, de la hauteur minimale et de tes obstacles. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; cadrage en mosaïque si la cible déborde du champ. L’app n’a qu’une pose pour toute la nuit : 30 s en équatorial, 60 s avec une bonne mise en station ; en azimutal, celle de la cible où le champ tourne le plus vite. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
+<div class="key" id="key"></div><div class="scroll" id="heat"></div><h2 style="margin-top:32px">Méthode et sources</h2><p>Les pourcentages de ciel dégagé sont la médiane des modèles météo, sans retouche ; ceux de Météo-France (AROME et ARPEGE) comptent double. Sous chaque heure, « sûr » veut dire que les modèles s’accordent à 40 points près, « incertain » qu’ils diffèrent de plus de 65 points ou que moins de trois ont répondu ; à partir de la quatrième nuit c’est « moyen » au mieux, à partir de la septième « incertain ». Un créneau est conseillé en nuit noire quand le ciel est assez dégagé (55 % ou plus), un seuil relevé en cas de buée, de rafales au-delà de 25 km/h ou de vent moyen au-delà de 19 km/h. ZWO déconseille le Seestar au-delà de ce vent (force 3) ; l’avis passe à « limite » dès 15 km/h, ou 30 km/h en rafales, et à « trop fort » dès 50 km/h en rafales. Les 9 h de batterie sont mesurées par ZWO à 25 °C, sans anti-buée. Une heure où la pluie est l'hypothèse médiane est écartée.</p><p>Les cibles sont classées sur leurs 2 meilleures heures, selon la monture. « Possible de » donne tout le temps passé au-dessus de la hauteur minimale, en nuit noire. En azimutal, si deux créneaux se valent à 10 % près, le premier est choisi ; en équatorial, c’est celui où la cible est au plus haut. Le classement suit la hauteur, la rotation de champ et la Lune. En azimutal, la pose limite le filé à 2 px environ dans les coins (capteur 2160 × 3840). En équatorial, la rotation n'est plus comptée. Le plan proposé pour chaque nuit couvre la nuit noire, ou seulement les heures choisies dans Programme, avec les cibles les mieux placées, quatre au plus. Si tu choisis la durée d’une cible, les autres se partagent le reste, avec 1 h au moins chacune. Il ne dépend pas de la météo : seulement de la position des cibles, de la Lune, de la rotation de champ, de la hauteur minimale et de tes obstacles. Réglages conseillés : filtre LP pour les nébuleuses, sans LP pour les galaxies, amas et reflets ; cadrage en mosaïque si la cible déborde du champ. L’app n’a qu’une pose pour toute la nuit : 30 s en équatorial, 60 s avec une bonne mise en station ; en azimutal, celle de la cible où le champ tourne le plus vite. « Disponible » veut dire : en nuit noire et au-dessus de la hauteur minimale, et hors de tes obstacles, sans tenir compte des nuages, indiqués à part. Les « heures utiles » réduisent cette durée selon les nuages, la buée, le vent et la gêne de la Lune.</p>
 <p>La page se remet à jour toutes les 15 minutes tant qu'elle est ouverte. Si un modèle ne répond pas, elle garde sa dernière prévision (12 h au plus) et le redemande après 2, 5, 10 puis 15 minutes. Les modèles, eux, ne sont recalculés que toutes les 1 à 6 heures environ. AROME, le plus fin, porte à environ deux jours ; les modèles mondiaux prennent le relais ensuite. La fiabilité mesure l'accord entre modèles : « bonne » s'ils s'accordent et que la nuit est à moins de trois jours, « faible » s'ils se contredisent, si moins de trois ont répondu ou au-delà de la sixième nuit.</p>
 <p class="mut">Chiffres : <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0), à partir de Météo-France, ECMWF, DWD, NOAA et Met Office. Secours : <a href="https://api.met.no/" target="_blank" rel="noopener">MET Norway</a> (CC BY 4.0), compté dans la médiane seulement si ECMWF manque. Carte : <a href="https://www.windy.com/" target="_blank" rel="noopener">Windy</a>. Positions des astres : Astronomy Engine (licence MIT). Catalogue : OpenNGC (CC BY-SA 4.0). Photos des cibles : Digitized Sky Survey (STScI/NASA) et Pan-STARRS DR1 (PS1 Science Consortium), servies par le <a href="https://cds.unistra.fr/" target="_blank" rel="noopener">CDS</a> (CNRS/Université de Strasbourg, ODbL 1.0).</p></details></section>
 </div>
@@ -1680,6 +1680,7 @@ const sepOf=(p,m)=>Math.acos(Math.max(-1,Math.min(1,Math.sin(p.dec*R)*Math.sin(m
 // Heures choisies pour le programme, en minutes depuis minuit (plus de 1440 après minuit) ; vide = début ou fin de nuit
 let win=store.get('win')||{};
 const wt=(n,m)=>n.id+(m-720)*6e4,inWin=(n,l)=>l.filter(s=>(win.a==null||s.t>=wt(n,win.a))&&(win.b==null||s.t+STEP<=wt(n,win.b)));
+const inHours=(n,W)=>W.map(x=>({a:Math.max(x.a,win.a==null?0:wt(n,win.a)),b:Math.min(x.b,win.b==null?Infinity:wt(n,win.b))})).filter(x=>x.b-x.a>=30*6e4);
 function winUI(n){
   const st=+n.ds||n.dark[0]?.t,en=+n.de||n.dark.at(-1)?.t+H,L=[];$('wn').hidden=!(en>st);if(!(en>st))return;
   for(let t=Math.ceil(st/STEP)*STEP;t<=en;t+=STEP)L.push(Math.round((t-n.id)/6e4)+720);
@@ -1687,15 +1688,21 @@ function winUI(n){
   fill('wa','début de nuit',win.a,L.slice(0,-2));fill('wb','fin de nuit',win.b,L.slice(2).filter(m=>win.a==null||m>=win.a+60));
 }
 function winSet(k,v){win={...win,[k]:v===''?null:+v};if(win.a!=null&&win.b!=null&&win.b<win.a+60)win.b=null;store.set('win',win);targets(nights[sel])}
+// Au-dessus de la limite du début à la fin de la demi-heure ; les bouts ne sont calculés que s'ils peuvent changer le résultat
+function above(obs,c,s,q,min){
+  if(q.alt<floorAt(q.az,min))return false;if(q.alt>min+6&&!obst.some(Boolean))return true;
+  return[s.t,s.t+STEP].every(t=>{const e=pos3(obs,c,t);return e.alt>=floorAt(e.az,min)-.1});
+}
 function rateAll(c,slots,obs,n,min){
   return slots.map(s=>{const q=pos3(obs,c,s.mt),rot=mount==='eq'?0:Math.abs(15.04*Math.cos(pos.lat*R)*Math.cos(q.az*R)/Math.cos(q.alt*R)),sep=sepOf(q,s.m);
     const lune=s.moon>0&&!c.b?n.illum/100*(c.k==='n'?.35:.8)*(sep<30?1.2:sep<60?1:.75):0;
-    return{...s,alt:q.alt,rot,sep,q:q.alt<floorAt(q.az,min)||(c.b!=='Moon'&&q.alt<=0)?0:Math.sin(q.alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))}}); // éphémérides seules, sans météo
+    return{...s,alt:q.alt,rot,sep,q:!above(obs,c,s,q,min)||(c.b!=='Moon'&&q.alt<=0)?0:Math.sin(q.alt*R)*(1/(1+rot/20))*(1-Math.min(.95,lune))}}); // éphémérides seules, sans météo
 }
 function rate(c,slots,obs,n,min){
-  const p=rateAll(c,slots,obs,n,min);const N=Math.min(4,p.length);let best=null;
-  for(let i=0;N&&i+N<=p.length;i++){const w=p.slice(i,i+N);if(w.some(x=>!x.q))continue;const q=w.reduce((a,x)=>a+x.q,0)/N;if(!best||q>best.q)best={q,w}}
-  return best;
+  const p=rateAll(c,slots,obs,n,min);const N=Math.min(4,p.length),all=[];let best=null;
+  for(let i=0;N&&i+N<=p.length;i++){const w=p.slice(i,i+N);if(w.some(x=>!x.q))continue;const q=w.reduce((a,x)=>a+x.q,0)/N;all.push({q,w});if(!best||q>best.q)best={q,w}}
+  // en azimutal, à 10 % près, le créneau le plus tôt ; en équatorial, toujours le meilleur (cible au plus haut)
+  return best&&mount==='az'?{q:best.q,w:all.find(x=>x.q>=.9*best.q).w}:best;
 }
 function pose(c,w){
   if(c.b)return{t:'Mode système solaire',s:''};if(mount==='eq')return{t:'30 à 60 s',s:''};
@@ -1707,14 +1714,15 @@ const fadv=c=>c.k==='n'?'lp':'uv',fkey=c=>filtSet[c.n]||fadv(c),filtre=c=>fkey(c
 function targets(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,slots=inWin(n,slotsOf(n,obs)),list=[];winUI(n);
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.m===mount);$('tg').className=mount;
-  $('ti').textContent=mount==='eq'?'Les mieux placées. En équatorial, le champ ne tourne pas : tu peux viser haut et poser plus longtemps, si la mise en station est bonne.':'Les mieux placées, avec une pose adaptée à la rotation de champ en azimutal.';
+  $('ti').textContent=mount==='eq'?'Les mieux placées, au moment où elles sont au plus haut. En équatorial, le champ ne tourne pas : tu peux poser plus longtemps, si la mise en station est bonne.':'Les mieux placées, aux heures où le champ tourne le moins, avec une pose adaptée à la rotation en azimutal.';
   for(const c of CAT){if(kind&&c.k!==kind)continue;const b=rate(c,slots,obs,n,min);if(b)list.push({c,...b})}
   list.sort((a,b)=>b.q-a.q);
   const rg=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a)+'°':`${Math.round(a)} → ${Math.round(b)}°`;
-  const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),P=pose(c,w);
+  const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),P=pose(c,w),
+      all=inHours(n,windows(c,n,obs,min)).map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de '); // tout le temps passé au-dessus de la hauteur réglée
     const add=(l,v,sm,cl)=>{const d=el('td',null,cl);d.append(v);d.dataset.l=l;if(sm)d.append(el('small',sm));r.append(d)};
     const b=el('button',c.n);b.onclick=()=>{choose(c);tab('cible')};
-    add('',b,`taille ${String(c.s).replace('.',',')}′`);add('Créneau',`${hh(w[0].t)} – ${hh(w.at(-1).t+STEP)}`);add('Hauteur',rg(w[0].alt,w.at(-1).alt));add('Rotation',mx<1?'< 1°/h':'max '+Math.round(mx)+'°/h','','rot');
+    add('',b,`taille ${String(c.s).replace('.',',')}′`);add('Créneau',`${hh(w[0].t)} – ${hh(w.at(-1).t+STEP)}`,all?`possible de ${all}`:'');add('Hauteur',rg(w[0].alt,w.at(-1).alt));add('Rotation',mx<1?'< 1°/h':'max '+Math.round(mx)+'°/h','','rot');
     add('Pose',P.t,P.s);add('Filtre',filtre(c));add('Lune',w.some(x=>x.moon>0)?`à ${Math.round(Math.min(...w.map(x=>x.sep)))}°`:'couchée');return r});
   if(!rows.length){const r=el('tr'),d=el('td',slots.length?'Aucune cible ne reste assez haute. Baisse la hauteur minimale.':win.a!=null||win.b!=null?'Pas de nuit noire à exploiter entre les heures choisies.':'Plus de nuit noire à exploiter pour cette date.');d.colSpan=7;r.append(d);rows.push(r)}
   $('tg').tBodies[0].replaceChildren(...rows);
@@ -1951,7 +1959,7 @@ const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o
 // Mise à jour du logiciel : bandeau quand une version est prête, état dans les réglages
 const upShow=x=>{if(!x)return;const T={check:'Recherche d’une nouvelle version…',loading:`Téléchargement de la version ${x.v}…`,ready:`La version ${x.v} est prête. Tes réglages sont gardés.`,install:`Installation de la version ${x.v}, le logiciel va se rouvrir…`,failed:'La mise à jour n’a pas pu s’installer.'}[x.s],b=$('up').lastChild;$('vck').disabled=['check','loading','install'].includes(x.s);
   $('up').hidden=!['ready','install','failed'].includes(x.s);$('up').firstChild.textContent=T||'';b.hidden=x.s==='install';b.textContent=x.s==='failed'?'Réessayer':'Installer maintenant';
-  $('ver').textContent='AstroWeather, version 1.2.2.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
+  $('ver').textContent='AstroWeather, version 1.2.3.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
 if(desk?.up){$('vck').hidden=false;const go=()=>{upShow({s:'check'});desk.up('update').then(upShow)};$('vck').onclick=go;desk.onUpClick(()=>{sets(true);go()});$('up').lastChild.onclick=()=>desk.up('install');desk.onUp(upShow);desk.up('state').then(upShow)}
 $('qb').onclick=qrMake;$('wa').onchange=e=>winSet('a',e.target.value);$('wb').onchange=e=>winSet('b',e.target.value);$('gop').onclick=()=>tab('prog');$('back').onclick=()=>savePlan(null);$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
