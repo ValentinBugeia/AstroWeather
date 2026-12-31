@@ -21,12 +21,12 @@ button[aria-pressed=true]{background:var(--go);color:#08201d;border-color:var(--
 #hits{display:flex;flex-wrap:wrap;gap:8px}#hits:not(:empty){padding-top:12px}
 .stat{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;color:var(--mut);font-size:14px;padding-top:14px}
 .err{color:var(--warn)}
-#nights{display:flex;gap:8px;padding:8px 0 8px}
-#nights button{flex:1 0 104px;padding:8px 10px;text-align:left;line-height:1.3;font-size:14px}
+#nights{display:flex;gap:8px;padding:14px 0 12px}#nights .ps{color:#f2b84b;font-weight:600}#nights [aria-pressed=true] .ps{color:inherit}#dayt{margin:14px 0 0;color:#d9d6ec;font-size:18px}#dayt::first-letter{text-transform:uppercase}#dayt+h1{margin-top:2px}#dt{--n:210px;--m:150px;position:relative}.dr{display:grid;grid-template-columns:var(--n) minmax(0,1fr) var(--m);gap:4px 16px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.dr .lk{font-weight:600}.dr small{color:var(--mut);font-size:14px;text-align:right}.dl{position:relative;height:18px;border-radius:4px;background:#0e1026}.dl u{position:absolute;top:0;bottom:0;width:1px;background:#2e2f55}.dl i{position:absolute;top:0;bottom:0;border-radius:4px;background:#5a589a}.dl .top{background:var(--go)}.dx{height:20px;background:none;color:var(--mut);font-size:13px}.dx span{position:absolute;transform:translateX(-50%)}.dr.hd{border:0;padding:0}@media(max-width:760px){.dr{grid-template-columns:minmax(0,1fr) auto}.dr .dl{grid-column:1/-1;grid-row:2}.dr.hd .dl{grid-row:1}.dr.hd>span,.dr.hd>small{display:none}}.dv{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:8px 0}.dv svg{width:84px;height:84px;border-radius:8px;display:block}.dv p{margin:2px 0 0}.dv time{font-size:22px;font-weight:700}@media(max-width:640px){.dv button{grid-column:1/-1;justify-self:start}}
+#nights button{display:flex;align-items:flex-start;flex:1 0 104px;padding:8px 10px;text-align:left;line-height:1.3;font-size:14px}
 #nights b{display:block;font-size:20px}
 h1,h2,#nights b,summary{font-family:"Avenir Next",Avenir,Futura,"Century Gothic","URW Gothic",Montserrat,system-ui,sans-serif}
-.sky{position:relative;overflow:hidden;background:#090a18;min-height:400px}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%}.sky .w{position:relative;padding-bottom:190px}
+.sky{position:relative;overflow:hidden;background:#090a18;min-height:340px}
+.sky canvas{position:absolute;inset:0;width:100%;height:100%}.sky .w{position:relative;padding-bottom:130px}
 .land{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:210px}
 #moon{position:absolute;width:112px;height:112px;top:84px;right:max(24px,calc(50% - 560px));overflow:visible}
 .sky h1{max-width:15ch}#why{max-width:52ch}#why,.sky .stat{color:#d9d6ec}.sky .stat .err{color:var(--warn)}
@@ -92,12 +92,13 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <header><div class="w"><strong>AstroWeather</strong>
 <form id="f"><input type="text" id="q" aria-label="Ville ou coordonnées" placeholder="Ville, ou 43.078, 5.929" autocomplete="off"><button>Chercher</button><button type="button" id="geo">Ma position</button><button type="button" id="setb" aria-expanded="false" aria-controls="set">Réglages</button><button type="button" id="redb" aria-pressed="false">Mode rouge</button></form></div>
 <div class="w"><div id="hits"></div></div>
-<div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Ciel</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Programme</button><button role="tab" id="t-pass" aria-controls="p-pass">Passages</button></div></header>
+<div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Journée</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Programme</button><button role="tab" id="t-pass" aria-controls="p-pass">Passages</button></div></header>
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
 <div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
 <h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version @VERSION@.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
 <main>
+<div class="w"><div id="nights" class="scroll" role="group" aria-label="Choisir une journée"></div></div>
 <div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
 <svg id="moon" viewBox="-60 -60 120 120" role="img"></svg>
 <svg class="land" viewBox="0 0 1200 230" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
@@ -107,10 +108,12 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <path fill="none" stroke="#6d6fa8" stroke-width="2" stroke-linecap="round" d="M1021 27l28 22"/><circle cx="1010" cy="118" r="2.6" fill="#74e0cf"/>
 <path fill="#090a18" d="M0 222Q300 198 620 214T1200 200V230H0z"/></svg>
 <div class="w"><div class="stat"><span id="place"></span><span id="upd" role="status"></span><button id="now">Actualiser</button></div>
-<h1 id="verdict">Chargement des prévisions…</h1><p id="why"></p><button type="button" id="gop" hidden></button></div></div>
-<div class="w"><div id="nights" class="scroll"></div>
-<div id="p-ciel" role="tabpanel" aria-labelledby="t-ciel" data-p="ciel"><svg id="chart" role="group" aria-label="Part de ciel dégagé heure par heure"></svg>
+<p id="dayt"></p><h1 id="verdict">Chargement des prévisions…</h1><p id="why"></p><button type="button" id="gop" hidden></button></div></div>
+<div class="w">
+<div id="p-ciel" role="tabpanel" aria-labelledby="t-ciel" data-p="ciel"><h2>Météo de la nuit</h2><svg id="chart" role="group" aria-label="Part de ciel dégagé heure par heure"></svg>
 <div id="facts"></div>
+<section><h2>Cibles visibles pendant la nuit</h2><p class="mut" id="dn"></p><div id="dt"></div></section>
+<section><h2>Station devant la Lune ou le Soleil</h2><div id="dp" aria-live="polite"></div></section>
 <section><h2>La carte Windy en direct</h2><p class="mut">À regarder juste avant de sortir.</p>
 <div class="row" id="lay"></div><div class="row"><label for="mod">Modèle</label><select id="mod"><option value="ecmwf">ECMWF</option><option value="arome">AROME</option><option value="iconEu">ICON-EU</option><option value="gfs">GFS</option></select><a id="wm" target="_blank" rel="noopener">Comparer les modèles sur Windy</a></div>
 <iframe id="windy" title="Carte Windy" loading="lazy"></iframe></section>
@@ -219,7 +222,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('am-'+k))}catch{r
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
 const median=a=>{a=a.filter(x=>x!=null).sort((x,y)=>x-y);const m=a.length>>1;return a.length?(a.length%2?a[m]:(a[m-1]+a[m])/2):null};
 let pos=store.get('pos')||{n:'Saint-Mandrier-sur-Mer',lat:43.078,lon:5.929,tz:'Europe/Paris'};
-let data=null,sel=0,nights=[],busy=0,seq=0,layer='clouds',lastErr='';
+let data=null,picked=false,sel=0,nights=[],busy=0,seq=0,layer='clouds',lastErr='';
 const fmt=(t,o)=>new Intl.DateTimeFormat('fr-FR',{timeZone:data?.tz||undefined,...o}).format(t);
 const hh=t=>fmt(t,{hour:'2-digit',minute:'2-digit'}).replace(':',' h ').replace(' h 00',' h');
 const hr=t=>+new Intl.DateTimeFormat('en-GB',{timeZone:data?.tz||undefined,hour:'2-digit',hourCycle:'h23'}).format(t);
@@ -319,7 +322,7 @@ function build(old){
     nights.push({id:n0,clear,conf,hs,dark,live,best,mean,ds,de,kind,k,illum:Math.round(100*A.Illumination('Moon',new Date(n0+D/2)).phase_fraction),
       rise:A.SearchRiseSet('Moon',obs,1,new Date(n0),1)?.date,set:A.SearchRiseSet('Moon',obs,-1,new Date(n0),1)?.date});
   }
-  const i=nights.findIndex(n=>Math.abs(n.id-chosen)<2*H);sel=i<0?0:i;
+  const i=nights.findIndex(n=>Math.abs(n.id-chosen)<2*H);sel=i>0||i===0&&(picked||!over())?i:front();
   // Évolution : comparaison des mêmes heures avec la mise à jour précédente
   if(old&&Object.keys(old.m).join()===Object.keys(data.m).join()){for(const n of nights){const a=[],b=[];for(const h of n.live){const c=median(MODELS.filter(m=>m[0]!=='met'||!old.m.ecmwf_ifs).flatMap(m=>twice(m[0],old.m[m[0]]?.[h.t]?.[0])));if(c!=null){a.push(c);b.push(h.cloud)}}
     if(a.length){const m=x=>x.reduce((p,q)=>p+q,0)/x.length;n.delta=Math.round(m(b)-m(a));n.since=old.at}}}
@@ -328,7 +331,7 @@ function build(old){
 // ---- Logiciel installé : zone de notification et alertes
 const desk=window.desk;if(desk){$('geo').hidden=true;desk.onRefresh(()=>{retryAt=0;fullAt=0;beat()})}
 function watch(){
-  const n=nights[0];if(!desk||!n)return;
+  const n=nights[front()];if(!desk||!n)return;
   desk.status(`${pos.n} : ${$('verdict').dataset.t||''}${n.clear==null?'':` (ciel ${n.clear} % dégagé)`}`);
   const sure=n.live.length&&n.live.filter(h=>h.n>=3).length>=n.live.length/2;if(!sure)return;
   const now=n.best&&n.best.hs.length>=2&&n.best.sp<=60&&gale(n.best.hs).v!==2?'ok':n.best?null:'no';if(!now)return;
@@ -345,10 +348,39 @@ const tip=(node,txt)=>{const show=e=>{const T=$('tip');T.textContent=txt;T.hidde
   T.style.left=Math.max(8,Math.min(innerWidth-T.offsetWidth-8,x+12))+'px';T.style.top=Math.max(8,y-T.offsetHeight-12)+'px'};
   node.addEventListener('pointermove',show);node.addEventListener('focus',show);for(const x of['pointerleave','blur'])node.addEventListener(x,()=>$('tip').hidden=true)};
 const pct=x=>x==null?'–':Math.round(x)+' %';
-const label=n=>n.k===0?(n.id<Date.now()-D/2+0||hr(Date.now())<12&&n.id<Date.now()?'Cette nuit':'Ce soir'):fmt(n.id,{weekday:'short',day:'numeric'});
+// Nuit noire finie, Soleil pas encore levé : la journée à montrer est déjà la suivante
+const over=()=>!!nights[1]&&nights[0]?.dark.length>0&&+(nights[0].de||0)<Date.now(),front=()=>over()?1:0;
+const label=n=>n.k===1&&over()?'Ce soir':n.k===0?(n.id<Date.now()-D/2+0||hr(Date.now())<12&&n.id<Date.now()?'Cette nuit':'Ce soir'):fmt(n.id,{weekday:'short',day:'numeric'});
+// Bandeau des journées : ciel de la nuit, fiabilité, et passage d'une station s'il y en a un
+function strip(){
+  $('nights').replaceChildren(...nights.map((x,i)=>{const b=el('button'),q=el('span',label(x)),E=dayEvents(x),k=E.filter(e=>!e.sea).length;b.setAttribute('aria-pressed',i===sel);b.append(q);q.append(el('b',x.clear==null?'–':x.clear+' %'),'dégagé',document.createElement('br'),...(x.conf?['fiabilité '+x.conf]:[]));if(E.length)q.append(document.createElement('br'),el('span',k>1?k+' passages':k?'1 passage':'passage en mer',k?'ps':''));b.onclick=()=>{sel=i;picked=true;render()};return b}));
+}
+// Une journée va du matin à la fin de la nuit suivante : ce qui passe avant le lever du Soleil appartient à la veille
+function dayEvents(n){
+  if(ps.key!==pos.lat+','+pos.lon)return[];const obs=new A.Observer(pos.lat,pos.lon,0),d=t=>fmt(t,{year:'numeric',month:'numeric',day:'numeric'}),now=Date.now(),reach=+$('reach').value;
+  return[...(ps.sat||[]).filter(e=>e.id!==20580&&(e.home||e.dist<=reach)),...(ps.sky||[])].filter(e=>e.z>now&&d(e.t-(hr(e.t)<12&&body(obs,'Sun',e.t)<-.8?D/2:0))===d(n.id)).sort((a,b)=>a.t-b.t);
+}
+function dayPass(n){
+  if(!n)return;const L=dayEvents(n),ok=ps.key===pos.lat+','+pos.lon&&ps.orb?.sats?.length,reach=+$('reach').value,say=t=>$('dp').replaceChildren(el('p',t,'mut'));
+  if(!L.length)return say(ok&&ps.sat?`Aucun passage ce jour-là${reach?` à moins de ${reach} km`:' visible de chez toi'}.`:ps.busy||!ps.at?'Calcul en cours…':'Orbites des stations indisponibles pour l’instant.');
+  $('dp').replaceChildren(...L.map(e=>{const d=el('div',null,'dv'),x=el('div'),b=el('button','Voir en détail');b.type='button';
+    if(e.k!=='sat'){x.append(el('b',e.k==='ecl'?'Éclipse de Soleil':e.n+' devant le Soleil'),el('br'),el('time',hms(e.a)),el('p',`Jusqu’à ${hms(e.z)}. Filtre solaire obligatoire.`,'mut'));b.onclick=()=>{tab('pass');$('pm').open=true;$('pm').scrollIntoView()};d.append(el('span'),x,b);return d}
+    x.append(el('b',short(e)),el('br'),el('time',hms(e.t)),el('p',`${e.home?'Visible de chez toi':e.sea?'Pas visible de chez toi, la bande passe en mer':`Pas visible de chez toi. ${e.land?'Lieu le plus proche':'Centre de la bande'} à ${Math.max(1,Math.round(e.dist))} km ${way(e.to)}${e.land?'':', à vérifier sur la carte'}`}. Dure ${dec((e.z-e.a)/1000)} s, à ${Math.round(e.alt)}° ${way(e.az)}.${e.b==='Sun'?' Filtre solaire obligatoire.':''}`,e.home?'ici':'mut'));
+    b.onclick=()=>{tab('pass');showPass();mapGo(e)};d.append(disc(e),x,b);return d}));
+}
+// Cibles de la nuit sur l'axe des heures : temps au-dessus de la hauteur réglée, et meilleures heures en vert
+function dayTargets(n,list,obs,min){
+  const a=+n.ds||n.dark[0]?.t,z=+n.de||n.dark.at(-1)?.t+H,box=$('dt');
+  if(!list.length||!(z>a)){$('dn').textContent=n.k===0&&z<=Date.now()+H?'La nuit noire est terminée ou presque. Choisis la journée suivante.':'Aucune cible n’est assez haute pendant la nuit noire.';return box.replaceChildren()}
+  $('dn').textContent=`Au-dessus de ${min}° en nuit noire, de ${hh(a)} à ${hh(z)}. En vert : les meilleures heures en monture ${mount==='eq'?'équatoriale':'azimutale'}.`;
+  const X=t=>Math.max(0,Math.min(100,100*(t-a)/(z-a))),bar=(p,q,c)=>{const i=el('i',null,c);i.style.left=X(p)+'%';i.style.width=X(q)-X(p)+'%';return i};
+  const hd=el('div',null,'dr hd'),ax=el('div',null,'dl dx'),k=innerWidth<760?2:1;hd.setAttribute('aria-hidden',true);for(let t=Math.ceil(a/H)*H;t<z;t+=k*H)if(X(t)>1&&X(t)<98){const q=el('span',hr(t)+'h');q.style.left=X(t)+'%';ax.append(q)}hd.append(el('span'),ax,el('small'));
+  box.replaceChildren(hd,...list.map(({c,w})=>{const r=el('div',null,'dr'),b=el('button',c.n,'lk'),l=el('div',null,'dl'),W=windows(c,n,obs,min),s=w[0].t,e=w.at(-1).t+STEP;b.type='button';b.onclick=()=>{choose(c);tab('cible')};
+    l.setAttribute('role','img');l.setAttribute('aria-label',`Visible de ${span(W)}`);for(let t=Math.ceil(a/H)*H;t<z;t+=H){const u=el('u');u.style.left=X(t)+'%';l.append(u)}l.append(...W.map(x=>bar(x.a,x.b)),bar(s,e,'top'));tip(l,`${c.n}\nVisible de ${span(W)}\nAu mieux de ${hh(s)} à ${hh(e)}`);r.append(b,l,el('small',`${hh(s)} – ${hh(e)}`));return r}));
+}
 function render(){
   status();const n=nights[sel];if(!n)return;
-  $('nights').replaceChildren(...nights.map((x,i)=>{const b=el('button',label(x));b.setAttribute('aria-pressed',i===sel);b.append(el('b',x.clear==null?'–':x.clear+' %'),'dégagé',document.createElement('br'),...(x.conf?['fiabilité',document.createElement('br'),x.conf]:[]));b.onclick=()=>{sel=i;render()};return b}));
+  strip();const dy=fmt(n.id,{weekday:'long',day:'numeric',month:'long'});$('dayt').textContent=n.k===0||n.k===1&&over()?`${label(n)}, ${dy}`:dy;
   const b=n.best;let v,w='',few=0;
   if(!n.hs.length)v='Pas de nuit à cette latitude';
   else if(!n.live.length)v=n.dark.some(h=>h.score!=null)?'La nuit noire est terminée':'Pas encore de prévision pour cette nuit';
@@ -358,11 +390,11 @@ function render(){
     w=few?'Trop peu de modèles ont répondu pour trancher (moins de trois sur une partie du créneau). Vérifie sur la carte Windy. ':sp>60?`Les modèles se contredisent. ${camps(b.hs)}`:sp<=30?'Les modèles sont d’accord sur ce créneau. ':'Les modèles diffèrent un peu sur ce créneau. ';
   }else{const h=n.live.reduce((a,x)=>x.score>a.score?x:a);v='Nuit peu favorable';w=`L’heure la moins mauvaise est ${hh(h.t)}, avec ${100-Math.round(h.cloud)} % de ciel dégagé. `}
   if(b&&gale(b.hs).v===2){w=`${v} pour les nuages, mais le vent dépasse la limite du Seestar. `+w;v='Dégagé, mais trop de vent'}
-  if(sel===0)$('verdict').dataset.t=v;
+  if(sel===front())$('verdict').dataset.t=v;
   if(n.k>=6)w+='À cette échéance, la prévision est très incertaine. ';else if(n.k>=3)w+='À cette échéance, ce n’est qu’une tendance. ';
   if(n.delta!=null)w+=Math.abs(n.delta)<3?`Prévision stable depuis ${hh(n.since)}.`:`Depuis ${hh(n.since)}, la couverture prévue a ${n.delta>0?'augmenté':'baissé'} de ${Math.abs(n.delta)} points.`;
   $('verdict').textContent=v;$('why').textContent=w;$('gop').hidden=false;$('gop').textContent='Voir le plan '+(n.k===0?'de ce soir':'du '+low(n));document.title=(n.clear==null?'':n.clear+' % dégagé · ')+'AstroWeather';
-  draw();moon(n);facts(n);heat(n);targets(n);
+  draw();moon(n);facts(n);heat(n);targets(n);dayPass(n);
 }
 // Qui voit un ciel dégagé (moins de 40 % de nuages) et qui le voit couvert (plus de 60 %)
 function camps(hs){const g=[],c=[];MODELS.forEach((m,i)=>{if(m[0]==='met'||m[2])return;const v=hs.map(h=>h.c[i]).filter(x=>x!=null);if(!v.length)return;const a=v.reduce((p,q)=>p+q,0)/v.length,n=m[1].replace(/ \(.*/,'');a<40?g.push(n):a>60&&c.push(n)});
@@ -489,8 +521,8 @@ function targets(n){
   const obs=new A.Observer(pos.lat,pos.lon,0),min=+$('min').value,kind=$('kind').value,slots=inWin(n,slotsOf(n,obs)),list=[];winUI(n);
   for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-pressed',b.dataset.m===mount);$('tg').className=mount;
   $('ti').textContent=mount==='eq'?'Les mieux placées, au moment où elles sont au plus haut. En équatorial, le champ ne tourne pas : tu peux poser plus longtemps, si la mise en station est bonne.':'Les mieux placées, aux heures où le champ tourne le moins, avec une pose adaptée à la rotation en azimutal.';
-  for(const c of CAT){if(kind&&c.k!==kind)continue;const b=rate(c,slots,obs,n,min);if(b)list.push({c,...b})}
-  list.sort((a,b)=>b.q-a.q);
+  const every=[];for(const c of CAT){const b=rate(c,slots,obs,n,min);if(b)every.push({c,...b})}
+  every.sort((a,b)=>b.q-a.q);list.push(...every.filter(x=>!kind||x.c.k===kind));dayTargets(n,every.slice(0,8),obs,min);
   const rg=(a,b)=>Math.round(a)===Math.round(b)?Math.round(a)+'°':`${Math.round(a)} → ${Math.round(b)}°`;
   const rows=list.slice(0,$('more').getAttribute('aria-expanded')==='true'?10:3).map(({c,w})=>{const r=el('tr'),mx=Math.max(...w.map(x=>x.rot)),P=pose(c,w),
       all=inHours(n,windows(c,n,obs,min)).map(x=>`${hh(x.a)} à ${hh(x.b)}`).join(' et de '); // tout le temps passé au-dessus de la hauteur réglée
@@ -713,8 +745,8 @@ function windy(){
 }
 
 // ---- Position
-function go(p){pos=p;store.set('pos',p);obst=store.get(okey())||Array(8).fill(0);view=null;obstForm();$('pl').replaceChildren();data=null;base=null;nights=[];sel=0;$('hits').replaceChildren();$('q').value='';$('verdict').textContent='Chargement des prévisions…';$('why').textContent='';
-  for(const i of['nights','facts','heat','chart'])$(i).replaceChildren();$('tg').tBodies[0].replaceChildren();$('card').hidden=true;$('gop').hidden=true;windy();tick();if(!$('p-pass').hidden)passes()}
+function go(p){pos=p;store.set('pos',p);obst=store.get(okey())||Array(8).fill(0);view=null;obstForm();$('pl').replaceChildren();data=null;base=null;nights=[];sel=0;picked=false;$('hits').replaceChildren();$('q').value='';$('verdict').textContent='Chargement des prévisions…';$('why').textContent='';
+  for(const i of['nights','facts','heat','chart'])$(i).replaceChildren();$('tg').tBodies[0].replaceChildren();$('card').hidden=true;$('gop').hidden=true;windy();tick();passes()}
 const say=t=>$('hits').replaceChildren(el('span',t,'err'));
 $('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;
   const m=q.match(/^(-?\d+(?:[.,]\d+)?)\s*(?:[;,]\s*|\s+)(-?\d+(?:[.,]\d+)?)$/);
@@ -802,6 +834,7 @@ async function mapAt(p){
 }
 function mapGo(e){const g=lband.get(e);if(!g)return;$('pmap').scrollIntoView({block:'center'});const p=[e.best.lat,e.best.lon];lmap.fitBounds(L.latLngBounds([p,[pos.lat,pos.lon]]).pad(.35),{maxZoom:11,animate:false});mapAt(L.latLng(e.home?[pos.lat,pos.lon]:p))}
 function showPass(){
+  if(nights.length){strip();dayPass(nights[sel])}
   if($('p-pass').hidden)return;
   const now=Date.now(),reach=+$('reach').value,obs=new A.Observer(pos.lat,pos.lon,0),box=(t,sm,title,...l)=>{const d=el('div',null,'ev'),a=el('time',t),x=el('div');a.append(el('small',sm));x.append(el('b',title),...l.filter(Boolean).map(i=>i.nodeType?i:el('p',i,'mut')));d.append(a,x);return d};
   const on=b=>b==='Moon'?'la Lune':'le Soleil',ciel=t=>{const c=clearAt(t);return c==null?'':`, ciel dégagé à ${c} %`},moonlit=t=>`Lune éclairée à ${Math.round(100*A.Illumination('Moon',new Date(t)).phase_fraction)} %`,jour=t=>body(obs,'Sun',t)>0;
@@ -827,7 +860,7 @@ function showPass(){
 }
 $('reach').value=store.get('reach')??'100';if(!$('reach').value)$('reach').value='100';$('reach').onchange=()=>{store.set('reach',$('reach').value);showPass()};
 $('pal').hidden=!desk;$('pav').checked=store.get('avertir')!==false;$('pav').onchange=()=>{store.set('avertir',$('pav').checked);passes()};
-setInterval(()=>{if(!ps.busy&&(!$('p-pass').hidden||desk&&$('pav').checked))passes();remind()},6e4);
+setInterval(()=>{if(!ps.busy)passes();remind()},6e4);
 // ---- Onglets et réglages
 const TABS=['ciel','cible','prog','pass'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;$('nights').hidden=t==='pass';if(t==='pass')passes();scrollTo(0,0)}
@@ -845,5 +878,5 @@ const rc=new ResizeObserver(curve);rc.observe($('curve'));
 const ro=new ResizeObserver(draw);ro.observe($('chart'));const rs=new ResizeObserver(sky);rs.observe($('stars'));
 $('key').append(el('span','0 %'),...[100,80,60,40,20,0].map(c=>{const i=el('i');i.style.background=ramp(c);return i}),el('span','100 % dégagé'));
 const c=store.get('cache');if(c&&c.key===pos.lat+','+pos.lon&&c.mt&&Date.now()-c.at<KEEP){data=c;build();render()}
-windy();tick();
+windy();tick();passes();
 }</script></body></html>

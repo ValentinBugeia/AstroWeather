@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.4.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.5.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.4.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.4.0-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.4.0-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.5.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.5.0-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.5.0-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -26,6 +26,8 @@ Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Do
 Licence GPL-2.0, imposée par la bibliothèque de lecture `@openmeteo/file-reader`.
 
 Données : Open-Meteo (CC BY 4.0), MET Norway (CC BY 4.0), carte Windy. Astronomie : Astronomy Engine (MIT). Orbites : trajectoires officielles des stations relayées par CelesTrak, calculées avec satellite.js (MIT). Carte : Leaflet (BSD) et OpenStreetMap (ODbL).
+
+Onglet **Journée** : pour le jour choisi et la position réglée, la météo de la nuit, les cibles visibles heure par heure et les passages d'une station devant la Lune ou le Soleil.
 
 Onglet **Passages** : date et heure à la seconde des passages de l'ISS, de la station chinoise et de Hubble devant la Lune ou le Soleil (14 jours), avec la carte des bandes de visibilité, des éclipses de Soleil et des passages de Mercure et Vénus devant le Soleil. Si le passage n'est pas visible du lieu réglé, le lieu à terre le plus proche est indiqué. Le logiciel avertit la veille et 30 minutes avant un passage visible du lieu réglé (désactivable).
 
