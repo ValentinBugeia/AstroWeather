@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.8.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.9.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.8.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.8.0-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.8.0-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.9.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.9.0-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.9.0-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -30,6 +30,8 @@ Données : Open-Meteo (CC BY 4.0), MET Norway (CC BY 4.0), carte Windy. Astronom
 Onglet **Journée** : pour le jour choisi et la position réglée, la météo de la nuit, les cibles visibles heure par heure et les passages d'une station devant la Lune ou le Soleil.
 
 Un choix de catalogue y remplace les cibles conseillées par les objets Messier, Caldwell, Sharpless (Sh2) ou van den Bergh (vdB) visibles cette nuit-là. Survoler un nom montre sa photo.
+
+L'app propose aussi de rassembler les cibles qui tiennent dans une même image (83′ × 147′), par exemple la Tête de cheval et la Flamme : dans ce menu, sur la fiche d'une cible et dans le plan. Le QR code vise alors le centre du groupe.
 
 Position : ville, coordonnées ou repère posé sur une carte (« Choisir sur la carte »). Elle vaut pour tous les onglets et les alertes.
 
