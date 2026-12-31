@@ -138,7 +138,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 </div>
 <div id="p-pass" role="tabpanel" aria-labelledby="t-pass" data-p="pass" hidden><h2>Devant la Lune et le Soleil</h2><p class="mut" id="ps" role="status"></p>
 <p id="sunw"><b>Soleil :</b> mets le filtre solaire sur le Seestar avant de le pointer, et ne regarde jamais le Soleil à l’œil nu ou dans un instrument sans filtre.</p>
-<label id="pal" class="row" hidden><input type="checkbox" id="pav"><span>M’avertir la veille, puis 30 minutes avant le passage d’une station visible de chez moi, ou une éclipse</span></label>
+<label id="pal" class="row" hidden><input type="checkbox" id="pav"><span>M’avertir la veille, puis 30 minutes avant le passage d’une station visible de chez moi, ou une éclipse. Me prévenir aussi si un passage annoncé n’est plus visible de chez moi</span></label>
 <h3 id="pn2">Stations spatiales, 14 jours</h3><div class="row"><label for="reach">Je peux me déplacer</label><select id="reach"><option value="0">Non, de chez moi</option><option value="10">jusqu’à 10 km</option><option value="25">jusqu’à 25 km</option><option value="50">jusqu’à 50 km</option><option value="100">jusqu’à 100 km</option></select></div>
 <div id="pmap" hidden><div id="lmap" role="application" aria-label="Carte des bandes de visibilité"></div><p class="mut leg"><span><i class="ls"></i>devant le Soleil</span><span><i class="lm"></i>devant la Lune</span><span>Le passage se voit dans la bande, au mieux au centre. Clique n’importe où pour l’heure exacte à cet endroit.</span></p></div><div id="pa"></div>
 <details id="pm" class="gap"><summary>Hubble, éclipses, Mercure et Vénus</summary><div id="ph2"></div><div id="pk"></div></details>
@@ -786,11 +786,18 @@ const heights=async l=>{try{const j=await(await fetch(`https://api.open-meteo.co
 async function ashore(e){if(e.home)return e;const h=await heights(e.track);if(!h)return{...e,land:false};
   for(let i=0;i<h.length;i++)if(h[i]>0){const p=e.track[i],v=e.at(p.lat,p.lon,h[i]);if(v)return{...e,...v,best:p,dist:p.dist,to:p.to,land:true}}
   return{...e,sea:true}}
+// Dernier jour avant un passage à portée : l'app redemande la trajectoire de cette station bien plus souvent
+const soon=()=>{const now=Date.now(),k=pos.lat+','+pos.lon,L=[...(ps.key===k?ps.sat||[]:[]).filter(e=>e.id!==20580&&(e.home||e.dist<=+$('reach').value)).map(e=>({id:e.id,t:e.t})),...(store.get('suivi')||[]).filter(x=>x.p===k).map(x=>({id:parseInt(x.id),t:x.t}))];return L.filter(x=>x.t>now&&x.t-now<25*H).slice(0,20)};
+const seenAt=o=>Math.max(o.at,...Object.values(o.on||{}));
+let asking=0;async function recheck(){
+  const L=soon();if(!desk?.orbits||!L.length||ps.busy||asking||!ps.orb)return;asking=1;const o=ps.orb;
+  try{const n=await desk.orbits(L);if(n&&ps.orb===o&&seenAt(n)>seenAt(o)&&n.sats?.length)passes(true)}catch{}asking=0;
+}
 async function passes(force){
   const key=pos.lat+','+pos.lon,now=Date.now();if(!force&&ps.key===key&&now-ps.at<3*H)return showPass();
   const job=++pjob,live=()=>job===pjob,same=ps.key===key;if(!same)ps={key,at:0,sat:null,sky:null,orb:null};
   ps.busy=true;showPass();
-  try{const orb=await Promise.resolve(desk?.orbits?.()).catch(()=>null);if(!live())return;
+  try{const orb=await Promise.resolve(desk?.orbits?.(soon())).catch(()=>null);if(!live())return;
     const h0=ps.h??(await heights([pos]))?.[0];if(!live())return;ps.h=h0;
     const raw=orb?.sats?.length?await TR.sats(orb.sats,pos.lat,pos.lon,h0||0,now,14,100,live):[];if(!live())return;const sat=[];for(const e of raw)sat.push(await ashore(e));if(!live())return;ps={...ps,orb,sat};showPass();
     ps={...ps,sky:TR.sky(pos.lat,pos.lon,now),at:orb?.sats?.length?now:now-3*H+15*6e4}; // sans orbites : nouvel essai après 15 min
@@ -810,6 +817,17 @@ function remind(){
     sent.push({p:ps.key,id:e.id,t:e.t,k});const c=clearAt(e.t),day=x=>fmt(x,{day:'numeric',month:'numeric'}),when=day(e.t)===day(now)?'Aujourd’hui':day(e.t)===day(now+D)?'Demain':'Après-demain';
     desk.alert(k==='30'?`Dans ${Math.max(1,Math.round(left/6e4))} min : ${e.n}`:`${when} : ${e.n}`,`À ${hms(e.t)}, ${e.d}.${c==null?'':` Ciel dégagé à ${c} %.`}${e.b==='Sun'?' Filtre solaire obligatoire.':''}`)}
   if(sent.length!==had)store.set('rappels',sent);
+  lost(ev.filter(e=>/^\d/.test(e.id)),now);
+}
+// Passage déjà annoncé visible d'ici, que la dernière trajectoire a déplacé : le dire une fois, et où aller
+function lost(home,now){
+  const same=(x,e)=>x.id===e.id&&Math.abs(x.t-e.t)<20*6e4,old=JSON.stringify(store.get('suivi')||[]),L=JSON.parse(old).filter(x=>x.t>now),here=x=>x.p===ps.key;
+  for(const e of home){if(e.t<=now)continue;const x=L.find(x=>here(x)&&same(x,e));if(x)Object.assign(x,{t:e.t,n:e.n,x:0});else L.push({p:ps.key,id:e.id,t:e.t,n:e.n,x:0})}
+  for(const x of L){const left=x.t-now;if(!here(x)||x.x||home.some(e=>same(x,e))||left>36*H||left>2*H&&!(hr(now)>=9&&hr(now)<22))continue;
+    if(!ps.sat||!(now-ps.orb?.at<2*D)||!ps.orb.sats.some(o=>x.id.startsWith(o.id)))continue; // sans trajectoire récente, on ne conclut rien
+    const e=ps.sat.find(e=>!e.home&&same(x,{id:e.id+e.b,t:e.t}));x.x=1;
+    desk.alert(`Plus visible de chez toi : ${x.n}`,e?`La trajectoire a bougé. ${e.sea?'Le centre de la bande passe maintenant en mer':`${e.land?'Va à':'Centre de la bande, à vérifier sur la carte, à'} ${Math.max(1,Math.round(e.dist))} km ${way(e.to)} (${e.best.lat.toFixed(3)}, ${e.best.lon.toFixed(3)})`}, à ${hms(e.t)}, le ${fmt(e.t,{day:'numeric',month:'long'})}. La carte est dans Passages.`:`La trajectoire a bougé : plus de passage à moins de 100 km le ${fmt(x.t,{day:'numeric',month:'long'})}.`)}
+  if(old!==JSON.stringify(L))store.set('suivi',L);
 }
 // Vue dans le ciel, zénith en haut : disque, phase de la Lune et trajet de la station
 // v : ce qu'on voit d'un lieu précis. À l'échelle : si la station passe à côté, le disque rétrécit pour montrer les deux
@@ -865,7 +883,7 @@ function showPass(){
   const now=Date.now(),reach=+$('reach').value,obs=new A.Observer(pos.lat,pos.lon,0),box=(t,sm,title,...l)=>{const d=el('div',null,'ev'),a=el('time',t),x=el('div');a.append(el('small',sm));x.append(el('b',title),...l.filter(Boolean).map(i=>i.nodeType?i:el('p',i,'mut')));d.append(a,x);return d};
   const on=b=>b==='Moon'?'la Lune':'le Soleil',ciel=t=>{const c=clearAt(t);return c==null?'':`, ciel dégagé à ${c} %`},moonlit=t=>`Lune éclairée à ${Math.round(100*A.Illumination('Moon',new Date(t)).phase_fraction)} %`,jour=t=>body(obs,'Sun',t)>0;
   const old=now-(ps.orb?.at||now);
-  $('ps').textContent=`Heures calculées pour ${pos.n} (${pos.lat.toFixed(3)}, ${pos.lon.toFixed(3)}).`+(ps.busy?' Calcul en cours…':ps.orb?.sats?.length?` Orbites relevées à ${hh(ps.orb.at)}${now-ps.orb.at>D?', '+dayOf(ps.orb.at):''}.`+(old>2*D?' Elles sont anciennes : les heures des satellites sont incertaines.':''):'');
+  $('ps').textContent=`Heures calculées pour ${pos.n} (${pos.lat.toFixed(3)}, ${pos.lon.toFixed(3)}).`+(ps.busy?' Calcul en cours…':ps.orb?.sats?.length?` Orbites relevées à ${hh(seenAt(ps.orb))}${now-seenAt(ps.orb)>D?', '+dayOf(seenAt(ps.orb)):''}.`+(soon().length?' Passage proche : trajectoire revérifiée toutes les 2 h environ.':'')+(old>2*D?' Elles sont anciennes : les heures des satellites sont incertaines.':''):'');
   const HUB=20580,far=(ps.sat||[]).filter(e=>e.z>now&&(e.home||e.dist<=reach)).sort((a,b)=>a.t-b.t),list=far.filter(e=>e.id!==HUB),st=(ps.sat||[]).filter(e=>e.id!==HUB&&e.z>now);
   const card=e=>{const d=el('div',null,'ev tr'),x=el('div'),t=el('time',hms(e.t)),w=el('p',null,e.home?'ici':''),f=el('dl'),b=el('div',null,'row'),km=v=>v<1?'moins de 1 km':Math.round(v)+' km';t.append(el('small',dayOf(e.t)+(e.home?'':', au centre de la bande')));
     w.textContent=e.home?(e.center<.3?'Visible de chez toi, presque au centre.':e.center<.8?'Visible de chez toi.':'Visible de chez toi, mais tout au bord.'):`Pas visible de chez toi. ${e.sea?'À portée, le centre de la bande passe en mer.':`Lieu le plus proche${e.land?'':', à vérifier sur la carte'} : ${km(e.dist)} ${way(e.to)} (${e.best.lat.toFixed(3)}, ${e.best.lon.toFixed(3)}).`}`;
@@ -886,7 +904,7 @@ function showPass(){
 }
 $('reach').value=store.get('reach')??'100';if(!$('reach').value)$('reach').value='100';$('reach').onchange=()=>{store.set('reach',$('reach').value);showPass()};
 $('pal').hidden=!desk;$('pav').checked=store.get('avertir')!==false;$('pav').onchange=()=>{store.set('avertir',$('pav').checked);passes()};
-setInterval(()=>{if(!ps.busy)passes();remind()},6e4);
+setInterval(()=>{if(!ps.busy)passes();recheck();remind()},6e4);
 // ---- Onglets et réglages
 const TABS=['ciel','cible','prog','pass'];
 function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;$('nights').hidden=t==='pass';if(t==='pass')passes();scrollTo(0,0)}

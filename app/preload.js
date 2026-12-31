@@ -5,7 +5,7 @@ contextBridge.exposeInMainWorld('desk',{
   om:(id,lat,lon)=>ipcRenderer.invoke('om',id,lat,lon),
   qr:(name,targets)=>ipcRenderer.invoke('qr',name,targets),
   photo:(sky,ra,dec,fov)=>ipcRenderer.invoke('photo',sky,ra,dec,fov),
-  orbits:()=>ipcRenderer.invoke('orbits'),
+  orbits:near=>ipcRenderer.invoke('orbits',near),
   up:a=>ipcRenderer.invoke('up',a),
   onUp:f=>ipcRenderer.on('up',(e,s)=>f(s)),
   onUpClick:f=>ipcRenderer.on('up-click',()=>f()),
