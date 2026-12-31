@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.7.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.8.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.7.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.7.0-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.7.0-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.8.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.8.0-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.8.0-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -28,6 +28,8 @@ Licence GPL-2.0, imposée par la bibliothèque de lecture `@openmeteo/file-reade
 Données : Open-Meteo (CC BY 4.0), MET Norway (CC BY 4.0), carte Windy. Astronomie : Astronomy Engine (MIT). Orbites : trajectoires officielles des stations relayées par CelesTrak, calculées avec satellite.js (MIT). Fuseaux horaires : tz-lookup (CC0). Carte : Leaflet (BSD) et OpenStreetMap (ODbL).
 
 Onglet **Journée** : pour le jour choisi et la position réglée, la météo de la nuit, les cibles visibles heure par heure et les passages d'une station devant la Lune ou le Soleil.
+
+Un choix de catalogue y remplace les cibles conseillées par les objets Messier, Caldwell, Sharpless (Sh2) ou van den Bergh (vdB) visibles cette nuit-là. Survoler un nom montre sa photo.
 
 Position : ville, coordonnées ou repère posé sur une carte (« Choisir sur la carte »). Elle vaut pour tous les onglets et les alertes.
 
@@ -46,7 +48,7 @@ Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et le
 - Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit d'après les seules éphémérides (sans météo), modifiable (8 cibles au plus), sur toute la nuit ou entre deux heures choisies, avec horaire, durée réglable, filtre LP et mosaïque conseillée par cible, à reporter dans le mode Plan de l'app Seestar.
 - « Avant de lancer » : avis sur le vent (limite de ZWO : 19 km/h), batterie, anti-buée, pose de la nuit, darks et mise en station.
 
-Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0.
+Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0. Numéros Caldwell, Sharpless et van den Bergh : [Stellarium](https://github.com/Stellarium/stellarium), licence GPL-2.0 ou ultérieure (`src/catalogue.py`).
 
 ### QR code
 
