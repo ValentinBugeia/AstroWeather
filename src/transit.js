@@ -62,8 +62,14 @@ async function sats(tle,lat,lon,h0,from,days,reach,alive=()=>true){
       const X=site(la,lo,hm/1000),P=[v.a,v.b].map(t=>{const p=hor(la,lo,sub(where(r,t),X)),q=hor(la,lo,sub(B(t),X));return[((p.az-q.az+540)%360-180)*Math.cos(q.alt*R)/v.rad,(p.alt-q.alt)/v.rad]}),
         f=unit(enu(la,lo,sub(B(v.t),X))),y=unit(enu(la,lo,spin(eqd('Sun',v.t),v.t))),A0=v.az*R,H0=v.alt*R,rt=[Math.cos(A0),-Math.sin(A0),0],top=[-Math.sin(H0)*Math.sin(A0),-Math.sin(H0)*Math.cos(A0),Math.cos(H0)];
       return{t:v.t,a:v.a,z:v.b,alt:v.alt,az:v.az,range:v.range,size:s.m/1000/v.range/R*3600,off:v.sep/v.rad,path:P,sun:Math.atan2(dot(y,top),dot(y,rt)),lit:(1-dot(f,y))/2}};
+    // vraie trajectoire dans le ciel de n'importe quel lieu, même si la station passe à côté du disque (mêmes axes que `at`)
+    const see=(la,lo,hm=0)=>{const X=site(la,lo,hm/1000),sep=t=>{const p=where(r,t);return p?angle(sub(p,X),sub(B(t),X)):180};
+      let c0=tc,m=1e9;for(let t=tc-6e4;t<=tc+6e4;t+=2000){const q=sep(t);if(q<m){m=q;c0=t}}const t0=golden(sep,c0-2000,c0+2000,1),h=hor(la,lo,sub(where(r,t0),X));if(h.alt<=0)return null;
+      const xy=t=>{const u=sub(B(t),X),l=len(u),f=enu(la,lo,u).map(x=>x/l),k=Math.hypot(f[0],f[1]),rt=[f[1]/k,-f[0]/k,0],top=cross(rt,f),d=enu(la,lo,sub(where(r,t),X)),n=dot(d,f)*Math.tan(Math.asin(RAD[b]/l));return[dot(d,rt)/n,dot(d,top)/n]};
+      const c=xy(t0),off=Math.hypot(...c),q=xy(t0+500),v=2*Math.hypot(q[0]-c[0],q[1]-c[1]),T=2500*(off+2)/v;
+      return{t:t0,off,c,path:[...Array(41)].map((_,i)=>xy(t0+(i/20-1)*T)),...h}};
     const w=home.t?at(lat,lon,h0):at(best.lat,best.lon,0);if(!w)return[];
-    return[{...w,k:'sat',id:s.id,n:s.n,b,home:!!home.t,center:home.t?home.sep/home.rad:0,dist,to:hor(lat,lon,sub(site(best.lat,best.lon),O)).az,best,sure:w.t<sure,wide,track:near80.slice(0,99),band:band.map(({c,l,r})=>({c,l,r})),at}];
+    return[{...w,k:'sat',id:s.id,n:s.n,b,home:!!home.t,center:home.t?home.sep/home.rad:0,dist,to:hor(lat,lon,sub(site(best.lat,best.lon),O)).az,best,sure:w.t<sure,wide,track:near80.slice(0,99),band:band.map(({c,l,r})=>({c,l,r})),at,see}];
   }
   return out;
 }
