@@ -802,7 +802,6 @@ function before(P,lowP,many){
   F.push(h>9?['Batterie','Prévois une alimentation externe',`le plan dure ${d}, la batterie 9 h au mieux.`,1]:h>=7&&(wet||cold)?['Batterie','Juste',`pour un plan de ${d}. ${wet&&cold?'Le froid et l’anti-buée réduisent':wet?'L’anti-buée réduit':'Le froid réduit'} les 9 h annoncées.`]:['Batterie','Suffisante',`si elle est pleine, pour ${d}.`]);
   if(Z.length)F.push(['Anti-buée',wet?'À activer':'Inutile',wet?'risque de buée pendant le plan.':'']);
   if(lowP)F.push(['Pose',lowP.s+' s',lowP.b?`au plus : ${lowP.b}. La pose est la même pour toute la nuit${mount==='eq'&&many?', les autres cibles supportent 60 s':''}.`:mount==='eq'?'ou 60 s si les étoiles restent rondes.':lowP.s<30?`au plus, à cause de la rotation de champ sur ${lowP.n}.`:'au plus en azimutal.']);
-  F.push(['Dark Correction','À activer','dans l’app Seestar (··· puis réglages de base), pour enlever les défauts du capteur.']);
   if(mount==='eq')F.push(['Équatorial',`Angle à ${Math.abs(pos.lat).toFixed(1).replace('.',',')}°`,'puis erreurs d’alignement sous 1°.']);
   $('pn').lastChild.replaceChildren(...F.flatMap(([k,v,t,al])=>{const dd=el('dd');dd.append(el('b',v,al?'warn':''),t?', '+t:'');return[el('dt',k),dd]}));
 }

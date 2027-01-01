@@ -759,7 +759,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
 <div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
-<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.9.3.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
+<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.9.4.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
 <main>
 <div class="w"><div id="nights" class="scroll" role="group" aria-label="Choisir une journée"></div></div>
 <div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
@@ -3225,7 +3225,6 @@ function before(P,lowP,many){
   F.push(h>9?['Batterie','Prévois une alimentation externe',`le plan dure ${d}, la batterie 9 h au mieux.`,1]:h>=7&&(wet||cold)?['Batterie','Juste',`pour un plan de ${d}. ${wet&&cold?'Le froid et l’anti-buée réduisent':wet?'L’anti-buée réduit':'Le froid réduit'} les 9 h annoncées.`]:['Batterie','Suffisante',`si elle est pleine, pour ${d}.`]);
   if(Z.length)F.push(['Anti-buée',wet?'À activer':'Inutile',wet?'risque de buée pendant le plan.':'']);
   if(lowP)F.push(['Pose',lowP.s+' s',lowP.b?`au plus : ${lowP.b}. La pose est la même pour toute la nuit${mount==='eq'&&many?', les autres cibles supportent 60 s':''}.`:mount==='eq'?'ou 60 s si les étoiles restent rondes.':lowP.s<30?`au plus, à cause de la rotation de champ sur ${lowP.n}.`:'au plus en azimutal.']);
-  F.push(['Dark Correction','À activer','dans l’app Seestar (··· puis réglages de base), pour enlever les défauts du capteur.']);
   if(mount==='eq')F.push(['Équatorial',`Angle à ${Math.abs(pos.lat).toFixed(1).replace('.',',')}°`,'puis erreurs d’alignement sous 1°.']);
   $('pn').lastChild.replaceChildren(...F.flatMap(([k,v,t,al])=>{const dd=el('dd');dd.append(el('b',v,al?'warn':''),t?', '+t:'');return[el('dt',k),dd]}));
 }
@@ -3448,7 +3447,7 @@ const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o
 // Mise à jour du logiciel : bandeau quand une version est prête, état dans les réglages
 const upShow=x=>{if(!x)return;const T={check:'Recherche d’une nouvelle version…',loading:`Téléchargement de la version ${x.v}…`,ready:`La version ${x.v} est prête. Tes réglages sont gardés.`,install:`Installation de la version ${x.v}, le logiciel va se rouvrir…`,failed:'La mise à jour n’a pas pu s’installer.'}[x.s],b=$('up').lastChild;$('vck').disabled=['check','loading','install'].includes(x.s);
   $('up').hidden=!['ready','install','failed'].includes(x.s);$('up').firstChild.textContent=T||'';b.hidden=x.s==='install';b.textContent=x.s==='failed'?'Réessayer':'Installer maintenant';
-  $('ver').textContent='AstroWeather, version 1.9.3.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
+  $('ver').textContent='AstroWeather, version 1.9.4.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
 if(desk?.up){$('vck').hidden=false;const go=()=>{upShow({s:'check'});desk.up('update').then(upShow)};$('vck').onclick=go;desk.onUpClick(()=>{sets(true);go()});$('up').lastChild.onclick=()=>desk.up('install');desk.onUp(upShow);desk.up('state').then(upShow)}
 $('qb').onclick=qrMake;$('wa').onchange=e=>winSet('a',e.target.value);$('wb').onchange=e=>winSet('b',e.target.value);$('gop').onclick=()=>tab('prog');$('back').onclick=()=>savePlan(null);$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
