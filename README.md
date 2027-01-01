@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.10.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.11.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.10.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.10.0-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.10.0-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.11.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.11.0-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.11.0-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -37,7 +37,7 @@ Position : ville, coordonnées ou repère posé sur une carte (« Choisir sur la
 
 Onglet **Éclipses et transits** : date et heure à la seconde des passages de l'ISS, de la station chinoise et de Hubble devant la Lune ou le Soleil (14 jours), avec la carte des bandes de visibilité, des éclipses de Soleil et des passages de Mercure et Vénus devant le Soleil. Si le passage n'est pas visible du lieu réglé, le lieu à terre le plus proche est indiqué. Le logiciel avertit la veille et 30 minutes avant un passage visible du lieu réglé (désactivable).
 
-Onglet **Transfert** : copie les fichiers FITS du Seestar vers un dossier du PC, par câble USB ou par le Wi-Fi de la maison. Ils sont rangés en `Cible/nuit filtre pose/lights` (poses) et `stack` (images empilées). Seuls les nouveaux fichiers sont copiés, leur taille est vérifiée, et rien n'est effacé sur le Seestar ni écrasé sur le PC (`app/copy.js`).
+Onglet **Transfert** : copie les images du Seestar (FITS, JPG ou les deux) vers un dossier du PC, par câble USB ou par le Wi-Fi de la maison. Ils sont rangés par astre, dans les dossiers du Seestar sous leur nom : `M31/M 31_mosaic_sub/…`. Un dossier d'astre déjà présent (`M31`, `M 31`, `M31 Andromède`) est réutilisé. Seuls les nouveaux fichiers sont copiés, leur taille est vérifiée, et rien n'est écrasé sur le PC. Une case, décochée à chaque ouverture, supprime du Seestar les images copiées : après confirmation, et seulement si la copie relue est identique (SHA-256) (`app/copy.js`).
 
 ## Écran
 

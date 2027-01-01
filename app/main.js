@@ -75,8 +75,9 @@ app.whenReady().then(()=>{
   ipcMain.handle('up',(e,a)=>mine(e)?a==='update'?up.check(true):a==='install'?up.install():up.state():null);
   // Transfert du Seestar : les dossiers ne se choisissent que dans la boîte du système
   const tr=require('./copy.js').transfer({file:path.join(app.getPath('userData'),'transfert.json'),tell:s=>win.webContents.send('tr',s),reveal:d=>shell.openPath(d),
-    pick:async title=>{const r=await dialog.showOpenDialog(win,{title,properties:['openDirectory','createDirectory']});return r.canceled?null:r.filePaths[0]}});
-  ipcMain.handle('tr',(e,a,v)=>mine(e)&&['state','find','source','dest','scan','reveal','start','stop'].includes(a)?tr[a](v):null);
+    pick:async title=>{const r=await dialog.showOpenDialog(win,{title,properties:['openDirectory','createDirectory']});return r.canceled?null:r.filePaths[0]},
+    confirm:async n=>(await dialog.showMessageBox(win,{type:'warning',title:'Supprimer du Seestar',message:`Supprimer ${n} image${n>1?'s':''} du Seestar ?`,detail:'Chaque image est d’abord copiée sur le PC, puis comparée à l’original. Elle n’est effacée du Seestar que si les deux sont identiques. C’est définitif.',buttons:['Annuler','Copier puis supprimer'],defaultId:0,cancelId:0,noLink:true})).response===1});
+  ipcMain.handle('tr',(e,a,v)=>mine(e)&&['state','find','source','dest','scan','reveal','kind','del','start','stop'].includes(a)?tr[a](v):null);
   ipcMain.on('status',(e,t)=>{if(mine(e)){state=t;menu()}});
   ipcMain.on('alert',(e,title,body)=>{if(!mine(e)||!Notification.isSupported())return;const n=new Notification({title,body,icon:path.join(__dirname,'icon.png')});n.on('click',show);n.show()});
   win.loadFile(path.join(__dirname,'index.html'));

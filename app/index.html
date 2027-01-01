@@ -707,9 +707,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .heat .n{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg);padding-right:12px;color:var(--ink);z-index:1}
 .heat .med .n{font-weight:700}.heat .med td{outline:1px solid var(--go);outline-offset:-1px;font-weight:700}
 .past{opacity:.35}
-#p-copy>h2{margin-top:24px}.tb{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}.tb>div>span{overflow-wrap:anywhere}.tb .row{margin:8px 0 0}.tb input{flex:0 1 230px}
-.tr1{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tr1 input{min-height:0;width:20px;height:20px;accent-color:var(--go)}.tr1 b,.tr1 small{display:block}.tr1 small{color:var(--mut);font-size:14px}.tz{text-align:right}
-#cp-m{margin:12px 0}#cp-p{width:100%;height:12px;accent-color:var(--go)}#cp-l{margin-bottom:12px}
+#p-copy>h2{margin-top:24px}.tb{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}.tb>div>span{overflow-wrap:anywhere}.tb .row{margin:8px 0 0}.tb input[type=text]{flex:0 1 230px}
+.tr1{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tr1 input{min-height:0;width:20px;height:20px;accent-color:var(--go)}.tr1 b,.tr1 small{display:block}.tr1 small{color:var(--mut);font-size:14px}.tz{text-align:right}.cpd{display:flex;gap:10px;align-items:center;min-height:44px}.cpd input{flex:none;min-height:0;width:20px;height:20px;accent-color:var(--warn)}.tb .row>select{flex:none}
+#cp-go.cpx{background:var(--warn);border-color:var(--warn);color:#2a0d0a}#cp-m{margin:12px 0}#cp-p{width:100%;height:12px;accent-color:var(--go)}#cp-l{margin-bottom:12px}
 @media(max-width:600px){.tb{grid-template-columns:1fr}.tr1{grid-template-columns:24px minmax(0,1fr)}.tz{grid-column:2;text-align:left}}
 .alert{background:#5a2530!important;color:#fff!important}
 .key{display:flex;gap:2px;align-items:center;font-size:13px;color:var(--mut);margin:8px 0 16px}.key i{width:26px;height:14px}.key span{margin:0 8px}
@@ -763,7 +763,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
 <div id="obs"><h3>Mes obstacles <span id="os" class="mut"></span></h3><p class="mut">Indique jusqu'à quelle hauteur la vue est bouchée dans chaque direction. Un poing tendu à bout de bras couvre environ 10°.</p><div class="ob"><div id="og"></div><svg id="oc" viewBox="-130 -130 260 260" role="img" aria-label="Horizon bouché et trajet de la cible, vus de dessus"></svg></div></div>
-<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.10.0.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
+<h3 class="gap">Mise à jour</h3><p class="mut" id="ver" role="status">AstroWeather, version 1.11.0.</p><button type="button" id="vck" hidden>Mettre à jour</button><p><button type="button" id="setx">Fermer les réglages</button></p></div></div>
 <main>
 <div class="w"><div id="nights" class="scroll" role="group" aria-label="Choisir une journée"></div></div>
 <div class="sky" data-p="ciel"><canvas id="stars" aria-hidden="true"></canvas>
@@ -810,9 +810,10 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <details id="pm" class="gap"><summary>Hubble, éclipses, Mercure et Vénus</summary><div id="ph2"></div><div id="pk"></div></details>
 <p class="mut use">Un passage de satellite dure environ une seconde : lance la vidéo une minute avant. Son heure change si tu te déplaces, donc saisis tes coordonnées exactes, puis celles du lieu choisi. Une station peut changer d’orbite au dernier moment : revérifie le jour même.</p></div>
 
-<div id="p-copy" role="tabpanel" aria-labelledby="t-copy" data-p="copy" hidden><h2>Images du Seestar vers le PC</h2><p class="mut">Copie tes fichiers FITS, rangés par cible et par nuit. Rien n’est effacé sur le Seestar.</p>
+<div id="p-copy" role="tabpanel" aria-labelledby="t-copy" data-p="copy" hidden><h2>Images du Seestar vers le PC</h2><p class="mut">Copie tes images, rangées par astre. Rien n’est effacé sur le Seestar, sauf si tu le demandes.</p>
 <div class="tb"><b>Seestar</b><div><span id="cp-s"></span><div class="row"><input type="text" id="cp-i" aria-label="Adresse IP du Seestar, facultatif" placeholder="Adresse IP (facultatif)" autocomplete="off" spellcheck="false"><button id="cp-f">Rechercher</button><button id="cp-c">Choisir le dossier</button></div></div></div>
-<div class="tb"><b>Sur le PC</b><div><span id="cp-d"></span><br><small class="mut">Rangement : M 42 / 2026-12-30 LP 20s / lights pour les poses, stack pour les images empilées.</small><div class="row"><button id="cp-e">Choisir le dossier</button><button id="cp-o">Ouvrir</button></div></div></div>
+<div class="tb"><b>Sur le PC</b><div><span id="cp-d"></span><br><small class="mut">Rangement : M31 / M 31_mosaic_sub / tes images. Les dossiers du Seestar gardent leur nom, et un dossier d’astre déjà présent est réutilisé.</small><div class="row"><button id="cp-e">Choisir le dossier</button><button id="cp-o">Ouvrir</button></div></div></div>
+<div class="tb"><b>Options</b><div><div class="row" style="margin-top:0"><select id="cp-k" aria-label="Type d’images à copier"><option value="fit">FITS</option><option value="jpg">JPG</option><option value="both">FITS + JPG</option></select><label class="cpd"><input type="checkbox" id="cp-r"> Supprimer du Seestar après la copie</label></div><small class="mut" id="cp-w" hidden>Chaque image est relue sur le PC et comparée à l’original avant d’être effacée. Celles déjà copiées sont concernées aussi. C’est définitif.</small></div></div>
 <p id="cp-m" role="status"></p><div id="cp-l"></div>
 <div id="cp-g2" hidden><progress id="cp-p" max="1" value="0" aria-label="Avancement de la copie"></progress><p class="mut" id="cp-n"></p></div>
 <div class="row"><button id="cp-go" aria-pressed="true" hidden></button><button id="cp-x" hidden>Arrêter</button></div></div>
@@ -3459,10 +3460,10 @@ function copyShow(s){
   $('cp-s').textContent=s.src?`Trouvé (${s.via}) : ${s.src}`:s.busy==='find'?'Recherche en cours…':'Pas encore trouvé';$('cp-s').className=s.src?'':'mut';
   $('cp-d').textContent=s.dest||'Aucun dossier choisi';$('cp-d').className=s.dest?'':'mut';$('cp-o').hidden=!s.dest;
   if(document.activeElement!==$('cp-i'))$('cp-i').value=s.host;
-  for(const i of['cp-i','cp-f','cp-c','cp-e'])$(i).disabled=wait;
-  const r=s.res,done=r?(r.stopped?`Copie arrêtée : ${num(r.files,'image copiée','images copiées')}. Relance quand tu veux, elle reprendra où elle en était.`:`${num(r.files,'image copiée','images copiées')} et vérifiée${r.files>1?'s':''}.`)+(r.ko?` ${num(r.ko,'image n’a','images n’ont')} pas pu être copiée${r.ko>1?'s':''} : relance la copie.`:''):'';
-  $('cp-m').textContent=s.msg||(s.busy==='scan'||s.busy==='copy'&&!run?'Lecture des dossiers…':!run&&done)||(s.src&&!s.dest?'Choisis le dossier du PC où ranger tes images.':s.src&&!wait&&!s.targets.length?'Aucun fichier FITS. Dans l’app Seestar, active l’enregistrement de chaque image.':'');$('cp-m').className=s.err?'err':'';
-  const L=$('cp-l'),f=document.activeElement?.dataset?.cp;L.replaceChildren(...s.targets.map(t=>{const d=el('label',null,'tr1'),c=el('input');c.type='checkbox';c.dataset.cp=t.n;c.checked=t.fresh>0&&!skip.has(t.n);c.disabled=wait||!t.fresh;c.onchange=()=>{c.checked?skip.delete(t.n):skip.add(t.n);copyGo()};
+  $('cp-k').value=s.kind;$('cp-r').checked=s.del;$('cp-w').hidden=!s.del;for(const i of['cp-i','cp-f','cp-c','cp-e','cp-k','cp-r'])$(i).disabled=wait;
+  const r=s.res,done=r?(r.stopped?`Copie arrêtée : ${num(r.files,'image copiée','images copiées')}. Relance quand tu veux, elle reprendra où elle en était.`:`${num(r.files,'image copiée','images copiées')} et vérifiée${r.files>1?'s':''}.`)+(r.rm?` ${num(r.gone,'image supprimée','images supprimées')} du Seestar.`+(r.kept?` ${num(r.kept,'image gardée','images gardées')} sur le Seestar par prudence : suppression refusée ou copie différente.`:''):'')+(r.ko?` ${num(r.ko,'image n’a','images n’ont')} pas pu être copiée${r.ko>1?'s':''} : relance la copie.`:''):'';
+  $('cp-m').textContent=s.msg||(s.busy==='scan'||s.busy==='copy'&&!run?'Lecture des dossiers…':!run&&done)||(s.src&&!s.dest?'Choisis le dossier du PC où ranger tes images.':s.src&&!wait&&!s.targets.length?s.kind==='jpg'?'Aucune image JPG sur le Seestar.':'Aucun fichier FITS. Dans l’app Seestar, active l’enregistrement de chaque image.':'');$('cp-m').className=s.err?'err':'';
+  const L=$('cp-l'),f=document.activeElement?.dataset?.cp;L.replaceChildren(...s.targets.map(t=>{const d=el('label',null,'tr1'),c=el('input');c.type='checkbox';c.dataset.cp=t.n;c.checked=todo(t)>0&&!skip.has(t.n);c.disabled=wait||!todo(t);c.onchange=()=>{c.checked?skip.delete(t.n):skip.add(t.n);copyGo()};
     const a=t.nights,n=el('span');n.append(el('b',t.n),el('small',a.length>1?`${a.length} nuits, la dernière le ${nightName(a.at(-1))}`:`nuit du ${nightName(a[0])}`));
     const q=[t.ok&&`${num(t.ok,'déjà copiée','déjà copiées')}`,t.busy&&`${t.busy} en cours d’écriture`,t.diff&&`${num(t.diff,'différente','différentes')} sur le PC, non touchée${t.diff>1?'s':''}`].filter(Boolean).join(', '),z=el('span',null,'tz');z.append(el('b',t.fresh?`${num(t.fresh,'nouvelle image','nouvelles images')}, ${octets(t.bytes)}`:'À jour'),el('small',q));d.append(c,n,z);return d}));
   if(f)[...L.querySelectorAll('input')].find(x=>x.dataset.cp===f)?.focus();
@@ -3470,10 +3471,11 @@ function copyShow(s){
   if(run){const j=s.job,m=j.left==null?'':j.left<60?', moins d’une minute':`, encore ${Math.round(j.left/60)} min`;$('cp-p').value=j.total?j.done/j.total:0;$('cp-n').textContent=`${j.files} sur ${num(j.count,'image')}, ${octets(j.done)} sur ${octets(j.total)}${m}`}
   copyGo();
 }
-function copyGo(){const L=cs.targets.filter(t=>t.fresh&&!skip.has(t.n)),n=L.reduce((a,t)=>a+t.fresh,0),b=L.reduce((a,t)=>a+t.bytes,0);$('cp-go').hidden=!!cs.busy||!cs.dest||!n;$('cp-go').textContent=`Copier ${num(n,'image')} (${octets(b)})`}
+const todo=t=>t.fresh+(cs.del?t.ok:0),chosen=()=>cs.targets.filter(t=>todo(t)&&!skip.has(t.n));
+function copyGo(){const L=chosen(),n=L.reduce((a,t)=>a+todo(t),0),b=L.reduce((a,t)=>a+t.bytes+(cs.del?t.okBytes:0),0),f=L.some(t=>t.fresh);$('cp-go').hidden=!!cs.busy||!cs.dest||!n;$('cp-go').className=cs.del?'cpx':'';$('cp-go').textContent=(cs.del?f?'Copier puis supprimer du Seestar : ':'Vérifier puis supprimer du Seestar : ':'Copier ')+`${num(n,'image')} (${octets(b)})`}
 function copyOpen(){if(!desk?.tr||asked1)return;asked1=true;desk.tr('state').then(s=>{copyShow(s);if(s&&!s.busy)return s.src?desk.tr('scan').then(copyShow):desk.tr('find',s.host).then(copyShow)})}
 if(desk?.tr){const ask=(a,v)=>desk.tr(a,v).then(copyShow);desk.onTr(copyShow);$('cp-f').onclick=()=>ask('find',$('cp-i').value);$('cp-i').onkeydown=e=>{if(e.key==='Enter')ask('find',$('cp-i').value)};
-  $('cp-c').onclick=()=>ask('source');$('cp-e').onclick=()=>ask('dest');$('cp-o').onclick=()=>ask('reveal');$('cp-x').onclick=()=>ask('stop');$('cp-go').onclick=()=>ask('start',cs.targets.filter(t=>t.fresh&&!skip.has(t.n)).map(t=>t.n))}
+  $('cp-c').onclick=()=>ask('source');$('cp-e').onclick=()=>ask('dest');$('cp-o').onclick=()=>ask('reveal');$('cp-x').onclick=()=>ask('stop');$('cp-go').onclick=()=>ask('start',chosen().map(t=>t.n));$('cp-k').onchange=()=>ask('kind',$('cp-k').value);$('cp-r').onchange=()=>ask('del',$('cp-r').checked)}
 else $('t-copy').hidden=true;
 
 // ---- Onglets et réglages
@@ -3484,7 +3486,7 @@ const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o
 // Mise à jour du logiciel : bandeau quand une version est prête, état dans les réglages
 const upShow=x=>{if(!x)return;const T={check:'Recherche d’une nouvelle version…',loading:`Téléchargement de la version ${x.v}…`,ready:`La version ${x.v} est prête. Tes réglages sont gardés.`,install:`Installation de la version ${x.v}, le logiciel va se rouvrir…`,failed:'La mise à jour n’a pas pu s’installer.'}[x.s],b=$('up').lastChild;$('vck').disabled=['check','loading','install'].includes(x.s);
   $('up').hidden=!['ready','install','failed'].includes(x.s);$('up').firstChild.textContent=T||'';b.hidden=x.s==='install';b.textContent=x.s==='failed'?'Réessayer':'Installer maintenant';
-  $('ver').textContent='AstroWeather, version 1.10.0.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
+  $('ver').textContent='AstroWeather, version 1.11.0.'+(T?' '+T:x.s==='latest'?' C’est la dernière.':x.s==='error'?' Vérification des mises à jour impossible pour l’instant.':'')};
 if(desk?.up){$('vck').hidden=false;const go=()=>{upShow({s:'check'});desk.up('update').then(upShow)};$('vck').onclick=go;desk.onUpClick(()=>{sets(true);go()});$('up').lastChild.onclick=()=>desk.up('install');desk.onUp(upShow);desk.up('state').then(upShow)}
 $('qb').onclick=qrMake;$('wa').onchange=e=>winSet('a',e.target.value);$('wb').onchange=e=>winSet('b',e.target.value);$('gop').onclick=()=>tab('prog');$('back').onclick=()=>savePlan(null);$('setb').onclick=()=>sets($('set').hidden);$('setx').onclick=()=>sets(false);$('set').onkeydown=e=>{if(e.key==='Escape')sets(false)};
 for(const b of document.querySelectorAll('[data-set]'))b.onclick=()=>sets(true);tab('ciel');
