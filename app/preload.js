@@ -9,5 +9,7 @@ contextBridge.exposeInMainWorld('desk',{
   up:a=>ipcRenderer.invoke('up',a),
   onUp:f=>ipcRenderer.on('up',(e,s)=>f(s)),
   onUpClick:f=>ipcRenderer.on('up-click',()=>f()),
+  tr:(a,v)=>ipcRenderer.invoke('tr',a,v),
+  onTr:f=>ipcRenderer.on('tr',(e,s)=>f(s)),
   onRefresh:f=>ipcRenderer.on('refresh',()=>f())
 });

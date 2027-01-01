@@ -1,4 +1,4 @@
-const {app,BrowserWindow,Tray,Menu,Notification,ipcMain,shell,powerMonitor,net}=require('electron');
+const {app,dialog,BrowserWindow,Tray,Menu,Notification,ipcMain,shell,powerMonitor,net}=require('electron');
 const path=require('path'),fs=require('fs');
 let win,tray,quitting=false,state='Chargement…';
 app.setAppUserModelId('fr.meteo.astrophoto'); // identifiant interne inchangé : l'installateur remplace l'ancienne version
@@ -73,6 +73,10 @@ app.whenReady().then(()=>{
   ipcMain.handle('photo',(e,...a)=>mine(e)?require('./photo.js').photo(path.join(app.getPath('userData'),'photos'),...a).catch(x=>{console.warn('photo',x.message);return null}):null);
   ipcMain.handle('orbits',(e,near)=>mine(e)?require('./sat.js').orbits(app.getPath('userData'),near).catch(x=>{console.warn('orbites',x.message);return null}):null);
   ipcMain.handle('up',(e,a)=>mine(e)?a==='update'?up.check(true):a==='install'?up.install():up.state():null);
+  // Transfert du Seestar : les dossiers ne se choisissent que dans la boîte du système
+  const tr=require('./copy.js').transfer({file:path.join(app.getPath('userData'),'transfert.json'),tell:s=>win.webContents.send('tr',s),reveal:d=>shell.openPath(d),
+    pick:async title=>{const r=await dialog.showOpenDialog(win,{title,properties:['openDirectory','createDirectory']});return r.canceled?null:r.filePaths[0]}});
+  ipcMain.handle('tr',(e,a,v)=>mine(e)&&['state','find','source','dest','scan','reveal','start','stop'].includes(a)?tr[a](v):null);
   ipcMain.on('status',(e,t)=>{if(mine(e)){state=t;menu()}});
   ipcMain.on('alert',(e,title,body)=>{if(!mine(e)||!Notification.isSupported())return;const n=new Notification({title,body,icon:path.join(__dirname,'icon.png')});n.on('click',show);n.show()});
   win.loadFile(path.join(__dirname,'index.html'));

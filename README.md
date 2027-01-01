@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.9.4. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.10.0. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.9.4-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.9.4-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.9.4-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.10.0-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.10.0-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.10.0-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -37,9 +37,11 @@ Position : ville, coordonnées ou repère posé sur une carte (« Choisir sur la
 
 Onglet **Éclipses et transits** : date et heure à la seconde des passages de l'ISS, de la station chinoise et de Hubble devant la Lune ou le Soleil (14 jours), avec la carte des bandes de visibilité, des éclipses de Soleil et des passages de Mercure et Vénus devant le Soleil. Si le passage n'est pas visible du lieu réglé, le lieu à terre le plus proche est indiqué. Le logiciel avertit la veille et 30 minutes avant un passage visible du lieu réglé (désactivable).
 
+Onglet **Transfert** : copie les fichiers FITS du Seestar vers un dossier du PC, par câble USB ou par le Wi-Fi de la maison. Ils sont rangés en `Cible/nuit filtre pose/lights` (poses) et `stack` (images empilées). Seuls les nouveaux fichiers sont copiés, leur taille est vérifiée, et rien n'est effacé sur le Seestar ni écrasé sur le PC (`app/copy.js`).
+
 ## Écran
 
-Quatre onglets : Journée, Ma cible, Plan, Éclipses et transits. La monture, la hauteur minimale et les obstacles sont dans « Réglages ».
+Cinq onglets : Journée, Ma cible, Plan, Éclipses et transits, Transfert. La monture, la hauteur minimale et les obstacles sont dans « Réglages ».
 
 ## Cibles
 
@@ -48,7 +50,7 @@ Quatre onglets : Journée, Ma cible, Plan, Éclipses et transits. La monture, la
 - Photo de chaque cible du ciel profond, gardée sur le PC après le premier affichage. Images : Digitized Sky Survey (STScI/NASA) et Pan-STARRS DR1 (PS1 Science Consortium), mises en couleur et servies par le [CDS](https://cds.unistra.fr/) (CNRS/Université de Strasbourg, ODbL 1.0).
 - Cadrage dans le champ du Seestar S50 Pro (2,45° × 1,38°).
 - Meilleure nuit parmi les 10 prochaines et un plan proposé pour chaque nuit d'après les seules éphémérides (sans météo), modifiable (8 cibles au plus), sur toute la nuit ou entre deux heures choisies, avec horaire, durée réglable, filtre LP et mosaïque conseillée par cible, à reporter dans le mode Plan de l'app Seestar.
-- « Avant de lancer » : avis sur le vent (limite de ZWO : 19 km/h), batterie, anti-buée, pose de la nuit, darks et mise en station.
+- « Avant de lancer » : avis sur le vent (limite de ZWO : 19 km/h), batterie, anti-buée, pose de la nuit et mise en station.
 
 Catalogue : [OpenNGC](https://github.com/mattiaverga/OpenNGC), licence CC BY-SA 4.0. Numéros Caldwell, Sharpless et van den Bergh : [Stellarium](https://github.com/Stellarium/stellarium), licence GPL-2.0 ou ultérieure (`src/catalogue.py`).
 

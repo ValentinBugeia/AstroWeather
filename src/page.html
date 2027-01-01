@@ -46,6 +46,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .heat .n{text-align:left;white-space:nowrap;position:sticky;left:0;background:var(--bg);padding-right:12px;color:var(--ink);z-index:1}
 .heat .med .n{font-weight:700}.heat .med td{outline:1px solid var(--go);outline-offset:-1px;font-weight:700}
 .past{opacity:.35}
+#p-copy>h2{margin-top:24px}.tb{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}.tb>div>span{overflow-wrap:anywhere}.tb .row{margin:8px 0 0}.tb input{flex:0 1 230px}
+.tr1{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.tr1 input{min-height:0;width:20px;height:20px;accent-color:var(--go)}.tr1 b,.tr1 small{display:block}.tr1 small{color:var(--mut);font-size:14px}.tz{text-align:right}
+#cp-m{margin:12px 0}#cp-p{width:100%;height:12px;accent-color:var(--go)}#cp-l{margin-bottom:12px}
+@media(max-width:600px){.tb{grid-template-columns:1fr}.tr1{grid-template-columns:24px minmax(0,1fr)}.tz{grid-column:2;text-align:left}}
 .alert{background:#5a2530!important;color:#fff!important}
 .key{display:flex;gap:2px;align-items:center;font-size:13px;color:var(--mut);margin:8px 0 16px}.key i{width:26px;height:14px}.key span{margin:0 8px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
@@ -80,7 +84,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 #lmap,#gmap{height:min(62vh,520px);border-radius:8px;background:#0d0f24;z-index:0;font:inherit}#lmap .leaflet-tile-pane,#gmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-bar a,.leaflet-control-attribution.leaflet-control{background:#1b1c44;color:var(--ink)}.leaflet-bar a:hover{background:#24265a;color:var(--ink)}.leaflet-popup-content{font-size:14px;line-height:1.45}.leaflet-popup-content p{margin:0 0 8px}.leaflet-popup-content button{min-height:36px}#lmap a.leaflet-popup-close-button{color:var(--ink)}.leaflet-control-attribution a{color:var(--ha)}#gm{padding:14px 0}#gok{margin:0}#gc{margin:10px 0}.pin{border-radius:50%;background:var(--go);border:4px solid #05060f;box-shadow:0 0 0 2px var(--go)}.leaflet-popup-content svg{display:block;width:110px;height:110px;margin-top:6px;border-radius:8px}.ls{background:#f2b84b}.lm{background:#c9b8ff}
 #sunw{border-left:3px solid var(--warn);padding-left:12px}@media(max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}#p-cible,#p-prog,#p-pass{padding:16px 0 40px}.use{margin-top:14px;font-size:14px}
 .lk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ha)}.lk:focus-visible{outline:3px solid var(--go)}
-@media(max-width:480px){.tabs button{flex:1 1 auto;padding:0 4px;font-size:15px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
+@media(max-width:480px){header .tabs{flex-wrap:wrap}.tabs button{flex:1 1 auto;padding:0 4px;font-size:15px}#og{grid-template-columns:minmax(0,1fr);width:100%}}
 @media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}.prog{grid-template-columns:minmax(0,1fr) auto}.prog>b,.prog>div{grid-column:1/-1}.opts{justify-content:flex-start}.prog>button{justify-self:end}}
 #tip{position:fixed;z-index:9;pointer-events:none;background:#eef3f5;color:#0b0b1c;padding:10px 12px;border-radius:8px;font-size:14px;max-width:270px;white-space:pre-line}
 #peek{position:fixed;z-index:8;pointer-events:none;width:196px;padding:8px;border-radius:8px;background:#1b1c44;border:1px solid var(--line);font-size:14px}#peek img{display:block;width:180px;height:180px;border-radius:4px;background:#05060f;margin-bottom:6px}#peek img:not([src]){visibility:hidden}
@@ -93,7 +97,7 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <header><div class="w"><strong>AstroWeather</strong>
 <form id="f"><input type="text" id="q" aria-label="Ville ou coordonnées" placeholder="Ville, ou 43.078, 5.929" autocomplete="off"><button>Chercher</button><button type="button" id="mapb" aria-expanded="false" aria-controls="gm">Choisir sur la carte</button><button type="button" id="geo">Ma position</button><button type="button" id="setb" aria-expanded="false" aria-controls="set">Réglages</button><button type="button" id="redb" aria-pressed="false">Mode rouge</button></form></div>
 <div class="w"><div id="hits"></div></div>
-<div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Journée</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Plan</button><button role="tab" id="t-pass" aria-controls="p-pass">Éclipses et transits</button></div></header>
+<div class="w tabs" role="tablist" aria-label="Rubriques"><button role="tab" id="t-ciel" aria-controls="p-ciel">Journée</button><button role="tab" id="t-cible" aria-controls="p-cible">Ma cible</button><button role="tab" id="t-prog" aria-controls="p-prog">Plan</button><button role="tab" id="t-pass" aria-controls="p-pass">Éclipses et transits</button><button role="tab" id="t-copy" aria-controls="p-copy">Transfert</button></div></header>
 <div id="gm" hidden><div class="w"><h2>Ma position sur la carte</h2><p class="mut">Clique à l’endroit exact ou fais glisser le repère. La météo, les cibles, le plan, les passages et les alertes seront calculés pour ce lieu.</p><div id="gmap" role="application" aria-label="Carte pour choisir ma position"></div><p id="gc" role="status"></p><div class="row"><button type="button" id="gok" >Utiliser cette position</button><button type="button" id="gx">Fermer</button></div></div></div>
 <div id="set" hidden><div class="w"><h2>Réglages</h2>
 <div class="row"><span id="ml">Monture</span><div class="seg" role="group" aria-labelledby="ml"><button data-m="az">Azimutale</button><button data-m="eq">Équatoriale</button></div><label for="min">Hauteur minimale</label><select id="min"><option value="15">15°</option><option value="20">20°</option><option value="30" selected>30°</option><option value="40">40°</option></select></div>
@@ -144,6 +148,13 @@ header{padding-bottom:0}[hidden]{display:none!important}#set{background:var(--ba
 <div id="pmap" hidden><div id="lmap" role="application" aria-label="Carte des bandes de visibilité"></div><p class="mut leg"><span><i class="ls"></i>devant le Soleil</span><span><i class="lm"></i>devant la Lune</span><span>Le passage se voit dans la bande, au mieux au centre. Clique n’importe où pour l’heure exacte à cet endroit.</span></p></div><div id="pa"></div>
 <details id="pm" class="gap"><summary>Hubble, éclipses, Mercure et Vénus</summary><div id="ph2"></div><div id="pk"></div></details>
 <p class="mut use">Un passage de satellite dure environ une seconde : lance la vidéo une minute avant. Son heure change si tu te déplaces, donc saisis tes coordonnées exactes, puis celles du lieu choisi. Une station peut changer d’orbite au dernier moment : revérifie le jour même.</p></div>
+
+<div id="p-copy" role="tabpanel" aria-labelledby="t-copy" data-p="copy" hidden><h2>Images du Seestar vers le PC</h2><p class="mut">Copie tes fichiers FITS, rangés par cible et par nuit. Rien n’est effacé sur le Seestar.</p>
+<div class="tb"><b>Seestar</b><div><span id="cp-s"></span><div class="row"><input type="text" id="cp-i" aria-label="Adresse IP du Seestar, facultatif" placeholder="Adresse IP (facultatif)" autocomplete="off" spellcheck="false"><button id="cp-f">Rechercher</button><button id="cp-c">Choisir le dossier</button></div></div></div>
+<div class="tb"><b>Sur le PC</b><div><span id="cp-d"></span><br><small class="mut">Rangement : M 42 / 2026-12-30 LP 20s / lights pour les poses, stack pour les images empilées.</small><div class="row"><button id="cp-e">Choisir le dossier</button><button id="cp-o">Ouvrir</button></div></div></div>
+<p id="cp-m" role="status"></p><div id="cp-l"></div>
+<div id="cp-g2" hidden><progress id="cp-p" max="1" value="0" aria-label="Avancement de la copie"></progress><p class="mut" id="cp-n"></p></div>
+<div class="row"><button id="cp-go" aria-pressed="true" hidden></button><button id="cp-x" hidden>Arrêter</button></div></div>
 </div></main><div id="tip" hidden></div><div id="peek" hidden aria-hidden="true"><img alt=""><span></span></div><div id="red" hidden></div>
 <script>/*ASTRO*/</script>
 <script>/*SATELLITE*/</script>
@@ -1016,9 +1027,35 @@ function showPass(){
 $('reach').value=store.get('reach')??'100';if(!$('reach').value)$('reach').value='100';$('reach').onchange=()=>{store.set('reach',$('reach').value);showPass()};
 $('pal').hidden=!desk;$('pav').checked=store.get('avertir')!==false;$('pav').onchange=()=>{store.set('avertir',$('pav').checked);passes()};
 setInterval(()=>{if(!ps.busy)passes();recheck();remind()},6e4);
+// ---- Transfert des images du Seestar
+let cs=null,skip=new Set(),asked1=false;
+const octets=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' Go':Math.max(1,Math.round(b/1e6))+' Mo',num=(n,a,b=a+'s')=>`${n.toLocaleString('fr')} ${n>1?b:a}`;
+const nightName=k=>new Date(k+'T12:00').toLocaleDateString('fr',{day:'numeric',month:'short',year:'numeric'});
+function copyShow(s){
+  if(!s)return;cs=s;const run=!!s.job,wait=!!s.busy;
+  $('cp-s').textContent=s.src?`Trouvé (${s.via}) : ${s.src}`:s.busy==='find'?'Recherche en cours…':'Pas encore trouvé';$('cp-s').className=s.src?'':'mut';
+  $('cp-d').textContent=s.dest||'Aucun dossier choisi';$('cp-d').className=s.dest?'':'mut';$('cp-o').hidden=!s.dest;
+  if(document.activeElement!==$('cp-i'))$('cp-i').value=s.host;
+  for(const i of['cp-i','cp-f','cp-c','cp-e'])$(i).disabled=wait;
+  const r=s.res,done=r?(r.stopped?`Copie arrêtée : ${num(r.files,'image copiée','images copiées')}. Relance quand tu veux, elle reprendra où elle en était.`:`${num(r.files,'image copiée','images copiées')} et vérifiée${r.files>1?'s':''}.`)+(r.ko?` ${num(r.ko,'image n’a','images n’ont')} pas pu être copiée${r.ko>1?'s':''} : relance la copie.`:''):'';
+  $('cp-m').textContent=s.msg||(s.busy==='scan'||s.busy==='copy'&&!run?'Lecture des dossiers…':!run&&done)||(s.src&&!s.dest?'Choisis le dossier du PC où ranger tes images.':s.src&&!wait&&!s.targets.length?'Aucun fichier FITS. Dans l’app Seestar, active l’enregistrement de chaque image.':'');$('cp-m').className=s.err?'err':'';
+  const L=$('cp-l'),f=document.activeElement?.dataset?.cp;L.replaceChildren(...s.targets.map(t=>{const d=el('label',null,'tr1'),c=el('input');c.type='checkbox';c.dataset.cp=t.n;c.checked=t.fresh>0&&!skip.has(t.n);c.disabled=wait||!t.fresh;c.onchange=()=>{c.checked?skip.delete(t.n):skip.add(t.n);copyGo()};
+    const a=t.nights,n=el('span');n.append(el('b',t.n),el('small',a.length>1?`${a.length} nuits, la dernière le ${nightName(a.at(-1))}`:`nuit du ${nightName(a[0])}`));
+    const q=[t.ok&&`${num(t.ok,'déjà copiée','déjà copiées')}`,t.busy&&`${t.busy} en cours d’écriture`,t.diff&&`${num(t.diff,'différente','différentes')} sur le PC, non touchée${t.diff>1?'s':''}`].filter(Boolean).join(', '),z=el('span',null,'tz');z.append(el('b',t.fresh?`${num(t.fresh,'nouvelle image','nouvelles images')}, ${octets(t.bytes)}`:'À jour'),el('small',q));d.append(c,n,z);return d}));
+  if(f)[...L.querySelectorAll('input')].find(x=>x.dataset.cp===f)?.focus();
+  $('cp-g2').hidden=!run;$('cp-x').hidden=!run;
+  if(run){const j=s.job,m=j.left==null?'':j.left<60?', moins d’une minute':`, encore ${Math.round(j.left/60)} min`;$('cp-p').value=j.total?j.done/j.total:0;$('cp-n').textContent=`${j.files} sur ${num(j.count,'image')}, ${octets(j.done)} sur ${octets(j.total)}${m}`}
+  copyGo();
+}
+function copyGo(){const L=cs.targets.filter(t=>t.fresh&&!skip.has(t.n)),n=L.reduce((a,t)=>a+t.fresh,0),b=L.reduce((a,t)=>a+t.bytes,0);$('cp-go').hidden=!!cs.busy||!cs.dest||!n;$('cp-go').textContent=`Copier ${num(n,'image')} (${octets(b)})`}
+function copyOpen(){if(!desk?.tr||asked1)return;asked1=true;desk.tr('state').then(s=>{copyShow(s);if(s&&!s.busy)return s.src?desk.tr('scan').then(copyShow):desk.tr('find',s.host).then(copyShow)})}
+if(desk?.tr){const ask=(a,v)=>desk.tr(a,v).then(copyShow);desk.onTr(copyShow);$('cp-f').onclick=()=>ask('find',$('cp-i').value);$('cp-i').onkeydown=e=>{if(e.key==='Enter')ask('find',$('cp-i').value)};
+  $('cp-c').onclick=()=>ask('source');$('cp-e').onclick=()=>ask('dest');$('cp-o').onclick=()=>ask('reveal');$('cp-x').onclick=()=>ask('stop');$('cp-go').onclick=()=>ask('start',cs.targets.filter(t=>t.fresh&&!skip.has(t.n)).map(t=>t.n))}
+else $('t-copy').hidden=true;
+
 // ---- Onglets et réglages
-const TABS=['ciel','cible','prog','pass'];
-function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;$('nights').hidden=t==='pass';if(t==='pass')passes();scrollTo(0,0)}
+const TABS=['ciel','cible','prog','pass','copy'];
+function tab(t){for(const x of TABS){const b=$('t-'+x);b.setAttribute('aria-selected',x===t);b.tabIndex=x===t?0:-1}for(const e of document.querySelectorAll('[data-p]'))e.hidden=e.dataset.p!==t;$('tip').hidden=true;$('nights').hidden=t==='pass'||t==='copy';if(t==='pass')passes();if(t==='copy')copyOpen();scrollTo(0,0)}
 for(const t of TABS){$('t-'+t).onclick=()=>tab(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const x=TABS[(TABS.indexOf(t)+d+TABS.length)%TABS.length];tab(x);$('t-'+x).focus()}}}
 const sets=o=>{$('set').hidden=!o;$('setb').setAttribute('aria-expanded',o);if(o){scrollTo(0,0);$('set').querySelector('.seg button').focus()}else $('setb').focus()};
 // Mise à jour du logiciel : bandeau quand une version est prête, état dans les réglages
