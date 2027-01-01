@@ -4,15 +4,15 @@ Logiciel (Windows et Linux) qui suit le ciel pour l'astrophoto, à la position c
 
 ## Installer
 
-Version 1.9.1. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
+Version 1.9.2. Pour mettre à jour, installer par-dessus l'ancienne version : le lieu et les réglages sont gardés.
 
 À partir de la 1.2.0, le logiciel cherche une nouvelle version à l'ouverture puis toutes les 6 heures, la télécharge, vérifie son empreinte SHA-256 et l'installe. Sur Ubuntu, Debian et Mint, l'installation demande un clic et le mot de passe. Il lit `installateurs/version.json` dans ce dépôt, qui doit donc être public.
 
 Dans le dossier `installateurs/`, ouvrir le fichier voulu puis cliquer sur « Download raw file » :
 
-- `AstroWeather-1.9.1-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
-- `AstroWeather-1.9.1-Linux.deb` : Ubuntu, Debian, Mint
-- `AstroWeather-1.9.1-Linux.AppImage` : autre Linux, à rendre exécutable
+- `AstroWeather-1.9.2-Windows.exe` : Windows (non signé : « Informations complémentaires », puis « Exécuter quand même »)
+- `AstroWeather-1.9.2-Linux.deb` : Ubuntu, Debian, Mint
+- `AstroWeather-1.9.2-Linux.AppImage` : autre Linux, à rendre exécutable
 
 ## Développer
 
@@ -35,11 +35,11 @@ L'app propose aussi de rassembler les cibles qui tiennent dans une même image (
 
 Position : ville, coordonnées ou repère posé sur une carte (« Choisir sur la carte »). Elle vaut pour tous les onglets et les alertes.
 
-Onglet **Passages** : date et heure à la seconde des passages de l'ISS, de la station chinoise et de Hubble devant la Lune ou le Soleil (14 jours), avec la carte des bandes de visibilité, des éclipses de Soleil et des passages de Mercure et Vénus devant le Soleil. Si le passage n'est pas visible du lieu réglé, le lieu à terre le plus proche est indiqué. Le logiciel avertit la veille et 30 minutes avant un passage visible du lieu réglé (désactivable).
+Onglet **Éclipses et transits** : date et heure à la seconde des passages de l'ISS, de la station chinoise et de Hubble devant la Lune ou le Soleil (14 jours), avec la carte des bandes de visibilité, des éclipses de Soleil et des passages de Mercure et Vénus devant le Soleil. Si le passage n'est pas visible du lieu réglé, le lieu à terre le plus proche est indiqué. Le logiciel avertit la veille et 30 minutes avant un passage visible du lieu réglé (désactivable).
 
 ## Écran
 
-Trois onglets : Ciel, Ma cible, Programme. La monture, la hauteur minimale et les obstacles sont dans « Réglages ».
+Quatre onglets : Journée, Ma cible, Plan, Éclipses et transits. La monture, la hauteur minimale et les obstacles sont dans « Réglages ».
 
 ## Cibles
 
