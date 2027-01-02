@@ -427,7 +427,7 @@ function dayTargets(n,obs,min){
   if(bk==='g'){const keep=[];for(const x of list)if(!keep.some(y=>x.c.g.filter(m=>y.c.g.includes(m)).length*2>=x.c.g.length))keep.push(x);list.splice(0,list.length,...keep)} // une seule proposition par coin de ciel
   const a=+n.ds||n.dark[0]?.t,z=+n.de||n.dark.at(-1)?.t+H,box=$('dt');
   if(!list.length||!(z>a)){$('dn').textContent=n.k===0&&z<=Date.now()+H?'La nuit noire est terminée ou presque. Choisis la journée suivante.':'Aucune cible n’est assez haute pendant la nuit noire.';return box.replaceChildren()}
-  $('dn').textContent=`${list.length} cible${list.length>1?'s':''} au-dessus de ${min}° en nuit noire, de ${hh(a)} à ${hh(z)}. En vert : les meilleures heures en monture ${mount==='eq'?'équatoriale':'azimutale'}. Note sur 10 : 7 points pour la position dans le ciel (hauteur, Lune${mount==='eq'?'':', rotation du champ'}, moins si elle est visible moins de 2 h), 3 pour la facilité. La météo ne compte pas.`;
+  $('dn').textContent=`${list.length} cible${list.length>1?'s':''} au-dessus de ${min}° en nuit noire, de ${hh(a)} à ${hh(z)}. En bleu : les meilleures heures en monture ${mount==='eq'?'équatoriale':'azimutale'}. Note sur 10 : 7 points pour la position dans le ciel (hauteur, Lune${mount==='eq'?'':', rotation du champ'}, moins si elle est visible moins de 2 h), 3 pour la facilité. La météo ne compte pas.`;
   const X=t=>Math.max(0,Math.min(100,100*(t-a)/(z-a))),bar=(p,q,c)=>{const i=el('i',null,c);i.style.left=X(p)+'%';i.style.width=X(q)-X(p)+'%';return i};
   const hd=el('div',null,'dr hd'),ax=el('div',null,'dl dx'),k=innerWidth<760?2:1;hd.setAttribute('aria-hidden',true);for(let t=Math.ceil(a/H)*H;t<z;t+=k*H)if(X(t)>1&&X(t)<98){const q=el('span',hr(t)+'h');q.style.left=X(t)+'%';ax.append(q)}hd.append(el('span'),el('b','Note'),ax,el('small'));
   box.replaceChildren(hd,...list.map(({c,id,w,W,m})=>{const r=el('div',null,'dr'),b=named(el('button',id&&!c.n.replace(/\b(M|C) (?=\d)/g,'$1').split(/[ ()/]+(?!\d+\b)/).includes(id)&&id!=='M81, M82'?`${id}, ${full(c)}`:full(c),'lk'),c),l=el('div',null,'dl'),v=el('b',n10(m),'nt'),s=w[0].t,e=w.at(-1).t+STEP;b.type='button';b.onclick=()=>{choose(c);tab('cible')};
@@ -500,7 +500,7 @@ const SURE=['sûr','moyen','incertain'],SYM=['✓','~','?'],sure=(h,k)=>k>=6||h.
 const wtip=h=>h.wind==null&&h.gust==null?'Vent inconnu':[h.wind==null?'':`Vent ${Math.round(h.wind)} km/h`,h.gust==null?'':`${h.wind==null?'Rafales':'rafales'} ${Math.round(h.gust)} km/h`].filter(Boolean).join(', ');
 function draw(){
   const s=$('chart'),n=nights[sel];if(!n)return;const W=s.clientWidth,hs=n.hs,T=34,B=236,X0=2,step=(W-X0)/Math.max(1,hs.length),y=p=>B-(B-T)*p/100;
-  const out=[sv('text',{x:0,y:14},W<760?'% dégagé. ✓ sûr, ~ moyen, ? incertain':'Ciel dégagé : une barre par heure, entre deux repères. En vert : bon ciel en nuit noire. Dessous : confiance dans la prévision')];
+  const out=[sv('text',{x:0,y:14},W<760?'% dégagé. ✓ sûr, ~ moyen, ? incertain':'Ciel dégagé : une barre par heure, entre deux repères. En bleu : bon ciel en nuit noire. Dessous : confiance dans la prévision')];
   for(const p of[0,50,100])out.push(sv('line',{x1:0,x2:W,y1:y(p),y2:y(p),stroke:'#2e2f55'}));
   hs.forEach((h,i)=>{const x=X0+i*step,bw=Math.min(step-2,56),cx=x+step/2,g=sv('g',{class:'bar'+(h.t+H<Date.now()?' past':''),tabindex:0});
     g.append(sv('rect',{x,y:T-10,width:step,height:B-T+166,fill:'transparent'}));

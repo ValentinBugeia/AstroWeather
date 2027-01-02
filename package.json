@@ -1,7 +1,7 @@
 {
   "name": "astroweather",
   "productName": "AstroWeather",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Prévisions de ciel pour l'astrophoto, actualisées en permanence",
   "author": "AstroWeather <noreply@example.com>",
   "homepage": "https://open-meteo.com/",
